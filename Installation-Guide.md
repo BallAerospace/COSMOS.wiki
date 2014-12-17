@@ -10,7 +10,7 @@ The following instructions work for an installation on CentOS Linux 6.5 from a c
     1. su -c 'yum update'
 1. Install rvm
     1. \curl -sSL https://get.rvm.io | bash -s stable
-    1. Move the [[ -s "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm" line from the bottom of .bash_profile to the bottom of .bashrc
+    1. Move the [[ -s \"$HOME/.rvm/scripts/rvm\" ]] && source "$HOME/.rvm/scripts/rvm" line from the bottom of .bash_profile to the bottom of .bashrc
 1. Restart your terminal
 1. Edit /etc/yum.repos.d/epel.repo to use http instead of https (Another Ball workaround)
 1. Install Ruby 2.0 for the current user (A system wide installation might be more appropriate for your use case)
@@ -20,9 +20,6 @@ The following instructions work for an installation on CentOS Linux 6.5 from a c
     1. sudo yum install cmake
 1. Install glut
     1. sudo yum install freeglut freeglut-devel
-1. Setup gem to use http... (Not recommended but a workaround for Ball)
-    1. gem sources -a http://rubygems.org
-    1. gem sources -r https://rubygems.org
 1. Install ruby gems needed by COSMOS (and friends)
     1. gem install json
     1. gem install qtbindings
