@@ -1,0 +1,83 @@
+##Windows
+TBD
+
+Note: There is a binary Windows installer available for U.S. customers with a support contract.
+
+##CentOS Linux 6.5
+The following instructions work for an installation on CentOS Linux 6.5 from a clean install with "Software Development Workstation" selected as the installation type.  Similar steps should work on other distributions/versions.
+
+1. Update all system packages
+    1. su -c 'yum update'
+1. Install rvm
+    1. \curl -sSL https://get.rvm.io | bash -s stable
+    1. Move the [[ -s "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm" line from the bottom of .bash_profile to the bottom of .bashrc
+1. Restart your terminal
+1. Edit /etc/yum.repos.d/epel.repo to use http instead of https (Another Ball workaround)
+1. Install Ruby 2.0 for the current user (A system wide installation might be more appropriate for your use case)
+    1. rvm install 2.0
+    1. rvm use 2.0 --default
+1. Install cmake 
+    1. sudo yum install cmake
+1. Install glut
+    1. sudo yum install freeglut freeglut-devel
+1. Setup gem to use http... (Not recommended but a workaround for Ball)
+    1. gem sources -a http://rubygems.org
+    1. gem sources -r https://rubygems.org
+1. Install ruby gems needed by COSMOS (and friends)
+    1. gem install json
+    1. gem install qtbindings
+    1. gem install yard
+    1. gem install uuidtools -v 2.1.3
+    1. gem install opengl
+    1. gem install ruby-termios
+    1. gem install snmp
+    1. gem install pry
+    1. gem install rubyzip
+1. Install the cosmos gem
+    1. gem install cosmos
+1. Create a demo working area
+    1. cosmos demo demo
+    1. cd demo
+    1. cd tools
+    1. ruby Launcher 
+
+##MacOS 10.9 (Mavericks)
+1. Disable App Nap Globally
+    1. defaults write -g NSAppSleepDisabled -bool true
+1. Install Xcode
+    1. App Store - Search Xcode - Install
+1. Update Xcode and the OS
+    1. App Store - Updates - Install all OS and Xcode updates
+1. Install Homebrew
+    1. ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)"
+1. Install libksba
+    1. brew install libksba
+1. Install cmake
+    1. brew install cmake
+1. Install QT (this currently installs version 4.8.6 on Mavericks)
+    1. brew install qt
+1. Install rvm
+    1. \curl -sSL https://get.rvm.io | bash -s stable
+1. Install Ruby 2.0 for the current user (A system wide installation might be more appropriate for your use case)
+    1. rvm install 2.0.0-p598 --with-gcc=clang
+    1. rvm use 2.0.0-p598 --default
+1. Install ruby gems needed by COSMOS (and friends)
+    1. gem install json
+    1. gem install qtbindings
+    1. gem install yard
+    1. gem install uuidtools -v 2.1.3
+    1. gem install opengl
+    1. gem install ruby-termios
+    1. gem install snmp
+    1. gem install pry
+    1. gem install rubyzip
+1. Install the cosmos gem (Must be downloaded and in your current folder)
+    1. gem install cosmos-2.X.X.gem --local
+1. Create a demo working area
+    1. cosmos demo demo
+    1. cd demo
+    1. cd tools
+    1. ruby Launcher
+1. In the demo/tools/mac folder is a Mac application version of each tool.    Launcher.app can be copied into the overall Mac applications folder or the Desktop for easy launching.   For this to work you need to set an environment variable for each user so that COSMOS can find it configuration files:
+    1. in .bash_profile add this line:
+        1. export COSMOS_USERPATH=/Users/username/demo
