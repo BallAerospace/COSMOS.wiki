@@ -1,6 +1,6 @@
 Welcome to the COSMOS system... Let's get started!   This guide is a high level overview that will help with setting up your first COSMOS project.  
 
-1. Get COSMOS Installed onto your computer by following the Installation Guide.
+1. Get COSMOS Installed onto your computer by following the [[Installation Guide|Installation-Guide]].
     1. You should now have COSMOS installed and a Demo project available that we can make changes to.
 2. Start the COSMOS Launcher in the Demo project
     1. On Windows, click the Launcher.bat file or the COSMOS icon on your Desktop
