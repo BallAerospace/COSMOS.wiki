@@ -1,17 +1,21 @@
 This document provides the information necessary to configure the COSMOS Command and Telemetry Server and other top level configuration options for your unique project.
 Configuration file formats for the following are provided:
-system.txt (found in config/system)
-target.txt (found in config/TARGET)
-cmd_tlm_server.txt (found in config/TARGET and config/tools/cmd_tlm_server)
-crc.txt (found in data/crc.txt)
-System Configuration
+* system.txt (found in config/system)
+* target.txt (found in config/TARGET)
+* cmd_tlm_server.txt (found in config/TARGET and config/tools/cmd_tlm_server)
+* crc.txt (found in data/crc.txt)
+
+## System Configuration
 The COSMOS system configuration is performed by system.txt in the config/system directory. This file declares all the targets that will be used by COSMOS as well as top level configuration information which is primarily used by the Command and Telemetry Server.
+
 By default, all COSMOS tools use the config/system/system.txt file. However, all tools can take a custom system configuration file by passing the "–system <filename>" option to the tool when it starts. NOTE: Mixing system configuration files between tools can be confusing as some tools could be configured with more or less targets than the Command and Telemetry Server. However, this is the only way to control which targets, ports, paths, and log writers are used by the various tools.
-system.txt Keywords
-AUTO_DECLARE_TARGETS
-If this keyword is present, COSMOS will automatically load all the target folders under config/targets into the system. The target folders must be uppercase and be named according to how COSMOS will access them. For example, if you create a config/targets/INST directory, COSMOS will create a target named 'INST' which is how it will be referenced in command and telemetry. This keyword is REQUIRED unless you individually declare your targets using the DECLARE_TARGET keyword.
+
+### system.txt Keywords
+**AUTO_DECLARE_TARGETS**  
+If this keyword is present, COSMOS will automatically load all the target folders under config/targets into the system. The target folders must be uppercase and be named according to how COSMOS will access them. For example, if you create a config/targets/INST directory, COSMOS will create a target named 'INST' which is how it will be referenced in command and telemetry. This keyword is REQUIRED unless you individually declare your targets using the DECLARE_TARGET keyword.  
 Example Usage: AUTO_DECLARE_TARGETS
-DECLARE_TARGET
+
+**DECLARE_TARGET**  
 Declare target is used in place of AUTO_DECLARE_TARGETS to give more fine grained control over how the target folder is loaded and named within COSMOS. This is required if AUTO_DECLARE_TARGET is not present.
 Parameter	Description	Required
 Target Name	The directory name which contains the target information. This must match a directory under config/targets.	Yes
