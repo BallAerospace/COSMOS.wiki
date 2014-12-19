@@ -13,29 +13,32 @@ By default, all COSMOS tools use the config/system/system.txt file. However, all
 ### system.txt Keywords
 **AUTO_DECLARE_TARGETS**  
 If this keyword is present, COSMOS will automatically load all the target folders under config/targets into the system. The target folders must be uppercase and be named according to how COSMOS will access them. For example, if you create a config/targets/INST directory, COSMOS will create a target named 'INST' which is how it will be referenced in command and telemetry. This keyword is REQUIRED unless you individually declare your targets using the DECLARE_TARGET keyword.  
-Example Usage: AUTO_DECLARE_TARGETS
+```Example Usage: AUTO_DECLARE_TARGETS```
 
 **DECLARE_TARGET**  
 Declare target is used in place of AUTO_DECLARE_TARGETS to give more fine grained control over how the target folder is loaded and named within COSMOS. This is required if AUTO_DECLARE_TARGET is not present.
-Parameter	Description	Required
-Target Name	The directory name which contains the target information. This must match a directory under config/targets.	Yes
-Substitute Target Name	The target name in the COSMOS system. This is how the target will be referred to in scripts. If this is not given (or given as nil) the target name will be the directory name given above.	No
-Target Filename	The name of the file in the target directory which contains the configuration information for the target. By default this is 'target.txt' but if you want to rename this you need to set this parameter.	No
-Example Usage: DECLARE_TARGET INST INST2 inst.txt
-PORT
+
+Parameter|Description|Required
+----------------|---------------|--------
+Target Name|The directory name which contains the target information. This must match a directory under config/targets.|Yes
+Substitute Target Name	|The target name in the COSMOS system. This is how the target will be referred to in scripts. If this is not given (or given as nil) the target name will be the directory name given above.|No
+Target Filename|The name of the file in the target directory which contains the configuration information for the target. By default this is 'target.txt' but if you want to rename this you need to set this parameter.|No  
+```Example Usage: DECLARE_TARGET INST INST2 inst.txt```
+
+**PORT**  
 Port is used to set the default ports used by the Command and Telemetry Server. It is not necessary to set this option unless you wish to override the defaults (given in the example usage).   Overriding ports is necessary if you want to run two Command and Telemetry Servers on the same computer simultaneously.
-Parameter	Description	Required
-Port Name	
-Port name to set. Must be one of the following: 'CTS_API', 'TLMVIEWER_API', 'CTS_PREIDENTIFIED'.
-CTS_API - This port is what tools connect to to communicate with the COSMOS Scripting API.
-TLMVIEWER_API - This port is used to remotely open and close telemetry screens in Telemetry Viewer.
-CTS_PREIDENTIFIED - This port provides access to a preidentified stream of all telemetry packets in the system. This is currently used by Telemetry Grapher and can be used to chain Command and Telemetry Servers together.
-Yes
-Port Value	Port number to use for the specified port name.	Yes
+
+Parameter|Description|Required
+---------|-----------|--------
+Port Name|Port name to set. Must be one of the following: 'CTS_API', 'TLMVIEWER_API', 'CTS_PREIDENTIFIED'. CTS_API - This port is what tools connect to to communicate with the COSMOS Scripting API. TLMVIEWER_API - This port is used to remotely open and close telemetry screens in Telemetry Viewer. CTS_PREIDENTIFIED - This port provides access to a preidentified stream of all telemetry packets in the system. This is currently used by Telemetry Grapher and can be used to chain Command and Telemetry Servers together.|Yes
+Port Value|Port number to use for the specified port name.|Yes  
+```
 Example Usage: PORT CTS_API 7777 # Default
                PORT TLMVIEWER_API 7778 # Default
                PORT CTS_PREIDENTIFIED 7779 # Default
-PATH
+```
+
+**PATH**  
 Path is used to set the default paths used by the Command and Telemetry Server to access or create files. It is not necessary to set this option unless you wish to override the defaults (given in the example usage).
 Parameter	Description	Required
 Path Name	Path name to set. Must be one of the following: 'LOGS', 'TMP', 'SAVED_CONFIG', 'TABLES', 'PROCEDURES', 'HANDBOOKS'.	Yes
