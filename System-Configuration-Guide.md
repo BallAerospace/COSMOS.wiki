@@ -264,6 +264,7 @@ The Command and Telemetry Server will not try to reconnect to the given interfac
 
 **RECONNECT_DELAY**  
 If DONT_RECONNECT is not present the Server will try to reconnect to an interface if the connection is lost. Reconnect delays sets the interval in seconds between reconnect tries.
+
 Parameter|Description|Required
 ---------|-----------|--------
 Seconds|Delay in seconds between reconnect attempts. The default is 15 seconds.|Yes
@@ -272,6 +273,7 @@ Seconds|Delay in seconds between reconnect attempts. The default is 15 seconds.|
 Disable the Disconnect button on the Interfaces tab in the Server. This prevents the user from disconnecting from the interface.
 LOG
 Enable logging on the interface by the specified log writer. This is only required if you want a log writer other than the default to log commands and telemetry on this interface.
+
 Parameter|Description|Required
 ---------|-----------|--------
 Log Writer Name|Log writer name as defined by PACKET_LOG_WRITER|Yes
@@ -328,12 +330,14 @@ The following keywords modify a router and are only applicable after the ROUTER 
 
 **ROUTE**  
 Route declares which interfaces should use the specified router. The given interface will then route all of its commands and telemetry through the router and out the interface defined by the router.
+
 Parameter|Description|Required
 ---------|-----------|--------
 Interface Name|A previously defined interface name given by the INTERFACE keyword.|Yes
 
 **ROUTER_LOG_RAW**  
 Whether to log all raw data doing through this router.
+
 Parameter|Description|Required
 ---------|-----------|--------
 Raw Logger Class File|The ruby file containing the raw logger class. Defaults to 'cosmos/io/raw_logger.rb'|No
