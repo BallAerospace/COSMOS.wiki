@@ -235,14 +235,20 @@ These methods allow the user to enter values that are needed by the script.
 
 #### ask
 The ask method prompts the user for input with a question. User input is automatically converted from a string to the appropriate data type. For example if the user enters "1", the number 1 as an integer will be returned.
+
 Syntax:
-ask("<question>")
-|question|Question to prompt the user with.|
-|allow_blank|Whether or not to allow empty responses (optional - defaults to false)|
+``` ask("<question>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| question | Question to prompt the user with. |
+| allow_blank | Whether or not to allow empty responses (optional - defaults to false) |
  
 Example:
+```
 value = ask("Enter an integer")
 value = ask("Enter a value or nothing", true)
+```
 
 #### ask_string
 The ask_string method prompts the user for input with a question. User input is always returned as a string. For exampe if the user enters "1", the string "1" will be returned.
