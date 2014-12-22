@@ -254,476 +254,752 @@ value = ask("Enter a value or nothing", true)
 The ask_string method prompts the user for input with a question. User input is always returned as a string. For exampe if the user enters "1", the string "1" will be returned.
 
 Syntax:
-ask_string("<question>")
+``` ask_string("<question>") ```
+| Parameter | Description |
+| -------- | --------------------------------- |
 |question|Question to prompt the user with.|
 |allow_blank|Whether or not to allow empty responses (optional - defaults to false)|
 
 Example:
+```
 string = ask_string("Enter a String")
 string = ask_string("Enter a value or nothing", true)
+```
 
 #### message_box
 The message_box method creates a message box with arbitrary buttons that the user can click. The text of the button clicked is returned.
 
 Syntax:
-message_box("<message>", "<button text 1>", …)
+``` message_box("<message>", "<button text 1>", …) ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
 |message|Message to prompt the user with.|
 |button text #x|Text for a button|
  
 Example:
+```
 value = message_box("Press OK to continue or CANCEL to cancel", 'OK', 'CANCEL')
 if value == 'OK'
   puts 'OK Pressed'
 else
   puts 'CANCEL Pressed'
 end
+```
 
 ### Providing information to the user
 These methods notify the user that something has occurred.
 #### prompt
 The prompt method displays a message to the user and waits for them to press an ok button.
+
 Syntax:
-prompt("<message>")
+``` prompt("<message>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
 |message|Message to prompt the user with.|
  
 Example:
+```
 prompt("Press OK to continue")
+```
 
 #### status_bar
 The status_bar method displays a message to the user in the status bar (at the bottom of the tool).
+
 Syntax:
-status_bar("<message>")
+``` status_bar("<message>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
 |message|Message to display in the status bar|
  
 Example:
+```
 status_bar("Connection Successful")
+```
 
 #### play_wav_file
 The play_wav_file method plays the provided wav file once.  Note that the script will proceed while the wav file plays.
+
 Syntax:
-play_wav_file(wav_filename)
+``` play_wav_file(wav_filename) ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
 |wav_filename|Path and filename of the wav file to play.|
  
 Example:
+```
 play_wav_file("config/data/alarm.wav")
-Commands
+```
+
+### Commands
 These methods provide capability to send commands to a target and receive information about commands in the system.
-cmd
+
+#### cmd
 The cmd method sends a specified command.
+
 Syntax:
+```
 cmd("<Target Name> <Command Name> with <Param #1 Name> <Param #1 Value>, <Param #2 Name> <Param #2 Value>, …")
 cmd("<Target Name>", "<Command Name>", "Param #1 Name" => <Param #1 Value>, "Param #2 Name" => <Param #2 Value>, ...)
-Target Name	Name of the target this command is associated with.
-Command Name	Name of this command. Also referred to as its mnemonic.
-Param #x Name	Name of a command parameter. If there are no parameters then the 'with' keyword should not be given.
-Param #x Value	Value of the command parameter. Values are automatically converted to the appropriate type.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target this command is associated with. |
+| Command Name | Name of this command. Also referred to as its mnemonic. |
+| Param #x Name | Name of a command parameter. If there are no parameters then the 'with' keyword should not be given. |
+| Param #x Value | Value of the command parameter. Values are automatically converted to the appropriate type. |
  
 Example:
+```
 cmd("INST COLLECT with DURATION 10, TYPE NORMAL")
 cmd("INST", "COLLECT", "DURATION" => 10, "TYPE" => "NORMAL")
-cmd_no_range_check
+```
+
+#### cmd_no_range_check
 The cmd_no_range_check method sends a specified command without performing range checking on its parameters. This should only be used when it is necessary to intentionally send a bad command parameter to test a target.
+
 Syntax:
+```
 cmd_no_range_check("<Target Name> <Command Name> with <Param #1 Name> <Param #1 Value>, <Param #2 Name> <Param #2 Value>, …")
 cmd_no_range_check("<Target Name>", "<Command Name>", "Param #1 Name" => <Param #1 Value>, "Param #2 Name" => <Param #2 Value>, ...)
-Target Name	Name of the target this command is associated with.
-Command Name	Name of this command. Also referred to as its mnemonic.
-Param #x Name	Name of a command parameter. If there are no parameters then the 'with' keyword should not be given.
-Param #x Value	Value of the command parameter. Values are automatically converted to the appropriate type.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target this command is associated with. |
+| Command Name | Name of this command. Also referred to as its mnemonic. |
+| Param #x Name | Name of a command parameter. If there are no parameters then the 'with' keyword should not be given. |
+| Param #x Value | Value of the command parameter. Values are automatically converted to the appropriate type. |
  
 Example:
+```
 cmd_no_range_check("INST COLLECT with DURATION 11, TYPE NORMAL")
 cmd_no_range_check("INST", "COLLECT", "DURATION" => 11, "TYPE" => "NORMAL")
-cmd_no_hazardous_check
+```
+
+#### cmd_no_hazardous_check
 The cmd_no_hazardous_check method sends a specified command without performing the notification if it is a hazardous command. This should only be used when it is necessary to fully automate testing involving hazardous commands.
+
 Syntax:
+```
 cmd_no_hazardous_check("<Target Name> <Command Name> with <Param #1 Name> <Param #1 Value>, <Param #2 Name> <Param #2 Value>, …")
 cmd_no_hazardous_check("<Target Name>", "<Command Name>", "Param #1 Name" => <Param #1 Value>, "Param #2 Name" => <Param #2 Value>, ...)
-Target Name	Name of the target this command is associated with.
-Command Name	Name of this command. Also referred to as its mnemonic.
-Param #x Name	Name of a command parameter. If there are no parameters then the 'with' keyword should not be given.
-Param #x Value	Value of the command parameter. Values are automatically converted to the appropriate type.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target this command is associated with. |
+| Command Name | Name of this command. Also referred to as its mnemonic. |
+| Param #x Name | Name of a command parameter. If there are no parameters then the 'with' keyword should not be given. |
+| Param #x Value | Value of the command parameter. Values are automatically converted to the appropriate type. |
  
 Example:
+```
 cmd_no_hazardous_check("INST CLEAR")
 cmd_no_hazardous_check("INST", "CLEAR")
-cmd_no_checks
+```
+
+#### cmd_no_checks
 The cmd_no_checks method sends a specified command without performing the parameter range checks or notification if it is a hazardous command. This should only be used when it is necessary to fully automate testing involving hazardous commands that intentially have invalid parameters.
+
 Syntax:
+```
 cmd_no_checks("<Target Name> <Command Name> with <Param #1 Name> <Param #1 Value>, <Param #2 Name> <Param #2 Value>, …")
 cmd_no_checks("<Target Name>", "<Command Name>", "Param #1 Name" => <Param #1 Value>, "Param #2 Name" => <Param #2 Value>, ...)
-Target Name	Name of the target this command is associated with.
-Command Name	Name of this command. Also referred to as its mnemonic.
-Param #x Name	Name of a command parameter. If there are no parameters then the 'with' keyword should not be given.
-Param #x Value	Value of the command parameter. Values are automatically converted to the appropriate type.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target this command is associated with. |
+| Command Name | Name of this command. Also referred to as its mnemonic. |
+| Param #x Name | Name of a command parameter. If there are no parameters then the 'with' keyword should not be given. |
+| Param #x Value | Value of the command parameter. Values are automatically converted to the appropriate type. |
  
 Example:
+```
 cmd_no_checks("INST COLLECT with DURATION 11, TYPE SPECIAL")
 cmd_no_checks("INST", "COLLECT", "DURATION" => 11, "TYPE" => "SPECIAL")
-cmd_raw
+```
+
+#### cmd_raw
 The cmd_raw method sends a specified command without running conversions.
+
 Syntax:
+```
 cmd_raw("<Target Name> <Command Name> with <Param #1 Name> <Param #1 Value>, <Param #2 Name> <Param #2 Value>, …")
 cmd_raw("<Target Name>", "<Command Name>", "<Param #1 Name>" => <Param #1 Value>, "<Param #2 Name>" => <Param #2 Value>, …)
-Target Name	Name of the target this command is associated with.
-Command Name	Name of this command. Also referred to as its mnemonic.
-Param #x Name	Name of a command parameter. If there are no parameters then the 'with' keyword should not be given.
-Param #x Value	Value of the command parameter. Values are automatically converted to the appropriate type.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target this command is associated with. |
+| Command Name | Name of this command. Also referred to as its mnemonic. |
+| Param #x Name | Name of a command parameter. If there are no parameters then the 'with' keyword should not be given. |
+| Param #x Value | Value of the command parameter. Values are automatically converted to the appropriate type. |
  
 Example:
+```
 cmd_raw("INST COLLECT with DURATION 10, TYPE 0")
 cmd_raw("INST", "COLLECT", "DURATION" => 10, TYPE => 0)
-cmd_raw_no_range_check
+```
+
+#### cmd_raw_no_range_check
 The cmd_raw_no_range_check method sends a specified command without running conversions or performing range checking on its parameters. This should only be used when it is necessary to intentionally send a bad command parameter to test a target.
+
 Syntax:
+```
 cmd_raw_no_range_check("<Target Name> <Command Name> with <Param #1 Name> <Param #1 Value>, <Param #2 Name> <Param #2 Value>, …")
 cmd_raw_no_range_check("<Target Name>", "<Command Name>", "<Param #1 Name>" => <Param #1 Value>, "<Param #2 Name>" => <Param #2 Value>, …)
-Target Name	Name of the target this command is associated with.
-Command Name	Name of this command. Also referred to as its mnemonic.
-Param #x Name	Name of a command parameter. If there are no parameters then the 'with' keyword should not be given.
-Param #x Value	Value of the command parameter. Values are automatically converted to the appropriate type.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target this command is associated with. |
+| Command Name | Name of this command. Also referred to as its mnemonic. |
+| Param #x Name | Name of a command parameter. If there are no parameters then the 'with' keyword should not be given. |
+| Param #x Value | Value of the command parameter. Values are automatically converted to the appropriate type. |
  
 Example:
+```
 cmd_raw_no_range_check("INST COLLECT with DURATION 11, TYPE 0")
 cmd_raw_no_range_check("INST", "COLLECT", "DURATION" => 11, "TYPE" => 0)
-cmd_raw_no_hazardous_check
+```
+
+#### cmd_raw_no_hazardous_check
 The cmd_raw_no_hazardous_check method sends a specified command without running conversions or performing the notification if it is a hazardous command. This should only be used when it is necessary to fully automate testing involving hazardous commands.
+
 Syntax:
+```
 cmd_raw_no_hazardous_check("<Target Name> <Command Name> with <Param #1 Name> <Param #1 Value>, <Param #2 Name> <Param #2 Value>, …")
 cmd_raw_no_hazardous_check("<Target Name>", "<Command Name>", "<Param #1 Name>" => <Param #1 Value>, "<Param #2 Name>" => <Param #2 Value>, …)
-Target Name	Name of the target this command is associated with.
-Command Name	Name of this command. Also referred to as its mnemonic.
-Param #x Name	Name of a command parameter. If there are no parameters then the 'with' keyword should not be given.
-Param #x Value	Value of the command parameter. Values are automatically converted to the appropriate type.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target this command is associated with. |
+| Command Name | Name of this command. Also referred to as its mnemonic. |
+| Param #x Name | Name of a command parameter. If there are no parameters then the 'with' keyword should not be given. |
+| Param #x Value | Value of the command parameter. Values are automatically converted to the appropriate type. |
  
 Example:
+```
 cmd_raw_no_hazardous_check("INST CLEAR")
 cmd_raw_no_hazardous_check("INST", "CLEAR")
-cmd_raw_no_checks
+```
+
+#### cmd_raw_no_checks
 The cmd_raw_no_checks method sends a specified command without running conversions or performing the parameter range checks or notification if it is a hazardous command. This should only be used when it is necessary to fully automate testing involving hazardous commands that intentially have invalid parameters.
+
 Syntax:
+```
 cmd_raw_no_checks("<Target Name> <Command Name> with <Param #1 Name> <Param #1 Value>, <Param #2 Name> <Param #2 Value>, …")
 cmd_raw_no_checks("<Target Name>", "<Command Name>", "<Param #1 Name>" => <Param #1 Value>, "<Param #2 Name>" => <Param #2 Value>, …)
-Target Name	Name of the target this command is associated with.
-Command Name	Name of this command. Also referred to as its mnemonic.
-Param #x Name	Name of a command parameter. If there are no parameters then the 'with' keyword should not be given.
-Param #x Value	Value of the command parameter. Values are automatically converted to the appropriate type.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target this command is associated with. |
+| Command Name | Name of this command. Also referred to as its mnemonic. |
+| Param #x Name | Name of a command parameter. If there are no parameters then the 'with' keyword should not be given. |
+| Param #x Value | Value of the command parameter. Values are automatically converted to the appropriate type. |
  
 Example:
+```
 cmd_raw_no_checks("INST COLLECT with DURATION 11, TYPE 1")
 cmd_raw_no_checks("INST", "COLLECT", "DURATION" => 11, "TYPE" => 1)
-send_raw
+```
+
+#### send_raw
 The send_raw method sends raw data on an interface.
+
 Syntax:
-send_raw(<Interface Name>, <data>)
-Interface Name	Name of the interface to send the raw data on.
-Data	Raw ruby string of data to send.
+``` send_raw(<Interface Name>, <data>) ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Interface Name | Name of the interface to send the raw data on. |
+|Data | Raw ruby string of data to send. |
 
 Example:
+```
 send_raw("INST1INT", data)
-send_raw_file
+```
+
+#### send_raw_file
 The send_raw_file method sends raw data on an interface from a file.
+
 Syntax:
-send_raw_file(<Interface Name>, <filename>)
-Interface Name	Name of the interface to send the raw data on.
-filename	Full path to the file with the data to send.
+``` send_raw_file(<Interface Name>, <filename>) ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Interface Name | Name of the interface to send the raw data on. |
+| filename | Full path to the file with the data to send. |
 
 Example:
+```
 send_raw_file("INST1INT", "/home/user/data_to_send.bin")
-get_cmd_list
+```
+
+#### get_cmd_list
 The get_cmd_list method returns an array of the commands that are available for a particular target.  The returned array is an array of array swhere each subarray contains the command name and description.
+
 Syntax:
-get_cmd_list("<Target Name>")
-Target Name	Name of the target.
+``` get_cmd_list("<Target Name>") ```
+
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target. |
 
 Example:
+```
 cmd_list = get_cmd_list("INST")
 puts cmd_list.inspect # [['TARGET_NAME', 'DESCRIPTION'], ...]
-get_cmd_param_list
+```
+
+#### get_cmd_param_list
 The get_cmd_param_list method returns an array of the command parameters that are available for a particular command.   The returned array is an array of arrays where each subarray contains [parameter_name, default_value, states_hash, description, units_full, units, required_flag]
+
 Syntax:
-get_cmd_param_list("<Target Name>", "<Command Name>")
-Target Name	Name of the target.
-Command Name	Name of the command.
+``` get_cmd_param_list("<Target Name>", "<Command Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target. |
+| Command Name | Name of the command. |
  
 Example:
+```
 cmd_param_list = get_cmd_param_list("INST", "COLLECT")
 puts cmd_param_list.inspect # [["CCSDSVER", 0, nil, "CCSDS primary header version number", nil, nil, false], ...]
-get_cmd_hazardous
+```
+
+#### get_cmd_hazardous
 The get_cmd_hazardous method returns true/false indicating whether a particular command is flagged as hazardous.
+
 Syntax:
+```
 get_cmd_hazardous("<Target Name>", "<Command Name>", <Command Params - optional>)
-Target Name	Name of the target.
-Command Name	Name of the command.
-Command Params	Hash of the parameters given to the command (optional). Note that some commands are only hazardous based on parameter states.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target. |
+| Command Name | Name of the command. |
+| Command Params | Hash of the parameters given to the command (optional). Note that some commands are only hazardous based on parameter states. |
 
 Example:
+```
 hazardous = get_cmd_hazardous("INST", "COLLECT", {'TYPE' => 'SPECIAL'})
-Handling Telemetry
+```
+
+### Handling Telemetry
 These methods allow the user to interact with telemetry items.
-check
+
+#### check
 The check method performs a verification of a telemetry item using its converted telemetry type. If the verification fails then the script will be paused with an error. If no comparision is given to check then the telemetry item is simply printed to the script output.   Note: In most cases using wait_check is a better choice than using check.
+
 Syntax:
+```
 check("<Target Name> <Packet Name> <Item Name> <Comparison - optional>")
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Comparison	A comparison to perform against the telemetry item. If a comparison is not given then the telemetry item will just be printed into the script log.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Comparison | A comparison to perform against the telemetry item. If a comparison is not given then the telemetry item will just be printed into the script log. |
 
 Example:
+```
 check("INST HEALTH_STATUS COLLECTS > 1")
- 
-check_raw
+ ```
+
+#### check_raw
 The check_raw method performs a verification of a telemetry item using its raw telemetry type. If the verification fails then the script will be paused with an error. If no comparision is given to check then the telemetry item is simply printed to the script output.  Note: In most cases using wait_check_raw is a better choice than using check_raw.
+
 Syntax:
+```
 check_raw("<Target Name> <Packet Name> <Item Name> <Comparison>")
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Comparison	A comparison to perform against the telemetry item. If a comparison is not given then the telemetry item will just be printed into the script log. If a comparison is not given then the telemetry item will just be printed into the script log.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Comparison | A comparison to perform against the telemetry item. If a comparison is not given then the telemetry item will just be printed into the script log. If a comparison is not given then the telemetry item will just be printed into the script log. |
 
 Example:
+```
 check_raw("INST HEALTH_STATUS COLLECTS > 1")
- 
-check_formatted
+```
+
+#### check_formatted
 The check_formatted method performs a verification of a telemetry item using its formatted telemetry type. If the verification fails then the script will be paused with an error. If no comparision is given to check then the telemetry item is simply printed to the script output.  
+
 Syntax:
+```
 check_formatted("<Target Name> <Packet Name> <Item Name> <Comparison>")
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Comparison	A comparison to perform against the telemetry item. If a comparison is not given then the telemetry item will just be printed into the script log. If a comparison is not given then the telemetry item will just be printed into the script log.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Comparison | A comparison to perform against the telemetry item. If a comparison is not given then the telemetry item will just be printed into the script log. If a comparison is not given then the telemetry item will just be printed into the script log. |
  
 Example:
+```
 check_formatted("INST HEALTH_STATUS COLLECTS == '1'")
- 
-check_with_units
+```
+
+#### check_with_units
 The check_with_units method performs a verification of a telemetry item using its formatted with units telemetry type. If the verification fails then the script will be paused with an error. If no comparision is given to check then the telemetry item is simply printed to the script output. 
+
 Syntax:
+```
 check_with_units("<Target Name> <Packet Name> <Item Name> <Comparison>")
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Comparison	A comparison to perform against the telemetry item. If a comparison is not given then the telemetry item will just be printed into the script log. If a comparison is not given then the telemetry item will just be printed into the script log.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Comparison | A comparison to perform against the telemetry item. If a comparison is not given then the telemetry item will just be printed into the script log. If a comparison is not given then the telemetry item will just be printed into the script log. |
   
 Example:
+```
 check_with_units("INST HEALTH_STATUS COLLECTS == '1'")
-check_tolerance
+```
+
+#### check_tolerance
 The check_tolerance method checks a converted telemetry item against an expected value with a tolerance. If the verification fails then the script will be paused with an error.  Note: In most cases using wait_check_tolerance is a better choice than using check_tolerance.
+
 Syntax:
+```
 check_tolerance("<Target Name> <Packet Name> <Item Name>", <Expected Value>, <Tolerance>)
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Expected Value	Expected value of the telemetry item.
-Tolerance	± Tolerance on the expected value.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Expected Value | Expected value of the telemetry item. |
+| Tolerance | ± Tolerance on the expected value. |
  
 Example:
+```
 check_tolerance("INST HEALTH_STATUS COLLECTS", 10.0, 5.0)
-check_tolerance_raw
+```
+
+#### check_tolerance_raw
 The check_tolerance_raw method checks a raw telemetry item against an expected value with a tolerance. If the verification fails then the script will be paused with an error.  Note: In most cases using wait_check_tolerance_raw is a better choice than using check_tolerance_raw.
+
 Syntax:
+```
 check_tolerance_raw("<Target Name> <Packet Name> <Item Name>", <Expected Value>, <Tolerance>)
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Expected Value	Expected value of the telemetry item.
-Tolerance	± Tolerance on the expected value.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Expected Value | Expected value of the telemetry item. |
+| Tolerance | ± Tolerance on the expected value. |
 
 Example:
+```
 check_tolerance_raw("INST HEALTH_STATUS COLLECTS", 10.0, 5.0)
-check_expression
+```
+
+#### check_expression
 The check_expression method evaluates an expression. If the expression evaluates to false the script will be paused with an error. This method can be used to perform more complicated comparisons than using check as shown in the example.  Note: In most cases using wait_check_expression is a better choice than using check_expression.
+
 Syntax:
-check_expression("<Expression>")
-Expression	A ruby expression to evaluate.
+``` check_expression("<Expression>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Expression | A ruby expression to evaluate. |
  
 Example:
+```
 check_expression("tlm('INST HEALTH_STATUS COLLECTS') > 5 and tlm('INST HEALTH_STATUS TEMP1') > 25.0")
-tlm
+```
+
+#### tlm
 The tlm method reads the converted form of a specified telemetry item.
+
 Syntax:
-tlm("<Target Name> <Packet Name> <Item Name>")
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
+``` tlm("<Target Name> <Packet Name> <Item Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
  
 Example:
+```
 value = tlm("INST HEALTH_STATUS COLLECTS")
+```
 
-tlm_raw
+#### tlm_raw
 The tlm_raw method reads the raw form of a specified telemetry item.
-Syntax:
-tlm_raw("<Target Name> <Packet Name> <Item Name>")
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
- 
-Example:
-value = tlm_raw("INST HEALTH_STATUS COLLECTS")
 
-tlm_formatted
+Syntax:
+``` tlm_raw("<Target Name> <Packet Name> <Item Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+ 
+Example:
+```
+value = tlm_raw("INST HEALTH_STATUS COLLECTS")
+```
+
+#### tlm_formatted
 The tlm_formatted method reads the formatted form of a specified telemetry item.
+
 Syntax:
-tlm_formatted("<Target Name> <Packet Name> <Item Name>")
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
+``` tlm_formatted("<Target Name> <Packet Name> <Item Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
  
 Example:
+```
 value = tlm_formatted("INST HEALTH_STATUS COLLECTS")
-tlm_with_units
+```
+
+#### tlm_with_units
 The tlm_with_units method reads the formatted with units form of a specified telemetry item.
+
 Syntax:
-tlm_with_units("<Target Name> <Packet Name> <Item Name>")
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
+``` tlm_with_units("<Target Name> <Packet Name> <Item Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
  
 Example:
+```
 value = tlm_with_units("INST HEALTH_STATUS COLLECTS")
-tlm_variable
- 
+```
+
+#### tlm_variable
 The tlm_variable method reads a specified telemetry item with a variable value type.
  
 Syntax:
-tlm_variable("<Target Name> <Packet Name> <Item Name>", <Value Type>)
+``` tlm_variable("<Target Name> <Packet Name> <Item Name>", <Value Type>) ```
  
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Value Type	Value Type to read. :RAW, :CONVERTED, :FORMATTED, or :WITH_UNITS
- 
- 
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Value Type | Value Type to read. :RAW, :CONVERTED, :FORMATTED, or :WITH_UNITS |
  
 Example:
+```
 value = tlm_variable("INST HEALTH_STATUS COLLECTS", :RAW)
- 
-get_tlm_packet
+```
+
+#### get_tlm_packet
 The get_tlm_packet method returns the names, values, and limits states of all telemetry items in a specified packet.    The value is returned as an array of arrays with each entry containing [item_name, item_value, limits_state].
-Syntax:
-get_tlm_packet("<Target Name>", "<Packet Name>", value_type)
 
-Target Name	Name of the target.
-Packet Name	Name of the packet.
-value_type	Telemetry Type to read the values in. :RAW, :CONVERTED, :FORMATTED, or :WITH_UNITS. Defaults to :CONVERTED
+Syntax:
+``` get_tlm_packet("<Target Name>", "<Packet Name>", value_type) ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target. |
+| Packet Name | Name of the packet. |
+| value_type | Telemetry Type to read the values in. :RAW, :CONVERTED, :FORMATTED, or :WITH_UNITS. Defaults to :CONVERTED |
 
 Example:
+```
 names_values_and_limits_states = get_tlm_packet("INST", "HEALTH_STATUS", :FORMATTED)
-get_tlm_values
+```
+
+#### get_tlm_values
 The get_tlm_values method returns the values, limits_states, limits_settings, and current limits_set for a specified set of telemetry items. Items can be in any telemetry packet in the system. They can all be retrieved using the same value type or a specific value type can be specified for each item.
+
 Syntax:
+```
 values, limits_states, limits_settings, limits_set = get_tlm_values(<items>, <value_types>)
-items	Array of item arrays of the form [[Target Name #1, Packet Name #1, Item Name #1], … ]
-value_types	Telemetry Type to read the values in. :RAW, :CONVERTED, :FORMATTED, or :WITH_UNITS. Defaults to :CONVERTED . May be specified as a single symbol that applies to all items or an array of symbols, one for each item.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| items | Array of item arrays of the form [[Target Name #1, Packet Name #1, Item Name #1], … ] |
+| value_types | Telemetry Type to read the values in. :RAW, :CONVERTED, :FORMATTED, or :WITH_UNITS. Defaults to :CONVERTED . May be specified as a single symbol that applies to all items or an array of symbols, one for each item. |
 
 Example:
+```
 values, limits_states, limits_settings, limits_set = get_tlm_values([[INST", "ADCS", "Q1"], ["INST", "ADCS", "Q2"]], [:FORMATTED, :WITH_UNITS])
-get_tlm_list
+```
+
+#### get_tlm_list
 The get_tlm_list method returns an array of the telemetry packets and their descriptions that are available for a particular target.
+
 Syntax:
+```
 packet_names_and_descriptions = get_tlm_pkt_list("<Target Name>")
-Target Name	Name of the target.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target. |
  
 Example:
+```
 packet_names_and_descriptions = = get_tlm_list("INST")
-get_tlm_item_list
+```
+
+#### get_tlm_item_list
 The get_tlm_item_list method returns an array of the telemetry items that are available for a particular telemetry packet.  The returned value is an array of arrays where each subarray contains [item_name, item_states_hash, description]
+
 Syntax:
-get_tlm_item_list("<Target Name>", "<Packet Name>")
-Target Name	Name of the target.
-Packet Name	Name of the telemetry packet.
+``` get_tlm_item_list("<Target Name>", "<Packet Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target. |
+| Packet Name | Name of the telemetry packet. |
  
 Example:
+```
 item_names_states_and_descriptions = get_tlm_item_list("INST", "HEALTH_STATUS")
-get_tlm_details
+```
+
+#### get_tlm_details
 The get_tlm_details method returns an array with details about the specified telemetry items such as their limits and states.
+
 Syntax:
-get_tlm_item_details(<items>)
-items	Array of item arrays of the form [[Target Name #1, Packet Name #1, Item Name #1], … ]
+``` get_tlm_item_details(<items>) ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| items | Array of item arrays of the form [[Target Name #1, Packet Name #1, Item Name #1], … ] |
  
 Example:
+```
 details = get_tlm_item_details("INST", "HEALTH_STATUS", "COLLECTS")
-set_tlm
+```
+
+#### set_tlm
 The set_tlm method sets a telemetry item value in the Command and Telemetry Server. This value will be overwritten if a new packet is received from an interface.  For that reason this method is most useful if interfaces are disconnected or for testing via the Script Runner disconnect mode. (Note that in disconnect mode it will only set telemetry within ScriptRunner. Other tools like TlmViewer will not reflect any changes) Manually setting telemetry values allows for the execution of many logical paths in scripts.
+
 Syntax:
-set_tlm("<Target> <Packet> <Item> = <Value>")
-Target	Target name
-Packet	Packet name
-Item	Item name
-Value	Value to set
+``` set_tlm("<Target> <Packet> <Item> = <Value>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target | Target name |
+| Packet | Packet name |
+| Item | Item name |
+| Value | Value to set |
 
 Example:
+```
 set_tlm("INST HEALTH_STATUS COLLECTS = 5")
 check("INST HEALTH_STATUS COLLECTS == 5") # This will pass since we just set it to 5
-set_tlm_raw
+```
+
+#### set_tlm_raw
 The set_tlm_raw method sets a raw telemetry item value in the Command and Telemetry Server. This value will be overwritten if a new packet is received from an interface.  For that reason this method is most useful if interfaces are disconnected or for testing via the Script Runner disconnect mode. (Note that in disconnect mode it will only set telemetry within ScriptRunner. Other tools like TlmViewer will not reflect any changes) Manually setting telemetry values allows for the execution of many logical paths in scripts.
+
 Syntax:
-set_tlm_raw("<Target> <Packet> <Item> = <Value>")
-Target	Target name
-Packet	Packet name
-Item	Item name
-Value	Value to set
+``` set_tlm_raw("<Target> <Packet> <Item> = <Value>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target | Target name |
+| Packet | Packet name |
+| Item | Item name |
+| Value | Value to set |
  
 Example:
+```
 # Assuming TEMP1 is defined with a conversion (as it is in the COSMOS demo)
 set_tlm("INST HEALTH_STATUS TEMP1 = 5")
 check_tolerance("INST HEALTH_STATUS TEMP1", 5, 0.5) # Pass
 set_tlm_raw("INST HEALTH_STATUS TEMP1 = 5")
 check_tolerance("INST HEALTH_STATUS TEMP1", 5, 0.5) # Fail because we set the raw value not the converted value 
-Packet Data Subscriptions
-Methods for subscribing to specific packets of data. This provides an interface to ensure that each telemetry packet is received and handled rather than relying on polling where some data may be missed.
-subscribe_packet_data
- 
-The subscribe_packet_data method allows the user to listen for one or more telemetry packets of data to arrive. A unique id is returned to the tool which is used to retrieve the data. The subscribed packets are placed into a queue where they can then be processed one at a time.
- 
-Syntax:
-subscribe_packet_data(packets, queue_size)
- 
-packets	Nested array of target name/packet name pairs that the user wishes to subscribe to.
-queue_size	Number of packets to let queue up before dropping the connection. Defaults to 1000.
- 
- 
- 
-Example:
-id = subscribe_packet_data([['INST', 'HEALTH_STATUS'], ['INST', 'ADCS']], 2000)
- 
-unsubscribe_packet_data
- 
-The unsubscribe_packet_data method allows the user to stop listening for packet_data. This should be called to reduce the server's load if the subscription is no longer needed.
- 
-Syntax:
-unsubscribe_packet_data(id)
- 
-id	Unique id given to the tool by subscribe_packet_data.
- 
+```
 
- 
-Example:
-unsubscribe_packet_data(id)
- 
-get_packet
- 
-Receives a subscribed telemetry packet.
- 
-If get_packet is called non-blocking <non_block> = true, get_packet will raise an error if the queue is empty.
+### Packet Data Subscriptions
+Methods for subscribing to specific packets of data. This provides an interface to ensure that each telemetry packet is received and handled rather than relying on polling where some data may be missed.
+
+#### subscribe_packet_data
+ The subscribe_packet_data method allows the user to listen for one or more telemetry packets of data to arrive. A unique id is returned to the tool which is used to retrieve the data. The subscribed packets are placed into a queue where they can then be processed one at a time.
  
 Syntax:
-get_packet(id, non_block (optional))
+``` subscribe_packet_data(packets, queue_size) ```
  
-id	Unique id given to the tool by subscribe_packet_data.
-non_block	Boolean to indicate if the method should block until an packet of data is received or not. Defaults to false, blocks reading data from queue.
+| Parameter | Description |
+| -------- | --------------------------------- |
+| packets | Nested array of target name/packet name pairs that the user wishes to subscribe to. |
+| queue_size | Number of packets to let queue up before dropping the connection. Defaults to 1000. |
+
+Example:
+```
+id = subscribe_packet_data([['INST', 'HEALTH_STATUS'], ['INST', 'ADCS']], 2000)
+```
+
+#### unsubscribe_packet_data
+ The unsubscribe_packet_data method allows the user to stop listening for packet_data. This should be called to reduce the server's load if the subscription is no longer needed.
  
+Syntax:
+``` unsubscribe_packet_data(id) ```
  
+| Parameter | Description |
+| -------- | --------------------------------- |
+| id | Unique id given to the tool by subscribe_packet_data. |
  
 Example:
+```
+unsubscribe_packet_data(id)
+```
+
+#### get_packet
+Receives a subscribed telemetry packet. If get_packet is called non-blocking <non_block> = true, get_packet will raise an error if the queue is empty.
  
+Syntax:
+``` get_packet(id, non_block (optional)) ```
+
+| Parameter | Description |
+| -------- | --------------------------------- | 
+| id | Unique id given to the tool by subscribe_packet_data. |
+| non_block | Boolean to indicate if the method should block until an packet of data is received or not. Defaults to false, blocks reading data from queue. |
+ 
+Example:
+```
 packet = get_packet(id)
- 
 value = packet.read('ITEM_NAME')
- 
-get_packet_data
- 
+```
+
+#### get_packet_data
 NOTE:  Most users will want to use get_packet() instead of this lower level method.  The get_packet_data method returns a ruby string containing the packet data from a specified telemetry packet. It also returns which telemetry packet the data is from. Can be run in a non-blocking or blocking manner. Packets are queued after calling subscribe_packet_data and none will be lost. If 1000 (or whatever queue_size was specified in subscribe_packet_data) packets are queued and get_packet_data has not been called or has not been keeping up, then the subscription will be dropped.
  
 The returned packet data can be used to populate a packet object. A packet object can be obtained from the System object.
@@ -731,15 +1007,15 @@ The returned packet data can be used to populate a packet object. A packet objec
 If get_packet_data is called non-blocking <non_block> = true, get_packet_data will raise an error if the queue is empty.
  
 Syntax:
-get_packet_data(id, non_block)
+``` get_packet_data(id, non_block) ```
  
-id	Unique id given to the tool by subscribe_packet_data.
-non_block	Boolean to indicate if the method should block until an packet of data is received or not. Defaults to false, blocks reading data from queue.
- 
- 
+| Parameter | Description |
+| -------- | --------------------------------- |
+| id | Unique id given to the tool by subscribe_packet_data. |
+| non_block | Boolean to indicate if the method should block until an packet of data is received or not. Defaults to false, blocks reading data from queue. | 
  
 Example:
- 
+```
 id = subscribe_packet_data([[“TGT, “PKT1”], [“TGT”, “PKT2”]]) # note double nested array
  
 buffer, target_name, packet_name, received_time, received_count = get_packet_data(id)
@@ -747,688 +1023,1111 @@ packet = System.telemetry.packet(target_name, packet_name).clone
 packet.buffer = buffer
 packet.received_time = received_time
 packet.received_count = received_count
+```
 
-Delays
+### Delays
 These methods allow the user to pause the script to wait for telemetry to change or for an amount of time to pass.
-wait
+
+#### wait
 The wait method pauses the script for a configurable amount of time or until a converted telemetry item meets given criteria. It supports three different syntaxes as shown. If no parameters are given then an infinite wait occurs until the user presses Go.   Note that on a timeout, wait does not stop the script, usually wait_check is a better choice.
+
 Syntax:
+``` 
 wait()
-
 wait(<Time>)
-Time	Time in Seconds to delay for.	 
+```
 
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Time | Time in Seconds to delay for. |
+
+```
 wait("<Target Name> <Packet Name> <Item Name> <Comparison>", <Timeout>, <Polling Rate (optional)>)
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Comparison	A comparison to perform against the telemetry item.
-Timeout	Timeout in seconds. Script will proceed if the wait statement times out waiting for the comparison to be true.
-Polling Rate	How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Comparison | A comparison to perform against the telemetry item. |
+| Timeout | Timeout in seconds. Script will proceed if the wait statement times out waiting for the comparison to be true. |
+| Polling Rate | How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified. |
 
 Examples:
+```
 wait()
 wait(5)
 wait("INST HEALTH_STATUS COLLECTS == 3", 10)
-wait_raw
+```
+
+#### wait_raw
 The wait_raw method pauses the script for a configurable amount of time or until a raw telemetry item meets given criteria. It supports two different syntaxes as shown. If no parameters are given then an infinite wait occurs until the user presses Go.  Note that on a timeout, wait_raw does not stop the script, usually wait_check_raw is a better choice.
+
 Syntax:
-wait_raw(<Time>)
-Time	Time in Seconds to delay for.	 
- 
+``` wait_raw(<Time>) ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Time | Time in Seconds to delay for. |
+
+```
 wait_raw("<Target Name> <Packet Name> <Item Name> <Comparison>", <Timeout>, <Polling Rate (optional)>)
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Comparison	A comparison to perform against the telemetry item.
-Timeout	Timeout in seconds. Script will proceed if the wait statement times out waiting for the comparison to be true.
-Polling Rate	How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Comparison | A comparison to perform against the telemetry item. |
+| Timeout | Timeout in seconds. Script will proceed if the wait statement times out waiting for the comparison to be true. |
+| Polling Rate | How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified. |
 
 Examples:
+```
 wait_raw(5)
 wait_raw("INST HEALTH_STATUS COLLECTS == 3", 10)
-wait_tolerance
+```
+
+#### wait_tolerance
 The wait_tolerance method pauses the script for a configurable amount of time or until a converted telemetry item meets equals an expected value within a tolerance.  Note that on a timeout, wait_tolerance does not stop the script, usually wait_check_tolerance is a better choice.
+
 Syntax:
+```
 wait_tolerance("<Target Name> <Packet Name> <Item Name>", <Expected Value>, <Tolerance>, <Timeout>, <Polling Rate (optional)>)
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Expected Value	Expected value of the telemetry item.
-Tolerance	± Tolerance on the expected value.
-Timeout	Timeout in seconds. Script will proceed if the wait statement times out waiting for the comparison to be true.
-Polling Rate	How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Expected Value | Expected value of the telemetry item. |
+| Tolerance | ± Tolerance on the expected value. |
+| Timeout | Timeout in seconds. Script will proceed if the wait statement times out waiting for the comparison to be true. |
+| Polling Rate | How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified. |
  
 Examples:
+```
 wait_tolerance("INST HEALTH_STATUS COLLECTS", 10.0, 5.0, 10)
-wait_tolerance_raw
+```
+
+#### wait_tolerance_raw
 The wait_tolerance_raw method pauses the script for a configurable amount of time or until a raw telemetry item meets equals an expected value within a tolerance.  Note that on a timeout, wait_tolerance_raw does not stop the script, usually wait_check_tolerance_raw is a better choice.
+
 Syntax:
+```
 wait_tolerance_raw("<Target Name> <Packet Name> <Item Name>", <Expected Value>, <Tolerance>, <Timeout>, <Polling Rate (optional)>)
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Expected Value	Expected value of the telemetry item.
-Tolerance	± Tolerance on the expected value.
-Timeout	Timeout in seconds. Script will proceed if the wait statement times out waiting for the comparison to be true.
-Polling Rate	How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Expected Value | Expected value of the telemetry item. |
+| Tolerance | ± Tolerance on the expected value. |
+| Timeout | Timeout in seconds. Script will proceed if the wait statement times out waiting for the comparison to be true. |
+| Polling Rate | How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified. |
 
 Examples:
+```
 wait_tolerance_raw("INST HEALTH_STATUS COLLECTS", 10.0, 5.0, 10)
-wait_expression
+```
+
+#### wait_expression
 The wait_expression method pauses the script until an expression is evaluated to be true or a timeout occurs. If a timeout occurs the script will continue. This method can be used to perform more complicated comparisons than using wait as shown in the example.  Note that on a timeout, wait_expression does not stop the script, usually wait_check_expression is a better choice.
+
 Syntax:
+```
 wait_expression("<Expression>", <Timeout>, <Polling Rate (optional)>)
-Expression	A ruby expression to evaluate.
-Timeout	Timeout in seconds. Script will proceed if the wait statement times out waiting for the comparison to be true.
-Polling Rate	How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Expression | A ruby expression to evaluate. |
+| Timeout | Timeout in seconds. Script will proceed if the wait statement times out waiting for the comparison to be true. |
+| Polling Rate | How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified. |
 
 Example:
+```
 wait_expression("tlm('INST HEALTH_STATUS COLLECTS') > 5 and tlm('INST HEALTH_STATUS TEMP1') > 25.0", 10)
-wait_packet
+```
+
+#### wait_packet
 The wait_packet method pauses the script until a certain number of packets have been received. If a timeout occurs the script will continue.   Note that on a timeout, wait_packet does not stop the script, usually wait_check_packet is a better choice.
+
 Syntax:
+```
 wait_packet("<Target>", "<Packet>", <Num Packets>, <Timeout>, <Polling Rate (optional)>)
-Target	The target name
-Packet	The packet name
-Num Packets	The number of packets to receive
-Timeout	Timeout in seconds.
-Polling Rate	How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target | The target name |
+| Packet | The packet name |
+| Num Packets | The number of packets to receive |
+| Timeout | Timeout in seconds. |
+| Polling Rate | How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified. |
 
 Example:
+```
 wait_packet('INST', 'HEALTH_STATUS', 5, 10) # Wait for 5 INST HEALTH_STATUS packets over 10s
-wait_check
+```
+
+#### wait_check
 The wait_check method combines the wait and check keywords into one. This pauses the script until the converted value of a telemetry item meets given criteria or times out. On a timeout the script stops.
+
 Syntax:
+```
 wait_check("<Target Name> <Packet Name> <Item Name> <Comparison>", <Timeout>, <Polling Rate (optional)>)
+```
 
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Comparison	A comparison to perform against the telemetry item.
-Timeout	Timeout in seconds. Script will stop if the wait statement times out waiting for the comparison to be true.
-Polling Rate	How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified.
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Comparison | A comparison to perform against the telemetry item. |
+| Timeout | Timeout in seconds. Script will stop if the wait statement times out waiting for the comparison to be true. |
+| Polling Rate | How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified. |
 
 Example:
+```
 wait_check("INST HEALTH_STATUS COLLECTS > 5", 10)
-wait_check_raw
+```
+
+#### wait_check_raw
 The wait_check_raw method combines the wait_raw and check_raw keywords into one. This pauses the script until the raw value of a telemetry item meets given criteria or times out. On a timeout the script stops.
+
 Syntax:
+```
 wait_check_raw("<Target Name> <Packet Name> <Item Name> <Comparison>", <Timeout>, <Polling Rate (optional)>)
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Comparison	A comparison to perform against the telemetry item.
-Timeout	Timeout in seconds. Script will stop if the wait statement times out waiting for the comparison to be true.
-Polling Rate	How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Comparison | A comparison to perform against the telemetry item. |
+| Timeout | Timeout in seconds. Script will stop if the wait statement times out waiting for the comparison to be true. |
+| Polling Rate | How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified. |
 
 Example:
+```
 wait_check_raw("INST HEALTH_STATUS COLLECTS > 5", 10)
-wait_check_tolerance
+```
+
+#### wait_check_tolerance
 The wait_check_tolerance method pauses the script for a configurable amount of time or until a converted telemetry item equals an expected value within a tolerance. On a timeout the script stops.
+
 Syntax:
+```
 wait_check_tolerance("<Target Name> <Packet Name> <Item Name>", <Expected Value>, <Tolerance>, <Timeout>, <Polling Rate (optional)>)
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Expected Value	Expected value of the telemetry item.
-Tolerance	± Tolerance on the expected value.
-Timeout	Timeout in seconds. Script will proceed if the wait statement times out waiting for the comparison to be true.
-Polling Rate	How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Expected Value | Expected value of the telemetry item. |
+| Tolerance | ± Tolerance on the expected value. |
+| Timeout | Timeout in seconds. Script will proceed if the wait statement times out waiting for the comparison to be true. |
+| Polling Rate | How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified. |
 
 Examples:
+```
 wait_check_tolerance("INST HEALTH_STATUS COLLECTS", 10.0, 5.0, 10)
-wait_check_tolerance_raw
+```
+
+#### wait_check_tolerance_raw
 The wait_check_tolerance_raw method pauses the script for a configurable amount of time or until a raw telemetry item meets equals an expected value within a tolerance. On a timeout the script stops.
+
 Syntax:
+```
 wait_check_tolerance_raw("<Target Name> <Packet Name> <Item Name>", <Expected Value>, <Tolerance>, <Timeout>, <Polling Rate (optional)>)
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Expected Value	Expected value of the telemetry item.
-Tolerance	± Tolerance on the expected value.
-Timeout	Timeout in seconds. Script will proceed if the wait statement times out waiting for the comparison to be true.
-Polling Rate	How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Expected Value | Expected value of the telemetry item. |
+| Tolerance | ± Tolerance on the expected value. |
+| Timeout | Timeout in seconds. Script will proceed if the wait statement times out waiting for the comparison to be true. |
+| Polling Rate | How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified. |
 
 Examples:
+```
 wait_check_tolerance_raw("INST HEALTH_STATUS COLLECTS", 10.0, 5.0, 10)
-wait_check_expression
+```
+
+#### wait_check_expression
 The wait_check_expression method pauses the script until an expression is evaluated to be true or a timeout occurs. If a timeout occurs the script will stop. This method can be used to perform more complicated comparisons than using wait as shown in the example.
+
 Syntax:
+```
 wait_check_expression("<Expression>", <Timeout>, <Polling Rate (optional)>)
-Expression	A ruby expression to evaluate.
-Timeout	Timeout in seconds. Script will stop if the wait statement times out waiting for the comparison to be true.
-Polling Rate	How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Expression | A ruby expression to evaluate. |
+| Timeout | Timeout in seconds. Script will stop if the wait statement times out waiting for the comparison to be true. |
+| Polling Rate | How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified. |
 
 Example:
+```
 wait_check_expression("tlm('INST HEALTH_STATUS COLLECTS') > 5 and tlm('INST HEALTH_STATUS TEMP1') > 25.0", 10)
-wait_check_packet
+```
+
+### wait_check_packet
 The wait_check_packet method pauses the script until a certain number of packets have been received. If a timeout occurs the script will stop.
+
 Syntax:
+```
 wait_check_packet("<Target>", "<Packet>", <Num Packets>, <Timeout>, <Polling Rate (optional)>)
-Target	The target name
-Packet	The packet name
-Num Packets	The number of packets to receive
-Timeout	Timeout in seconds. Script will stop if the wait statement times out waiting specified number of packets.
-Polling Rate	How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target | The target name |
+| Packet | The packet name |
+| Num Packets | The number of packets to receive |
+| Timeout | Timeout in seconds. Script will stop if the wait statement times out waiting specified number of packets. |
+| Polling Rate | How often the comparison is evaluated in seconds. Defaults to 0.25 if not specified. |
 
 Example:
+```
 wait_check_packet('INST', 'HEALTH_STATUS', 5, 10) # Wait for 5 INST HEALTH_STATUS packets over 10s
-Limits
+```
+
+### Limits
 These methods deal with handling telemetry limits.
-limits_enabled?
+
+#### limits_enabled?
 The limits_enabled? method returns true/false depending on whether limits are enabled for a telemetry item.
+
 Syntax:
-limits_enabled?("<Target Name> <Packet Name> <Item Name>")
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
+``` limits_enabled?("<Target Name> <Packet Name> <Item Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name| Name of the telemetry item. |
 
 Example:
+```
 enabled = limits_enabled?("INST HEALTH_STATUS TEMP1")
-enable_limits
+```
+
+#### enable_limits
 The enable_limits method enables limits monitoring for the specified telemetry item.
+
 Syntax:
-enable_limits("<Target Name> <Packet Name> <Item Name>")
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
+``` enable_limits("<Target Name> <Packet Name> <Item Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
 
 Example:
+```
 enable_limits("INST HEALTH_STATUS TEMP1")
-disable_limits
+```
+
+#### disable_limits
 The disable_limits method disables limits monitoring for the specified telemetry item.
+
 Syntax:
-disable_limits("<Target Name> <Packet Name> <Item Name>")
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
+``` disable_limits("<Target Name> <Packet Name> <Item Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
 
 Example:
+```
 disable_limits("INST HEALTH_STATUS TEMP1")
-enable_limits_group
+```
+
+#### enable_limits_group
 The enable_limits_group method enables limits monitoring on a set of telemetry items specified in a limits group.
+
 Syntax:
-enable_limits_group("<Limits Group Name>")
-Limits Group Name	Name of the limits group.
+``` enable_limits_group("<Limits Group Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Limits Group Name | Name of the limits group. |
  
 Example:
+```
 enable_limits_group("SAFE_MODE")
-disable_limits_group
+```
+
+#### disable_limits_group
 The disable_limits_group method disables limits monitoring on a set of telemetry items specified in a limits group.
+
 Syntax:
-disable_limits_group("<Limits Group Name>")
-Limits Group Name	Name of the limits group.
+``` disable_limits_group("<Limits Group Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Limits Group Name | Name of the limits group. |
 
 Example:
+```
 disable_limits_group("SAFE_MODE")
- 
-get_limits_groups
- 
+```
+
+#### get_limits_groups
 The get_limits_groups method returns the list of limits groups in the system.
  
 Syntax:
-get_limits_groups()
+``` get_limits_groups() ```
 
 Example:
+```
 limits_groups = get_limits_groups()
-set_limits_set
+```
+
+#### set_limits_set
 The set_limits_set method sets the current limits set. The default limits set is :DEFAULT.
+
 Syntax:
-set_limits_set("<Limits Set Name>")
-Limits Set Name	Name of the limits set.
+``` set_limits_set("<Limits Set Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Limits Set Name | Name of the limits set. |
 
 Example:
+```
 set_limits_set("DEFAULT")
-get_limits_set
+```
+
+#### get_limits_set
 The get_limits_set method returns the name of the current limits set. The default limits set is :DEFAULT.
+
 Syntax:
-get_limits_set()
+``` get_limits_set() ```
 
 Example:
+```
 limits_set = get_limits_set()
-get_limits_sets
+```
+
+#### get_limits_sets
 The get_limits_sets method returns the list of limits sets in the system.
+
 Syntax:
-get_limits_sets()
+``` get_limits_sets() ```
 
 Example:
+```
 limits_sets = get_limits_sets()
+```
  
-get_limits
+#### get_limits
 The get_limits method returns limits settings for a telemetry point.
+
 Syntax:
+```
 get_limits(<Target Name>, <Packet Name>, <Item Name>, <Limits Set (optional)>)
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Limits Set	Get the limits for a specific limits set. If not given then it defaults to returning the settings for the current limits set.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Limits Set | Get the limits for a specific limits set. If not given then it defaults to returning the settings for the current limits set. |
 
 Example:
+```
 limits_set, persistence_setting, enabled, red_low, yellow_low, yellow_high, red_high, green_low, green_high = get_limits('INST', 'HEALTH_STATUS', 'TEMP1')
+```
 
-set_limits
+#### set_limits
 The set_limits_method sets limits settings for a telemetry point.  Note: In most cases it would be better to update your config files or use different limits sets rather than changing limits settings in realtime.
+
 Syntax:
+```
 set_limits(<Target Name>, <Packet Name>, <Item Name>, <Red Low>, <Yellow Low>, <Yellow High>, <Red High>, <Green Low (optional)>, <Green High (optional)>, <Limits Set (optional)>, <Persistence (optional)>, <Enabled (optional)>)
-Target Name	Name of the target of the telemetry item.
-Packet Name	Name of the telemetry packet of the telemetry item.
-Item Name	Name of the telemetry item.
-Red Low	Red Low setting for this limits set. Any value below this value will be make the item red.
-Yellow Low	Yellow Low setting for this limits set. Any value below this value but greater than Red Low will be make the item yellow.
-Yellow High	Yellow High setting for this limits set. Any value above this value but less than Red High will be make the item yellow.
-Red High	Red High setting for this limits set. Any value above this value will be make the item red.
-Green Low	Optional. If given, any value greater than Green Low and less than Green_High will make the item blue indicating a good operational value.
-Green High	Optional. If given, any value greater than Green Low and less than Green_High will make the item blue indicating a good operational value.
-Limits Set	Optional. Set the limits for a specific limits set. If not given then it defaults to setting limts for the :CUSTOM limits set.
-Persistence	Optional. Set the number of samples this item must be out of limits before changing limits state. Defaults to no change. Note: This affects all limits settings across limits sets.
-Enabled	Optional. Whether or not limits are enabled for this item. Defaults to true. Note: This affects all limits settings across limits sets.
+```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target of the telemetry item. |
+| Packet Name | Name of the telemetry packet of the telemetry item. |
+| Item Name | Name of the telemetry item. |
+| Red Low | Red Low setting for this limits set. Any value below this value will be make the item red. |
+| Yellow Low | Yellow Low setting for this limits set. Any value below this value but greater than Red Low will be make the item yellow. |
+| Yellow High | Yellow High setting for this limits set. Any value above this value but less than Red High will be make the item yellow. |
+| Red High | Red High setting for this limits set. Any value above this value will be make the item red. |
+| Green Low | Optional. If given, any value greater than Green Low and less than Green_High will make the item blue indicating a good operational value. |
+| Green High | Optional. If given, any value greater than Green Low and less than Green_High will make the item blue indicating a good operational value. |
+| Limits Set | Optional. Set the limits for a specific limits set. If not given then it defaults to setting limts for the :CUSTOM limits set. |
+| Persistence | Optional. Set the number of samples this item must be out of limits before changing limits state. Defaults to no change. Note: This affects all limits settings across limits sets. |
+| Enabled | Optional. Whether or not limits are enabled for this item. Defaults to true. Note: This affects all limits settings across limits sets. |
  
 Example:
+```
 set_limits('INST', 'HEALTH_STATUS', 'TEMP1', -10.0, 0.0, 50.0, 60.0, 30.0, 40.0, :TVAC, 1, true)
-get_out_of_limits
+```
+
+#### get_out_of_limits
 The get_out_of_limits method returns an array with the target_name, packet_name, item_name, and limits_state of all items that are out of their limits ranges.
+
 Syntax:
-get_out_of_limits()
+``` get_out_of_limits() ```
 
 Example:
+```
 out_of_limits_items = get_out_of_limits()
-get_overall_limits_state
+```
+
+#### get_overall_limits_state
 The get_overall_limits_state method returns the overall limits state for the COSMOS system.   Returns :GREEN, :YELLOW, :RED, or :STALE.
-Syntax: get_overall_limits_state(<ignored_items> (optional))
-Ignored Items	Array of arrays with items to ignore when determining the overall limits state. [['TARGET_NAME', 'PACKE_NAME', 'ITEM_NAME'], ...]
+
+Syntax: 
+``` get_overall_limits_state(<ignored_items> (optional)) ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Ignored Items | Array of arrays with items to ignore when determining the overall limits state. [['TARGET_NAME', 'PACKE_NAME', 'ITEM_NAME'], ...] |
 
 Example:
+```
 overall_limits_state = get_overall_limits_state()
 overall_limits_state = get_overall_limits_state([['INST', 'HEALTH_STATUS', 'TEMP1']])
-Limits Events
- 
+```
+
+### Limits Events
 Methods for handling limits events.
  
-subscribe_limits_events
- 
+#### subscribe_limits_events
 The subscribe_limits_events method allows the user to listen for events regarding telemetry items going out of limits or changes in limits set. A unique id is returned to the tool which is used to retrieve the events.
  
 Syntax:
-subscribe_limits_events(<Queue Size (optional)>)
+``` subscribe_limits_events(<Queue Size (optional)>) ```
  
-Queue Size	How many limits events to queue up before dropping the client. Defaults to 1000 if not given.
- 
- 
- 
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Queue Size | How many limits events to queue up before dropping the client. Defaults to 1000 if not given. |
+
 Example:
+```
 id = subscribe_limits_events()
- 
-unsubscribe_limits_events
- 
+```
+
+#### unsubscribe_limits_events
 The unsubscribe_limits_events method allows the user to stop listening for events regarding telemetry items going out of limits or changes in limits set.
  
 Syntax:
-unsubscribe_limits_events(<id>)
- 
-id	Unique id given to the user by subscribe_limits_events.
- 
- 
+``` unsubscribe_limits_events(<id>) ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| id | Unique id given to the user by subscribe_limits_events. |
  
 Example:
+```
 unsubscribe_limits_events(id)
- 
-get_limits_event
- 
+```
+
+#### get_limits_event
 The get_limits_event method returns a limits event to the user who has already subscribed to limits event. Can be run in a non-blocking or blocking manner.
  
 Syntax:
- 
-get_limits_event(<id>, <non_block (optional)>)
- 
-id	Unique id given to the tool by subscribe_limits_events.
-non_block	Boolean to indicate if the method should block until an event is received or not. Defaults to false.
- 
+``` get_limits_event(<id>, <non_block (optional)>) ```
 
+| Parameter | Description |
+| -------- | --------------------------------- |
+| id | Unique id given to the tool by subscribe_limits_events. |
+| non_block | Boolean to indicate if the method should block until an event is received or not. Defaults to false. |
  
 Example:
+```
 event = get_limits_event(id, true)
- 
 puts event.inspect # [:LIMITS_CHANGE, "TARGET_NAME", "PACKET_NAME", "ITEM_NAME", :OLD_STATE, :NEW_STATE)
- 
 puts event.inspect # [:LIMITS_SET, :NEW_LIMITS_SET)
- 
 puts event.inspect # [:LIMITS_SETTINGS, "TARGET_NAME", "PACKET_NAME", "ITEM_NAME", :LIMITS_SET, persistence_setting, enabled_flag, red_low, yellow_low, yellow_high, red_high, green_low, green_high)
+```
 
- 
-Targets
- 
+### Targets
 Methods for getting knowledge about targets.
  
-get_target_list
- 
+#### get_target_list
 The get_target_list method returns a list of the targets in the system in an array.
  
 Syntax:
-get_target_list()
- 
-
+``` get_target_list() ```
  
 Example:
+```
 targets = get_target_list()
+```
 
-Interfaces
+### Interfaces
 These methods allow the user to manipulate COSMOS interfaces.
-connect_interface
+
+#### connect_interface
 The connect_interface method connects to targets associated with a COSMOS interface.
+
 Syntax:
-connect_interface("<Interface Name>", <Interface Parameters (optional)>)
-Interface Name	Name of the interface.
-Interface Parameters	Parameters used to initialize the interface. If none are given then the interface will use the parameters that were given in the server configuration file.
+```connect_interface("<Interface Name>", <Interface Parameters (optional)>) ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Interface Name | Name of the interface. |
+| Interface Parameters | Parameters used to initialize the interface. If none are given then the interface will use the parameters that were given in the server configuration file. |
  
 Example:
+```
 connect_interface("INT1")
-disconnect_interface
+```
+
+#### disconnect_interface
 The disconnect_interface method disconnects from targets associated with a COSMOS interface.
+
 Syntax:
-disconnect_interface("<Interface Name>")
-Interface Name	Name of the interface.
+``` disconnect_interface("<Interface Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Interface Name| Name of the interface. |
 
 Example:
+```
 disconnect_interface("INT1")
-interface_state
+```
+
+#### interface_state
 The interface_state method retrieves the current state of a COSMOS interface. Returns either 'CONNECTED', 'DISCONNECTED', or 'ATTEMPTING'.
+
 Syntax:
-interface_state("<Interface Name>")
-Interface Name	Name of the interface.
+``` interface_state("<Interface Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Interface Name | Name of the interface. |
 
 Example:
+```
 interface_state("INT1")
-map_target_to_interface
+```
+
+#### map_target_to_interface
 The map_target_to_interface method allows a target to be mapped to an interface in realtime. If the target is already mapped to an interface it will be unmapped from the existing interface before being mapped to the new interface.
+
 Syntax:
-map_target_to_interface("<Target Name>", "<Interface Name>")
-Target Name	Name of the target.
-Interface Name	Name of the interface.
+``` map_target_to_interface("<Target Name>", "<Interface Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Target Name | Name of the target. |
+| Interface Name | Name of the interface. |
 
 Example:
+```
 map_target_to_interface("INST", "INT2")
-get_interface_names
+```
+
+#### get_interface_names
 The get_interface_names method returns a list of the interfaces in the system in an array.
+
 Syntax:
-get_interface_names()
+``` get_interface_names() ```
 
 Example:
+```
 interface_names = get_interface_names()
-Routers
+```
+
+### Routers
 These methods allow the user to manipulate COSMOS routers.
-connect_router
+
+#### connect_router
 The connect_router method connects a COSMOS router.
+
 Syntax:
-connect_router("<Router Name>", <Router Parameters (optional)>)
-Router Name	Name of the router.
-Router Parameters	Parameters used to initialize the router. If none are given then the routerwill use the parameters that were given in the server configuration file.
+``` connect_router("<Router Name>", <Router Parameters (optional)>) ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Router Name | Name of the router. |
+| Router Parameters | Parameters used to initialize the router. If none are given then the routerwill use the parameters that were given in the server configuration file. |
  
 Example:
+```
 connect_ROUTER("INT1_ROUTER")
-disconnect_router
+```
+
+#### disconnect_router
 The disconnect_router method disconnects a COSMOS router.
+
 Syntax:
-disconnect_router("<Router Name>")
-Router Name	Name of the router.
+``` disconnect_router("<Router Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Router Name | Name of the router. |
 
 Example:
+```
 disconnect_router("INT1_ROUTER")
-router_state
+```
+
+#### router_state
 The router_state method retrieves the current state of a COSMOS router. Returns either 'CONNECTED', 'DISCONNECTED', or 'ATTEMPTING'.
+
 Syntax:
-router_state("<Router Name>")
-Router Name	Name of the router.
+``` router_state("<Router Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Router Name | Name of the router. |
 
 Example:
+```
 router_state("INT1_ROUTER")
-get_router_names
+```
+
+#### get_router_names
 The get_router_names method returns a list of the routers in the system in an array.
+
 Syntax:
-get_router_names()
+``` get_router_names() ```
  
 Example:
+```
 router_names = get_router_names()
-Logging
+```
+
+### Logging
 These methods control command and telemetry logging.
-get_cmd_log_filename
+
+#### get_cmd_log_filename
 The get_cmd_log_filename method retrieves the current command log file for the specified log writer. Returns nil if not logging.
+
 Syntax:
-get_cmd_log_filename("<Packet Log Writer Name (optional)>")
-Packet Log Writer Name	Name of the packet log writer. Defaults to "DEFAULT"
+``` get_cmd_log_filename("<Packet Log Writer Name (optional)>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Packet Log Writer Name | Name of the packet log writer. Defaults to "DEFAULT" |
 
 Example:
+```
 get_cmd_log_filename("INT1")
-get_tlm_log_filename
+```
+
+#### get_tlm_log_filename
 The get_tlm_log_filename method retrieves the current telemetry log file for the specified log writer. Returns nil if not logging.
+
 Syntax:
-get_tlm_log_filename("<Packet Log Writer Name (optional)>")
-Interface Name	Name of the interface.
+``` get_tlm_log_filename("<Packet Log Writer Name (optional)>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Interface Name | Name of the interface. |
 
 Example:
+```
 get_tlm_log_filename("INT1")
+```
  
-start_logging
+#### start_logging
 The start_logging method starts logging of commands sent and telemetry received for a packet log writer.  If a log writer is already logging, this will start a new log file.
+
 Syntax:
-start_logging("<Packet Log Writer Name (optional)>", "<Label (optional)>")
-Packet Log Writer Name	Name of the packet log writer to command to start logging. Defaults to 'ALL' which causes all packet log writers to start logging commands and telemetry. If a log writer is already logging it will start a new file.
-Label	Label to place on log files. Defaults to nil which means no label.
+``` start_logging("<Packet Log Writer Name (optional)>", "<Label (optional)>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Packet Log Writer Name | Name of the packet log writer to command to start logging. Defaults to 'ALL' which causes all packet log writers to start logging commands and telemetry. If a log writer is already logging it will start a new file. |
+| Label | Label to place on log files. Defaults to nil which means no label. |
 
 Example:
+```
 start_logging("int1")
-start_cmd_log
+```
+
+#### start_cmd_log
 The start_cmd_log method starts logging of commands sent.   If a log writer is already logging, this will start a new log file.
+
 Syntax:
-start_cmd_log("<Packet Log Writer Name (optional)>")
-Packet Log Writer Name	Name of the packet log writer to command to start logging. Defaults to 'ALL' which causes all packet log writers to start logging commands. If a log writer is already logging it will start a new file.
-Label	Label to place on log files. Defaults to nil which means no label.
+``` start_cmd_log("<Packet Log Writer Name (optional)>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Packet Log Writer Name | Name of the packet log writer to command to start logging. Defaults to 'ALL' which causes all packet log writers to start logging commands. If a log writer is already logging it will start a new file. | 
+| Label | Label to place on log files. Defaults to nil which means no label. |
 
 Example:
+```
 start_cmd_log("int1")
-start_tlm_log
+```
+
+#### start_tlm_log
 The start_tlm_log method starts logging of telemetry received.   If a log writer is already logging, this will start a new log file.
+
 Syntax:
-start_tlm_log("<Packet Log Writer Name (optional)>")
-Packet Log Writer Name	Name of the packet log writer to command to start logging. Defaults to 'ALL' which causes all packet log writers to start logging telemetry. If a log writer is already logging it will start a new file.
-Label	Label to place on log files. Defaults to nil which means no label.
+``` start_tlm_log("<Packet Log Writer Name (optional)>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Packet Log Writer Name | Name of the packet log writer to command to start logging. Defaults to 'ALL' which causes all packet log writers to start logging telemetry. If a log writer is already logging it will start a new file. |
+| Label | Label to place on log files. Defaults to nil which means no label. |
  
 Example:
+```
 start_tlm_log("int1")
-stop_logging
+```
+
+#### stop_logging
 The stop_logging method stops logging of commands sent and telemetry received for a packet log writer.
+
 Syntax:
-stop_logging("<Packet Log Writer Name (optional)>")
-Packet Log Writer Name	Name of the packet log writer to command to stop logging. Defaults to 'ALL' which causes all packet log writers to stop logging commands and telemetry.
+``` stop_logging("<Packet Log Writer Name (optional)>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Packet Log Writer Name | Name of the packet log writer to command to stop logging. Defaults to 'ALL' which causes all packet log writers to stop logging commands and telemetry. |
 
 Example:
+```
 stop_logging("int1")
-stop_cmd_log
+```
+
+#### stop_cmd_log
 The stop_cmd_log method stops logging of commands sent.
+
 Syntax:
-stop_cmd_log("<Packet Log Writer Name (optional)>")
-Packet Log Writer Name	Name of the packet log writer to command to stop logging. Defaults to 'ALL' which causes all packet log writers to stop logging commands.
+``` stop_cmd_log("<Packet Log Writer Name (optional)>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Packet Log Writer Name | Name of the packet log writer to command to stop logging. Defaults to 'ALL' which causes all packet log writers to stop logging commands. |
 
 Example:
+```
 stop_cmd_log()
-stop_tlm_log
+```
+
+#### stop_tlm_log
 The stop_tlm_log method stops logging of telemetry received.
+
 Syntax:
-stop_tlm_log("<Packet Log Writer Name (optional)>")
-Packet Log Writer Name	Name of the packet log writer to command to stop logging. Defaults to 'ALL' which causes all packet log writers to stop logging telemetry.
+``` stop_tlm_log("<Packet Log Writer Name (optional)>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Packet Log Writer Name | Name of the packet log writer to command to stop logging. Defaults to 'ALL' which causes all packet log writers to stop logging telemetry. |
 
 Example:
+```
 stop_tlm_log()
-get_server_message_log_filename
+```
+
+#### get_server_message_log_filename
 Returns the filename of the COSMOS Command and Telemetry Server message log.
+
 Syntax:
-get_server_message_log_filename()
+``` get_server_message_log_filename() ```
 
 Example:
+```
 filename = get_server_message_log_filename()
-start_new_server_message_log
+```
+
+#### start_new_server_message_log
 Starts a new COSMOS Command and Telemetry Server message log.
+
 Syntax:
-start_new_server_message_log()
+``` start_new_server_message_log() ```
 
 Example:
+```
 start_new_server_message_log()
-start_raw_logging_interface
+```
+
+#### start_raw_logging_interface
 The start_raw_logging_interface method starts logging of raw data on one or all interfaces.   This is for debugging purposes only.
+
 Syntax:
-start_raw_logging_interface("<Interface Name (optional)>")
-Interface Name	Name of the Interface to command to start raw data logging. Defaults to 'ALL' which causes all interfaces that support raw data logging to start logging raw data.
+``` start_raw_logging_interface("<Interface Name (optional)>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Interface Name | Name of the Interface to command to start raw data logging. Defaults to 'ALL' which causes all interfaces that support raw data logging to start logging raw data. |
 
 Example:
+```
 start_raw_logging_interface ("int1")
-stop_raw_logging_interface
+```
+
+#### stop_raw_logging_interface
 The stop_raw_logging_interface method stops logging of raw data on one or all interfaces.   This is for debugging purposes only.
+
 Syntax:
-stop_raw_logging_interface("<Interface Name (optional)>")
-Interface Name	Name of the Interface to command to stop raw data logging. Defaults to 'ALL' which causes all interfaces that support raw data logging to stop logging raw data.
+``` stop_raw_logging_interface("<Interface Name (optional)>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Interface Name | Name of the Interface to command to stop raw data logging. Defaults to 'ALL' which causes all interfaces that support raw data logging to stop logging raw data. |
 
 Example:
+```
 stop_raw_logging_interface ("int1")
-start_raw_logging_router
+```
+
+#### start_raw_logging_router
 The start_raw_logging_router method starts logging of raw data on one or all routers.   This is for debugging purposes only.
+
 Syntax:
-start_raw_logging_router("<Router Name (optional)>")
-Router Name	Name of the Router to command to start raw data logging. Defaults to 'ALL' which causes all routers that support raw data logging to start logging raw data.
+``` start_raw_logging_router("<Router Name (optional)>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Router Name | Name of the Router to command to start raw data logging. Defaults to 'ALL' which causes all routers that support raw data logging to start logging raw data. |
  
 Example:
+```
 start_raw_logging_router("router1")
-stop_raw_logging_router
+```
+
+#### stop_raw_logging_router
 The stop_raw_logging_router method stops logging of raw data on one or all routers.   This is for debugging purposes only.
+
 Syntax:
-stop_raw_logging_router("<Router Name (optional)>")
-Router Name	Name of the Router to command to stop raw data logging. Defaults to 'ALL' which causes all routers that support raw data logging to stop logging raw data.
+``` stop_raw_logging_router("<Router Name (optional)>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Router Name | Name of the Router to command to stop raw data logging.  Defaults to 'ALL' which causes all routers that support raw data logging to stop logging raw data. |
 
 Example:
+```
 stop_raw_logging_router("router1")
-Executing Other Procedures
+```
+
+### Executing Other Procedures
 These methods allow the user to bring in files of subroutines and execute other test procedures.
-start
+
+#### start
 The start method starts execution of another high level test procedure. No parameters can be given to high level test procedures. If parameters are necessary, then consider using a subroutine.
+
 Syntax:
-start("<Procedure Filename>")
-Procedure Filename	Name of the test procedure file. These files are normally in the procedures folder but may be anywhere in the Ruby search path. Additionally, absolute paths are supported.
+``` start("<Procedure Filename>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Procedure Filename | Name of the test procedure file. These files are normally in the procedures folder but may be anywhere in the Ruby search path. Additionally, absolute paths are supported. |
 
 Example:
+```
 start("test1.rb")
-load_utility
+```
+
+#### load_utility
 The load_utility method reads in a script file that contains useful subroutines for use in your test procedure.   When these subroutines run in ScriptRunner or TestRunner, their lines will not be highlighted.  This is very useful for methods containing loops which can be slow to execute when highlighting lines.
+
 Syntax:
-load_utility("<Utility Filename>")
-Utility Filename	Name of the script file containing subroutines. These files are normally in the procedures folder but may be anywhere in the Ruby search path. Additionally, absolute paths are supported.
+``` load_utility("<Utility Filename>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Utility Filename | Name of the script file containing subroutines. These files are normally in the procedures folder but may be anywhere in the Ruby search path. Additionally, absolute paths are supported. |
 
 Example:
+```
 load_utility("mode_changes.rb")
-Opening and Closing Telemetry Screens
+```
+
+### Opening and Closing Telemetry Screens
 These methods allow the user to open or close telemetry screens from within a test procedure.
-display
+
+#### display
 The display method opens a telemetry screen at the specified position.
+
 Syntax:
-display("<Display Name>", <X Position (optional)>, <Y Position (optional)>)
-Display Name	Name of the telemetry screen to display. Screens are normally named by "TARGET_NAME SCREEN_NAME"
-X Position	The X coordinate on screen where the top left corner of the telemetry screen will be placed.
-Y Position	The Y coordinate on screen where the top left corner of the telemetry screen will be placed.
+``` display("<Display Name>", <X Position (optional)>, <Y Position (optional)>) ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Display Name | Name of the telemetry screen to display. Screens are normally named by "TARGET_NAME SCREEN_NAME" |
+| X Position | The X coordinate on screen where the top left corner of the telemetry screen will be placed. |
+| Y Position | The Y coordinate on screen where the top left corner of the telemetry screen will be placed. |
 
 Example:
+```
 display("INST ADCS", 100, 200)
-clear
+```
+
+#### clear
 The clear method closes an open telemetry screen.
+
 Syntax:
-clear("<Display Name>")
-Display Name	Name of the telemetry screen to close. Screens are normally named by "TARGET_NAME SCREEN_NAME"
+``` clear("<Display Name>") ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Display Name | Name of the telemetry screen to close. Screens are normally named by "TARGET_NAME SCREEN_NAME" |
 
 Example:
+```
 clear("INST ADCS")
-Script Runner Specific Functionality
+```
+
+### Script Runner Specific Functionality
 These methods allow the user to interact with ScriptRunner functions.
-set_line_delay
+
+#### set_line_delay
 This method sets the line delay in script runner.
+
 Syntax:
-set_line_delay(<delay>)
-delay	The amount of time script runner will wait between lines when executing a script, in seconds. Should be ≥ 0.0
+``` set_line_delay(<delay>) ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| delay | The amount of time script runner will wait between lines when executing a script, in seconds. Should be ≥ 0.0 |
 
 Example:
+```
 set_line_delay(0.0)
-get_line_delay
+```
+
+#### get_line_delay
 The method gets the line delay that script runner is currently using.
+
 Syntax:
-get_line_delay()
+``` get_line_delay() ```
 
 Example:
+```
 curr_line_delay = get_line_delay()
-get_scriptrunner_message_log_filename
+```
+
+#### get_scriptrunner_message_log_filename
 Returns the filename of the ScriptRunner message log.
+
 Syntax:
-get_scriptrunner_message_log_filename()
+``` get_scriptrunner_message_log_filename() ```
 
 Example:
+```
 filename = get_scriptrunner_message_log_filename()
+```
 
-start_new_scriptrunner_message_log
+#### start_new_scriptrunner_message_log
 Starts a new ScriptRunner message log.   Note:  ScriptRunner will automatically start a new log whenever a script is started.  This method is only needed for starting a new log mid-script execution.
+
 Syntax:
-start_new_scriptrunner_message_log()
+``` start_new_scriptrunner_message_log() ```
 
 Example:
+```
 filename = start_new_scriptrunner_message_log()
-Debugging
+```
+
+### Debugging
 These methods allow the user to debug scripts with ScriptRunner.
-insert_return
+
+#### insert_return
 Inserts a ruby return statement into the currently executing context. This can be used to break out of methods early from the ScriptRunner Debug prompt.
+
 Syntax:
-insert_return (<return value (optional)>, …)
-return value	One or more values that are returned from the method
+``` insert_return (<return value (optional)>, …) ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| return value | One or more values that are returned from the method |
 
 Example(s):
+```
 insert_return()
 insert_return(5, 10)
-step_mode
+```
+
+#### step_mode
 Places ScriptRunner into step mode where Go must be hit to proceed to the next line.
+
 Syntax:
-step_mode()
+``` step_mode() ```
 
 Example:
+```
 step_mode()
-run_mode
+```
+
+#### run_mode
 Places ScriptRunner into run mode where the next line is run automatically.
+
 Syntax:
-run_mode()
+``` run_mode() ```
 
 Example:
+```
 run_mode()
-show_backtrace
+```
+
+#### show_backtrace
 Makes ScriptRunner print out a backtrace when an error occurs.   Also prints out a backtrace for the most recent error.
+
 Syntax:
-show_backtrace(<true or false>)
+``` show_backtrace(<true or false>) ```
 
 Example:
+```
 show_backtrace(true)
-shutdown_cmd_tlm
+```
+
+#### shutdown_cmd_tlm
 The shutdown_cmd_tlm method disconnects from the Command and Telemetry Server. This is good practice to do before your tool shuts down.
+
 Syntax:
-shutdown_cmd_tlm()
+``` shutdown_cmd_tlm() ```
 
 Example:
+```
 shutdown_cmd_tlm()
-set_cmd_tlm_disconnect
+```
+
+#### set_cmd_tlm_disconnect
 The set_cmd_tlm_disconnect method puts scripting into or out of disconnect mode.  In disconnect mode, messages are not sent to CmdTlmServer.  Instead things are reported as nominally succeeding.   Disconnect mode is useful for dry-running scripts without having a connected CmdTlmServer.
+
 Syntax:
-set_cmd_tlm_disconnect(<Disconnect>, <Config File>)
-Disconnect	True or Fase. True enters disconnect mode and False leaves it.
-Config File	Command and Telemetry Server configuration file to use to simulate the CmdTlmServer. Defaults to cmd_tlm_server.txt.
+``` set_cmd_tlm_disconnect(<Disconnect>, <Config File>) ```
+
+| Parameter | Description |
+| -------- | --------------------------------- |
+| Disconnect | True or Fase. True enters disconnect mode and False leaves it. |
+| Config File | Command and Telemetry Server configuration file to use to simulate the CmdTlmServer. Defaults to cmd_tlm_server.txt. |
 
 Example:
+```
 set_cmd_tlm_disconnect(true)
+```
 
-get_cmd_tlm_disconnect
+#### get_cmd_tlm_disconnect
 The get_cmd_tlm_disconnect method returns true if currently in disconnect mode.
+
 Syntax:
-get_cmd_tlm_disconnect()
+``` get_cmd_tlm_disconnect() ```
  
 Example:
+```
 mode = get_cmd_tlm_disconnect()
- 
+```
