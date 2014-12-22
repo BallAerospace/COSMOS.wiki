@@ -36,12 +36,7 @@ Port is used to set the default ports used by the Command and Telemetry Server. 
 
 Parameter|Description|Required
 ---------|-----------|--------
-Port Name|
-Port name to set. Must be one of the following: 'CTS_API', 'TLMVIEWER_API', 'CTS_PREIDENTIFIED'.
-CTS_API - This port is what tools connect to to communicate with the COSMOS Scripting API.
-TLMVIEWER_API - This port is used to remotely open and close telemetry screens in Telemetry Viewer.
-CTS_PREIDENTIFIED - This port provides access to a preidentified stream of all telemetry packets in the system. This is currently used by Telemetry Grapher and can be used to chain Command and Telemetry Servers together.
-Yes
+Port Name|Port name to set. Must be one of the following: 'CTS_API', 'TLMVIEWER_API', 'CTS_PREIDENTIFIED'. CTS_API - This port is what tools connect to to communicate with the COSMOS Scripting API. TLMVIEWER_API - This port is used to remotely open and close telemetry screens in Telemetry Viewer. CTS_PREIDENTIFIED - This port provides access to a preidentified stream of all telemetry packets in the system. This is currently used by Telemetry Grapher and can be used to chain Command and Telemetry Servers together.|Yes
 Port Value|Port number to use for the specified port name.|Yes
 ```
 Example Usage: PORT CTS_API 7777 # Default
@@ -198,9 +193,7 @@ Parameter|Description|Required
 Log Writer Name|The name of the log writer as reference by other cmd_tlm_server keywords. This name also appears in the Logging tab on the Command and Telemetry Server.|Yes
 Filename|Ruby file to use when instantiating a new log writer (packet_log_writer.rb unless you have a custom log writer)|Yes
 Parameters|Optional parameters to pass to the log writer class when instantiating it. The following parameters are the ones used by the default packet_log_writer.rb class.|Class specific
-Log Name|
-Identifier to put in the log file name. This will be prepended with a date / time stamp and appended by the log type (cmd or tlm). Thus if you specify 'cosmos' the telemetry log will result in a file name of 'YYYY_MM_DD_HH_MM_SS_cosmostlm.bin'. The default is nil which means to just use 'cmd' and 'tlm' alone in the file names.
-No
+Log Name|Identifier to put in the log file name. This will be prepended with a date / time stamp and appended by the log type (cmd or tlm). Thus if you specify 'cosmos' the telemetry log will result in a file name of 'YYYY_MM_DD_HH_MM_SS_cosmostlm.bin'. The default is nil which means to just use 'cmd' and 'tlm' alone in the file names.|No
 Logging Enabled|Whether to start with logging enabled. The default is true.|No
 Cycle Time|The amount of time in seconds before creating a new log file. The default is nil which means files will grow indefinitely.|No
 Cycle Size|The size in bytes before creating a new log file. The default is 2GB.|No
@@ -246,7 +239,7 @@ Example Usage: INTERFACE COSMOS_INT cmd_tlm_server_interface.rb
 
 More examples provided in the Interface Guide.
 
-Interface Modifiers  
+**Interface Modifiers**  
 The following keywords modify an interface and are only applicable after the INTERFACE keyword. They are indented to show ownership to the previously defined interface.
 
 **TARGET**  
@@ -325,7 +318,7 @@ Name|Name of the router|Yes
 Filename|Ruby file to use when instantiating the interface. See the Interface Guide to learn more about the interfaces provided by COSMOS.|Yes
 Parameters|Parameters to pass to the interface. See the Interface Guide to learn more about the interfaces provided by COSMOS.|Interface Specific
 
-Router Modifiers
+**Router Modifiers**  
 The following keywords modify a router and are only applicable after the ROUTER keyword. They are indented to show ownership to the previously defined router.
 
 **ROUTE**  
