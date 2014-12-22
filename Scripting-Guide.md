@@ -8,6 +8,7 @@ This document provides the information necessary to write test procedures using 
 COSMOS scripting is implemented using the Ruby Programming language. This should be largely transparent to the user, but if advanced processing needs to be done such as writing files, then knowledge of Ruby is necessary. Please see the Ruby Guide for more information about Ruby.
 
 A basic summary of Ruby:
+
 1. There is no 80 character limit on line length. Lines can be as long as you like, but be careful to not make them too long as it makes printed reviews of scripts more difficult.
 1. Variables do not have to be declared ahead of time and can be reassigned later, i.e. Ruby is dynamically typed.
 1. Variable values can be placed into strings using the "#{variable}" syntax. This is called variable interpolation.
