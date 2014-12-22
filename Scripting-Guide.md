@@ -255,6 +255,7 @@ The ask_string method prompts the user for input with a question. User input is 
 
 Syntax:
 ``` ask_string("<question>") ```
+
 | Parameter | Description |
 | -------- | --------------------------------- |
 |question|Question to prompt the user with.|
