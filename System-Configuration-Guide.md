@@ -1,16 +1,14 @@
 This document provides the information necessary to configure the COSMOS Command and Telemetry Server and other top level configuration options for your unique project.
 Configuration file formats for the following are provided:
-* system.txt (found in config/system)
-* target.txt (found in config/TARGET)
-* cmd_tlm_server.txt (found in config/TARGET and config/tools/cmd_tlm_server)
-* crc.txt (found in data/crc.txt)
-
-## System Configuration
-The COSMOS system configuration is performed by system.txt in the config/system directory. This file declares all the targets that will be used by COSMOS as well as top level configuration information which is primarily used by the Command and Telemetry Server.  
+system.txt (found in config/system)
+target.txt (found in config/TARGET)
+cmd_tlm_server.txt (found in config/TARGET and config/tools/cmd_tlm_server)
+crc.txt (found in data/crc.txt)
+System Configuration
+The COSMOS system configuration is performed by system.txt in the config/system directory. This file declares all the targets that will be used by COSMOS as well as top level configuration information which is primarily used by the Command and Telemetry Server.
 By default, all COSMOS tools use the config/system/system.txt file. However, all tools can take a custom system configuration file by passing the "–system <filename>" option to the tool when it starts. NOTE: Mixing system configuration files between tools can be confusing as some tools could be configured with more or less targets than the Command and Telemetry Server. However, this is the only way to control which targets, ports, paths, and log writers are used by the various tools.
-
-### system.txt Keywords
-**AUTO_DECLARE_TARGETS**  
+system.txt Keywords
+AUTO_DECLARE_TARGETS
 If this keyword is present, COSMOS will automatically load all the target folders under config/targets into the system. The target folders must be uppercase and be named according to how COSMOS will access them. For example, if you create a config/targets/INST directory, COSMOS will create a target named 'INST' which is how it will be referenced in command and telemetry. This keyword is REQUIRED unless you individually declare your targets using the DECLARE_TARGET keyword.
 ```
 Example Usage: AUTO_DECLARE_TARGETS
@@ -18,6 +16,7 @@ Example Usage: AUTO_DECLARE_TARGETS
 
 **DECLARE_TARGET**  
 Declare target is used in place of AUTO_DECLARE_TARGETS to give more fine grained control over how the target folder is loaded and named within COSMOS. This is required if AUTO_DECLARE_TARGET is not present.
+
 Parameter|Description|Required
 ---------|-----------|--------
 Target Name|The directory name which contains the target information. This must match a directory under config/targets.|Yes
@@ -29,6 +28,7 @@ Example Usage: DECLARE_TARGET INST INST2 inst.txt
 
 **PORT**  
 Port is used to set the default ports used by the Command and Telemetry Server. It is not necessary to set this option unless you wish to override the defaults (given in the example usage).   Overriding ports is necessary if you want to run two Command and Telemetry Servers on the same computer simultaneously.
+
 Parameter|Description|Required
 ---------|-----------|--------
 Port Name|
@@ -46,6 +46,7 @@ Example Usage: PORT CTS_API 7777 # Default
 
 **PATH**  
 Path is used to set the default paths used by the Command and Telemetry Server to access or create files. It is not necessary to set this option unless you wish to override the defaults (given in the example usage).
+
 Parameter|Description|Required
 ---------|-----------|--------
 Path Name|Path name to set. Must be one of the following: 'LOGS', 'TMP', 'SAVED_CONFIG', 'TABLES', 'PROCEDURES', 'HANDBOOKS'.|Yes
@@ -62,6 +63,7 @@ Example Usage: PATH LOGS './logs' # Default location of system and tool log file
 **Note: The SAVED_CONFIG option sets the location of saved configuration. A saved configuration is a snapshot in time of when COSMOS parses all the target directories called out by either AUTO_DECLARE_TARGETS or DECLARE_TARGET. If something has changed in a target configuration, COSMOS will create a new directory in the saved_config folder containing this new target configuration. These directories should NOT be deleted as they provide a way for COSMOS to go back in time to a known configuration when parsing old binary log files. Only if you're sure you do not want this configuration history, e.g. you are developing your configuration and it is constantly changing, you can delete these folders.**  
 DEFAULT_PACKET_LOG_WRITER and DEFAULT_PACKET_LOG_READER
 Default packet log writer and reader are used to set the class COSMOS uses when creating and reading binary packet log files. It is not necessary to set these options unless you wish to override the defaults (given in the example usage). NOTE: You should NOT override the default without consulting a COSMOS expert as this may break the ability to successfully read and write log files throughout the COSMOS system.
+
 Parameter|Description|Required
 ---------|-----------|--------
 Filename|Ruby file to use when instantiating a new log writer / reader|Yes
@@ -72,6 +74,7 @@ Example Usage: DEFAULT_PACKET_LOG_WRITER packet_log_writer.rb # Default
 
 **CMD_TLM_VERSION**  
 Cmd tlm version is used to set an arbitrary command and telemetry version string which can be accessed in telemetry. This is useful in scripts for reporting a program specific version that changes along with another configuration management system.
+
 Parameter|Description|Required
 ---------|-----------|--------
 Version|Arbitrary string|Yes
@@ -84,6 +87,7 @@ Example Usage: CMD_TLM_VERSION 1.0
 **Note that quotes are only necessary to preserve spaces in your version string.**  
 STALENESS_SECONDS
 Staleness seconds represent the number of seconds that must expire without seeing a packet before COSMOS marks it as 'stale'. This is identified in telemetry screens by all the telemetry items in the stale packet being colored purple. It is not necessary to set this option unless you wish to override the default (given in the example usage). 
+
 Parameter|Description|Required
 ---------|-----------|--------
 Seconds|Integer number of seconds before packets are marked stale|Yes
@@ -99,6 +103,7 @@ Example Usage: DISABLE_DNS
 
 **ALLOW_ACCESS**  
 Allow access provides the ability to individually permit machines to connect to the COSMOS Command and Telemetry Server. It is not necessary to set this option unless you wish to override the default (given in the example usage).
+
 Parameter|Description|Required
 ---------|-----------|--------
 Machine Name or IP Address|Machine name to allow access|Yes
@@ -111,6 +116,7 @@ Each target is self contained in a target directory named after the target and p
 target.txt Keywords
 REQUIRE
 Require is used to load additional Ruby files located in the target's lib directory. These files are typically used to implement additional functionality like custom interfaces, limits responses, complex conversions, etc.
+
 Parameter|Description|Required
 ---------|-----------|--------
 Filename|The name of the file to require. The file must be in the target's lib directory to be located.|Yes
@@ -124,6 +130,7 @@ The tools using the list of ignored parameters are:
 Command Sender - It will not display (by default) parameters in this list. It will display the list via a GUI option.
 Command and Telemetry Server - It will not display the ignored parameters in the command log
 Script Runner (and various others) - It will not display the ignored parameters when doing code completion on a command 
+
 Parameter|Description|Required
 ---------|-----------|--------
 Parameter Name|The name of the parameter to ignore in various tools. For example, command sender will not display ignored parameters by default.|Yes
@@ -136,6 +143,7 @@ Ignore Item is used by various tools to ignore telemetry items which must be pre
 The tools using the list of ignore items are:
 Command and Telemetry Server - The API routine all_item_strings does not return ignored items
 Script Runner - Script Audits ignore items when determining which telemetry items were checked
+
 Parameter|Description|Required
 ---------|-----------|--------
 Item Name|The name of the item to ignore in various tools. For example, Telemetry Viewer will not include these items in the screen audit.|Yes
@@ -145,6 +153,7 @@ Example Usage: IGNORE_ITEM CCSDS_VERSION
 
 **COMMANDS and TELEMETRY**  
 The commands and telemetry keywords are used to override the default COSMOS behavior of loading all the files located in the target's cmd_tlm directory. If any commands or telemetry keywords are used, COSMOS will no longer load all files in the target's cmd_tlm folder by default but will instead load only the files indicated by these keywords. This can be useful if you have different configurations of a target within a single target folder.
+
 Parameter|Description|Required
 ---------|-----------|--------
 Filename|The name of the file in the cmd_tlm directory to load.|Yes
@@ -165,6 +174,7 @@ The Command and Telemetry Server's configuration file is found in config/tools/c
 cmd_tlm_server.txt Keywords
 TITLE
 Title is used to set the title of the Command and Telemetry Server's window. 
+
 Parameter|Description|Required
 ---------|-----------|--------
 Title|Text to put in the title of the Server window|Yes
@@ -174,6 +184,7 @@ Example Usage: TITLE "COSMOS Command and Telemetry Server"
 
 **PACKET_LOG_WRITER**  
 Packet log writer is used to declare a packet log writer class and give it a name which can be referenced by an interface. This is required if you want interfaces to have their own dedicated log writers or want to combine various interfaces into a single log file. By default, COSMOS logs all data on all interfaces into a single command log and a single telemetry log. This keyword can also be used if you want to declare a different log file class to create log files. NOTE: You should NOT override the default (excluding using the meta_packet_log_writer.rb) without consulting a COSMOS expert as this may break the ability to successfully read and write log files.
+
 Parameter|Description|Required
 ---------|-----------|--------
 Log Writer Name|The name of the log writer as reference by other cmd_tlm_server keywords. This name also appears in the Logging tab on the Command and Telemetry Server.|Yes
@@ -203,6 +214,7 @@ Example Usage: AUTO_INTERFACE_TARGETS
 
 **INTERFACE_TARGET**  
 Interface target is used similarly to AUTO_INTERFACE_TARGETS except that it loads only the specified target's interface configuration file rather than all target configuration files.
+
 Parameter|Description|Required
 ---------|-----------|--------
 Target Name|Name of the target|Yes
@@ -214,6 +226,7 @@ Example Usage: INTERFACE_TARGET COSMOS # Look in the COSMOS target directory for
 
 **INTERFACE**  
 Interface is the keyword that should be present in a target directory's cmd_tlm_server.txt file if AUTO_INTERFACE_TARGETS or INTERFACE_TARGET is used. The interface keyword can also be used directly in the config/tools/cmd_tlm_server/cmd_tlm_server.txt file.
+
 Parameter|Description|Required
 ---------|-----------|--------
 Interface Name|Name of the interface. This name will appear in the Interfaces tab of the Server and is also referenced by other keywords.|Yes
@@ -228,6 +241,7 @@ Interface Modifiers
 The following keywords modify an interface and are only applicable after the INTERFACE keyword. They are indented to show ownership to the previously defined interface.
 TARGET
 REQUIRED by the INTERFACE keyword. Maps a target name to this interface which causes all the command and telemetry definitions to apply to the data being processed on the interface.
+
 Parameter|Description|Required
 ---------|-----------|--------
 Target Name|Target name to map to this interface. Must match a known target name.|Yes
@@ -263,6 +277,7 @@ INTERFACE COSMOS_INT cmd_tlm_server_interface.rb
  
 BACKGROUND_TASK
 Create a background task in the Server. The Server instantiates the class which must inherit from BackgroundTask and then calls the call() method which the class must implement. The call() method is only called once so if your background task is supposed to live on while the Server is running, you must implement your code in a loop with a sleep to not use all the CPU.
+
 Parameter|Description|Required
 ---------|-----------|--------
 Filename|Ruby file which contains the background task implementation. Must inherit from BackgroundTask and implement the call method.|Yes
@@ -285,6 +300,7 @@ module Cosmos
 end
 ROUTER
 Router creates an interface which receives command packets from their remote targets and send them out their interfaces. They receive telemetry packets from their interfaces and send them to their remote targets. This allows routers to be intermediaries between an external client and an actual device.
+
 Parameter|Description|Required
 ---------|-----------|--------
 Name|Name of the router|Yes
@@ -308,3 +324,4 @@ Example File:
 lib/example_background_task.rb 0xCF0A70AF
 lib/example_target.rb 0x5B7507D3
 lib/user_version.rb 0x8F282EE9
+
