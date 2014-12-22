@@ -10,7 +10,7 @@ Launcher configuration files define the icons and buttons presented in the Launc
 
 ## Keywords:
 
-### <span>TITLE</span>
+### TITLE
 
 The TITLE keyword changes the title of the COSMOS Launcher.
 
@@ -22,10 +22,12 @@ The TITLE keyword changes the title of the COSMOS Launcher.
 <th>Required</th></tr>
 <tr>
 <td>Title</td>
-<td>Launcher title. Defaults to &quot;COSMOS Launcher&quot; without this keyword.</td>
+<td>Launcher title. Defaults to "COSMOS Launcher" without this keyword.</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-TITLE &quot;Program Launcher&quot;</pre>
+```
+Example Usage:
+TITLE 'Program Launcher'
+```
 
 ### TOOL_FONT
 
@@ -45,8 +47,10 @@ The TOOL_FONT keyword sets the font used for tool buttons. It should only be use
 <td colspan="1">Font Size</td>
 <td colspan="1">The size of the font in standard points.</td>
 <td colspan="1">Yes</td></tr></tbody></table>
-<pre>Example Usage:
-TOOL_FONT Courier 10</pre>
+```
+Example Usage:
+TOOL_FONT Courier 10
+```
 
 ### LABEL_FONT
 
@@ -66,8 +70,10 @@ The LABEL_FONT keyword sets the font used for labels. It should only be used onc
 <td colspan="1">Font Size</td>
 <td colspan="1">The size of the font in standard points.</td>
 <td colspan="1">Yes</td></tr></tbody></table>
-<pre>Example Usage:
-LABEL_FONT Arial 20</pre>
+```
+Example Usage:
+LABEL_FONT Arial 20
+```
 
 ### LABEL
 
@@ -83,8 +89,10 @@ The LABEL keyword creates a label of text in the current font style.&nbsp;
 <td>Text</td>
 <td>The text of the label.</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-LABEL &quot;Utilities&quot;</pre>
+```
+Example Usage:
+LABEL Utilities
+```
 
 ### DIVIDER
 
@@ -133,9 +141,11 @@ Syntax when standalone:
 <td colspan="1"><span style="color: rgb(0,0,0);">Tool Parameters</span></td>
 <td colspan="1"><span style="color: rgb(0,0,0);">Tool parameters as you would type on the command line. Specifying parameters here rather than in &quot;Shell Command&quot; will cause a dialog box to appear which allows the user to edit parameters if desired. Expected to be in parameter name/parameter value pairs. i.e. &mdash;config filename.txt. NOTE: The full configuration option name must be used rather than the short name.</span></td>
 <td colspan="1">No</td></tr></tbody></table>
-<pre>Example Usage:
-TOOL &quot;Command and Telemetry Server&quot; &quot;RUBYW tools/CmdTlmServer&quot; &quot;cts.png&quot; --config cmd_tlm_server.txt
-TOOL &quot;Script Runner&quot; &quot;RUBYW tools/ScriptRunner&quot; nil --width 600 --height 800</pre>
+```
+Example Usage:
+TOOL "Command and Telemetry Server" "RUBYW tools/CmdTlmServer" cts.png --config cmd_tlm_server.txt
+TOOL "Script Runner" "RUBYW tools/ScriptRunner" nil --width 600 --height 800
+```
 
 Syntax when used within the MULTITOOL keywords:
 
@@ -149,7 +159,9 @@ Syntax when used within the MULTITOOL keywords:
 <td colspan="1">Shell Command</td>
 <td colspan="1">Command that is executed to launch the tool. (The same thing you would type at a command terminal)</td>
 <td colspan="1">Yes</td></tr></tbody></table>
-<pre>Example Usage: See MULTITOOL_START</pre>
+```
+Example Usage: See MULTITOOL_START
+```
 
 ### MULTITOOL_START
 
@@ -169,18 +181,22 @@ The MULTITOOL_START keyword starts the creation of a single icon/button that wil
 <td colspan="1"><span>Icon Filename</span></td>
 <td colspan="1"><span>Filename of a an icon located in the data directory. Passing 'nil' or an empty string '' will result in Launcher using the default COSMOS icon.</span></td>
 <td colspan="1">No</td></tr></tbody></table>
-<pre>Example Usage:
-MULTITOOL_START &quot;COSMOS&quot;
-  TOOL &quot;RUBYW tools/CmdTlmServer -x 827 -y 2 -w 756 -t 475 -c cmd_tlm_server.txt&quot;
+```
+Example Usage:
+MULTITOOL_START "COSMOS"
+  TOOL "RUBYW tools/CmdTlmServer -x 827 -y 2 -w 756 -t 475 -c cmd_tlm_server.txt"
   DELAY 5
-  TOOL &quot;RUBYW tools/TlmViewer -x 827 -y 517 -w 424 -t 111&quot;
-MULTITOOL_END</pre>
+  TOOL "RUBYW tools/TlmViewer -x 827 -y 517 -w 424 -t 111"
+MULTITOOL_END
+```
 
 ### MULTITOOL_END
 
 The MULTITOOL_END keyword ends the creation of a multi-tool button.
 
-<pre>Example Usage: See MULTITOOL_START</pre>
+```
+Example Usage: See MULTITOOL_START
+```
 
 ### DELAY
 
@@ -196,16 +212,18 @@ The DELAY keyword inserts a delay between launching multiple tools. It is only v
 <td>Delay</td>
 <td>Time to delay in seconds</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage: See MULTITOOL_START</pre>
+```
+Example Usage: See MULTITOOL_START
+```
 
 ## Example File
 
-**Example File: &lt;Cosmos::USERPATH&gt;/config/tools/launcher/launcher.txt**
+**Example File: <Cosmos::USERPATH>/config/tools/launcher/launcher.txt**
 
 <pre>TITLE &quot;Demo Launcher&quot;
 FONT tahoma 12
-NUM_COLUMNS 4</pre>
-<pre>MULTITOOL_START &quot;COSMOS&quot; NULL
+NUM_COLUMNS 4
+MULTITOOL_START &quot;COSMOS&quot; NULL
  TOOL &quot;RUBYW tools/CmdTlmServer -x 827 -y 2 -w 756 -t 475 -c cmd_tlm_server.txt&quot;
  DELAY 5
  TOOL &quot;RUBYW tools/TlmViewer -x 827 -y 517 -w 424 -t 111&quot;
@@ -214,28 +232,27 @@ NUM_COLUMNS 4</pre>
  TOOL &quot;RUBYW tools/CmdSender -x 4 -y 586 -w 805 -t 533&quot;
 MULTITOOL_END
 TOOL &quot;Command and Telemetry Server&quot; &quot;RUBYW tools/CmdTlmServer&quot; &quot;cts.png&quot; --config cmd_tlm_server.txt
-TOOL &quot;Limits Monitor&quot; &quot;RUBYW tools/LimitsMonitor&quot; &quot;limits_monitor.png&quot;</pre>
-<pre>DIVIDER
-LABEL &quot;Commanding and Scripting&quot;</pre>
-<pre>TOOL &quot;Command Sender&quot; &quot;RUBYW tools/CmdSender&quot; &quot;cmd_sender.png&quot;
+TOOL &quot;Limits Monitor&quot; &quot;RUBYW tools/LimitsMonitor&quot; &quot;limits_monitor.png&quot;
+DIVIDER
+LABEL &quot;Commanding and Scripting&quot;
+TOOL &quot;Command Sender&quot; &quot;RUBYW tools/CmdSender&quot; &quot;cmd_sender.png&quot;
 TOOL &quot;Script Runner&quot; &quot;RUBYW tools/ScriptRunner&quot; &quot;script_runner.png&quot;
-TOOL &quot;Test Runner&quot; &quot;RUBYW tools/TestRunner&quot; &quot;test_runner.png&quot;</pre>
-<pre>DIVIDER
-LABEL Telemetry</pre>
-<pre>TOOL &quot;Packet Viewer&quot; &quot;RUBYW tools/PacketViewer&quot; &quot;packet_viewer.png&quot;
+TOOL &quot;Test Runner&quot; &quot;RUBYW tools/TestRunner&quot; &quot;test_runner.png&quot;
+DIVIDER
+LABEL Telemetry
+TOOL &quot;Packet Viewer&quot; &quot;RUBYW tools/PacketViewer&quot; &quot;packet_viewer.png&quot;
 TOOL &quot;Telemetry Viewer&quot; &quot;RUBYW tools/TlmViewer&quot; &quot;tlm_viewer.png&quot;
 TOOL &quot;Telemetry Grapher&quot; &quot;RUBYW tools/TlmGrapher&quot; &quot;tlm_grapher.png&quot;
-TOOL &quot;Data Viewer&quot; &quot;RUBYW tools/DataViewer&quot; &quot;data_viewer.png&quot;</pre>
-<pre>DIVIDER
-LABEL Utilities</pre>
-<pre>TOOL &quot;Telemetry Extractor&quot; &quot;RUBYW tools/TlmExtractor&quot; &quot;tlm_extractor.png&quot;
+TOOL &quot;Data Viewer&quot; &quot;RUBYW tools/DataViewer&quot; &quot;data_viewer.png&quot;
+DIVIDER
+LABEL Utilities
+TOOL &quot;Telemetry Extractor&quot; &quot;RUBYW tools/TlmExtractor&quot; &quot;tlm_extractor.png&quot;
 TOOL &quot;Command Extractor&quot; &quot;RUBYW tools/CmdExtractor&quot; &quot;cmd_extractor.png&quot;
 TOOL &quot;Handbook Creator&quot; &quot;RUBYW -Ku tools/HandbookCreator&quot; &quot;handbook_creator.png&quot;
-TOOL &quot;Table Manager&quot; &quot;RUBYW tools/TableManager&quot; &quot;table_manager.png&quot;</pre>
+TOOL &quot;Table Manager&quot; &quot;RUBYW tools/TableManager&quot; &quot;table_manager.png&quot;</pre></pre>
 
 * * *
 
-&nbsp;
 
 # Limits Monitor Configuration
 
@@ -1116,6 +1133,3 @@ TABLE &quot;Event Action&quot; &quot;Event Action Table&quot; TWO_DIMENSIONAL LI
   DEFAULT 0x100 2
   DEFAULT 1000 NEW
 </pre>
-
-&mdash;-
-</ac:layout-cell><ac:layout-cell>
