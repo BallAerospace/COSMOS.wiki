@@ -1,8 +1,10 @@
-[Home](Home)
-[Getting Started Guide](Getting Started Guide)
-[Installation Guide](Installation Guide)
-[System Configuration Guide](System Configuration Guide)
-[Command and Telemetry Configuration](Command and Telemetry Configuration)
-[Tool Configuration](Tool Configuration)
-[Interface Guide](Interface Guide)
-[Scripting Guide](Scripting Guide)
+**[Home](Home)**  
+[Getting Started](Getting Started Guide)  
+[Installation Guide](Installation Guide)  
+
+COSMOS Configuration  
+* [System Configuration Guide](System Configuration Guide)  
+* [Command and Telemetry Configuration](Command and Telemetry Configuration)  
+* [Tool Configuration](Tool Configuration)  
+* [Interface Guide](Interface Guide)  
+* [Scripting Guide](Scripting Guide)  
