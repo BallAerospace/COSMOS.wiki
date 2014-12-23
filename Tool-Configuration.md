@@ -41,7 +41,7 @@ The TOOL_FONT keyword sets the font used for tool buttons. It should only be use
 <th>Required</th></tr>
 <tr>
 <td>Font Family</td>
-<td>The font family to use. Valid choices are &quot;Arial&quot;, &quot;Calibri&quot;, &quot;Cambria&quot;, &quot;Candara&quot;, &quot;Castellar&quot;, &quot;Centaur&quot;, &quot;Century&quot;, &quot;Chiller&quot;, &quot;Consolas&quot;, &quot;Constantia&quot;, &quot;Courier&quot;, &quot;Courier New&quot;, &quot;Dotum&quot;, &quot;Elephant&quot;, &quot;Euphemia&quot;, &quot;Fixedsys&quot;, &quot;Georgia&quot;, &quot;Impact&quot;, &quot;Lucida&quot;, &quot;Papyrus&quot;, &quot;Rockwell&quot;, &quot;Rod&quot;, &quot;System&quot;, &quot;Tahoma&quot;, &quot;Terminal&quot;, &quot;Times New Roman&quot;, &quot;Verdana&quot;, &quot;Wide Latin&quot;.</td>
+<td>The font family to use. Valid choices are "Arial", "Calibri", "Cambria", "Candara", "Castellar", "Centaur", "Century", "Chiller", "Consolas", "Constantia", "Courier", "Courier New", "Dotum", "Elephant", "Euphemia", "Fixedsys", "Georgia", "Impact", "Lucida", "Papyrus", "Rockwell", "Rod", "System", "Tahoma", "Terminal", "Times New Roman", "Verdana", "Wide Latin".</td>
 <td>Yes</td></tr>
 <tr>
 <td colspan="1">Font Size</td>
@@ -64,7 +64,7 @@ The LABEL_FONT keyword sets the font used for labels. It should only be used onc
 <th>Required</th></tr>
 <tr>
 <td>Font Family</td>
-<td>The font family to use. Valid choices are &quot;Arial&quot;, &quot;Calibri&quot;, &quot;Cambria&quot;, &quot;Candara&quot;, &quot;Castellar&quot;, &quot;Centaur&quot;, &quot;Century&quot;, &quot;Chiller&quot;, &quot;Consolas&quot;, &quot;Constantia&quot;, &quot;Courier&quot;, &quot;Courier New&quot;, &quot;Dotum&quot;, &quot;Elephant&quot;, &quot;Euphemia&quot;, &quot;Fixedsys&quot;, &quot;Georgia&quot;, &quot;Impact&quot;, &quot;Lucida&quot;, &quot;Papyrus&quot;, &quot;Rockwell&quot;, &quot;Rod&quot;, &quot;System&quot;, &quot;Tahoma&quot;, &quot;Terminal&quot;, &quot;Times New Roman&quot;, &quot;Verdana&quot;, &quot;Wide Latin&quot;.</td>
+<td>The font family to use. Valid choices are "Arial", "Calibri", "Cambria", "Candara", "Castellar", "Centaur", "Century", "Chiller", "Consolas", "Constantia", "Courier", "Courier New", "Dotum", "Elephant", "Euphemia", "Fixedsys", "Georgia", "Impact", "Lucida", "Papyrus", "Rockwell", "Rod", "System", "Tahoma", "Terminal", "Times New Roman", "Verdana", "Wide Latin".</td>
 <td>Yes</td></tr>
 <tr>
 <td colspan="1">Font Size</td>
@@ -77,7 +77,7 @@ LABEL_FONT Arial 20
 
 ### LABEL
 
-The LABEL keyword creates a label of text in the current font style.&nbsp;
+The LABEL keyword creates a label of text in the current font style. 
 
 <table>
 <tbody>
@@ -139,7 +139,7 @@ Syntax when standalone:
 <td colspan="1">No</td></tr>
 <tr>
 <td colspan="1"><span style="color: rgb(0,0,0);">Tool Parameters</span></td>
-<td colspan="1"><span style="color: rgb(0,0,0);">Tool parameters as you would type on the command line. Specifying parameters here rather than in &quot;Shell Command&quot; will cause a dialog box to appear which allows the user to edit parameters if desired. Expected to be in parameter name/parameter value pairs. i.e. &mdash;config filename.txt. NOTE: The full configuration option name must be used rather than the short name.</span></td>
+<td colspan="1"><span style="color: rgb(0,0,0);">Tool parameters as you would type on the command line. Specifying parameters here rather than in "Shell Command" will cause a dialog box to appear which allows the user to edit parameters if desired. Expected to be in parameter name/parameter value pairs. i.e. &mdash;config filename.txt. NOTE: The full configuration option name must be used rather than the short name.</span></td>
 <td colspan="1">No</td></tr></tbody></table>
 ```
 Example Usage:
@@ -218,38 +218,39 @@ Example Usage: See MULTITOOL_START
 
 ## Example File
 
-**Example File: <Cosmos::USERPATH>/config/tools/launcher/launcher.txt**
-
-<pre>TITLE &quot;Demo Launcher&quot;
+**Example File: \<Cosmos::USERPATH\>/config/tools/launcher/launcher.txt**
+```
+TITLE "Demo Launcher"
 FONT tahoma 12
 NUM_COLUMNS 4
-MULTITOOL_START &quot;COSMOS&quot; NULL
- TOOL &quot;RUBYW tools/CmdTlmServer -x 827 -y 2 -w 756 -t 475 -c cmd_tlm_server.txt&quot;
+MULTITOOL_START "COSMOS" NULL
+ TOOL "RUBYW tools/CmdTlmServer -x 827 -y 2 -w 756 -t 475 -c cmd_tlm_server.txt"
  DELAY 5
- TOOL &quot;RUBYW tools/TlmViewer -x 827 -y 517 -w 424 -t 111&quot;
- TOOL &quot;RUBYW tools/PacketViewer -x 827 -y 669 -w 422 -t 450&quot;
- TOOL &quot;RUBYW tools/ScriptRunner -x 4 -y 2 -w 805 -t 545&quot;
- TOOL &quot;RUBYW tools/CmdSender -x 4 -y 586 -w 805 -t 533&quot;
+ TOOL "RUBYW tools/TlmViewer -x 827 -y 517 -w 424 -t 111"
+ TOOL "RUBYW tools/PacketViewer -x 827 -y 669 -w 422 -t 450"
+ TOOL "RUBYW tools/ScriptRunner -x 4 -y 2 -w 805 -t 545"
+ TOOL "RUBYW tools/CmdSender -x 4 -y 586 -w 805 -t 533"
 MULTITOOL_END
-TOOL &quot;Command and Telemetry Server&quot; &quot;RUBYW tools/CmdTlmServer&quot; &quot;cts.png&quot; --config cmd_tlm_server.txt
-TOOL &quot;Limits Monitor&quot; &quot;RUBYW tools/LimitsMonitor&quot; &quot;limits_monitor.png&quot;
+TOOL "Command and Telemetry Server" "RUBYW tools/CmdTlmServer" "cts.png" --config cmd_tlm_server.txt
+TOOL "Limits Monitor" "RUBYW tools/LimitsMonitor" "limits_monitor.png"
 DIVIDER
-LABEL &quot;Commanding and Scripting&quot;
-TOOL &quot;Command Sender&quot; &quot;RUBYW tools/CmdSender&quot; &quot;cmd_sender.png&quot;
-TOOL &quot;Script Runner&quot; &quot;RUBYW tools/ScriptRunner&quot; &quot;script_runner.png&quot;
-TOOL &quot;Test Runner&quot; &quot;RUBYW tools/TestRunner&quot; &quot;test_runner.png&quot;
+LABEL "Commanding and Scripting"
+TOOL "Command Sender" "RUBYW tools/CmdSender" "cmd_sender.png"
+TOOL "Script Runner" "RUBYW tools/ScriptRunner" "script_runner.png"
+TOOL "Test Runner" "RUBYW tools/TestRunner" "test_runner.png"
 DIVIDER
 LABEL Telemetry
-TOOL &quot;Packet Viewer&quot; &quot;RUBYW tools/PacketViewer&quot; &quot;packet_viewer.png&quot;
-TOOL &quot;Telemetry Viewer&quot; &quot;RUBYW tools/TlmViewer&quot; &quot;tlm_viewer.png&quot;
-TOOL &quot;Telemetry Grapher&quot; &quot;RUBYW tools/TlmGrapher&quot; &quot;tlm_grapher.png&quot;
-TOOL &quot;Data Viewer&quot; &quot;RUBYW tools/DataViewer&quot; &quot;data_viewer.png&quot;
+TOOL "Packet Viewer" "RUBYW tools/PacketViewer" "packet_viewer.png"
+TOOL "Telemetry Viewer" "RUBYW tools/TlmViewer" "tlm_viewer.png"
+TOOL "Telemetry Grapher" "RUBYW tools/TlmGrapher" "tlm_grapher.png"
+TOOL "Data Viewer" "RUBYW tools/DataViewer" "data_viewer.png"
 DIVIDER
 LABEL Utilities
-TOOL &quot;Telemetry Extractor&quot; &quot;RUBYW tools/TlmExtractor&quot; &quot;tlm_extractor.png&quot;
-TOOL &quot;Command Extractor&quot; &quot;RUBYW tools/CmdExtractor&quot; &quot;cmd_extractor.png&quot;
-TOOL &quot;Handbook Creator&quot; &quot;RUBYW -Ku tools/HandbookCreator&quot; &quot;handbook_creator.png&quot;
-TOOL &quot;Table Manager&quot; &quot;RUBYW tools/TableManager&quot; &quot;table_manager.png&quot;</pre></pre>
+TOOL "Telemetry Extractor" "RUBYW tools/TlmExtractor" "tlm_extractor.png"
+TOOL "Command Extractor" "RUBYW tools/CmdExtractor" "cmd_extractor.png"
+TOOL "Handbook Creator" "RUBYW -Ku tools/HandbookCreator" "handbook_creator.png"
+TOOL "Table Manager" "RUBYW tools/TableManager" "table_manager.png"
+```
 
 * * *
 
@@ -282,13 +283,14 @@ The IGNORE keyword instructs Limits Monitor to ignore a particular telemetry ite
 <td colspan="1">Item Name</td>
 <td colspan="1">Name of the telemetry item</td>
 <td colspan="1">Yes</td></tr></tbody></table>
-<pre>Example Usage:
+```
+Example Usage:
 IGNORE INST HEALTH_STATUS TEMP1
-IGNORE INST HEALTH_STATUS TEMP2&nbsp;</pre>
+IGNORE INST HEALTH_STATUS TEMP2
+```
 
 * * *
 
-&nbsp;
 
 # Script Runner Configuration
 
@@ -310,8 +312,10 @@ The LINE_DELAY keyword specifies the amount of time in seconds before the next l
 <td>Delay</td>
 <td>Delay in seconds before the next line is executed. A value of 0 means to execute the scripts as fast as possible.</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-LINE_DELAY 1.0 # Delay for 1 second between lines&nbsp;</pre>
+```
+Example Usage:
+LINE_DELAY 1.0 # Delay for 1 second between lines
+```
 
 ### MONITOR_LIMITS
 
@@ -323,11 +327,12 @@ The PAUSE_ON_RED keyword specifies that Script Runner should pause a running scr
 
 ## Example File
 
-**Example File: <strong>&lt;Cosmos::USERPATH&gt;/config/tools/script_runner/**script_runner.txt</strong>
-
-<pre class="wiki">LINE_DELAY 0.1
+**Example File: \<Cosmos::USERPATH\>/config/tools/script_runner/script_runner.txt**
+```
+LINE_DELAY 0.1
 MONITOR_LIMITS
-PAUSE_ON_RED</pre>
+PAUSE_ON_RED
+```
 
 * * *
 
@@ -351,17 +356,21 @@ The DELIMITER keyword specifies an alternative column delimiter over the default
 <td>Delimiter</td>
 <td>Character or string to use as a delimiter. For example ','.</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-DELIMITER ','&nbsp;</pre>
+```
+Example Usage:
+DELIMITER ','
+```
 
 ### FILL_DOWN
 
 The FILL_DOWN keyword causes Telemetry Extractor it to insert a value into every row of the output. For example, if you have the following telemetry extractor configuration file:
 
-<pre>ITEM INST HEALTH_STATUS PKTID
+```
+ITEM INST HEALTH_STATUS PKTID
 ITEM INST HEALTH_STATUS COLLECTS
 ITEM INST ADCS POSX
-ITEM INST ADCS POSX</pre>
+ITEM INST ADCS POSX
+```
 
 Your normal output might look something like this:
 
@@ -377,8 +386,8 @@ Your normal output might look something like this:
 <tr>
 <td>INST</td>
 <td>ADCS</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
+<td> </td>
+<td> </td>
 <td>-579296</td>
 <td>-579296</td></tr>
 <tr>
@@ -386,13 +395,13 @@ Your normal output might look something like this:
 <td>HEALTH_STATUS</td>
 <td>1</td>
 <td>0</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td></tr>
+<td> </td>
+<td> </td></tr>
 <tr>
 <td>INST</td>
 <td>ADCS</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
+<td> </td>
+<td> </td>
 <td>-578683</td>
 <td>-578683</td></tr></tbody></table>
 
@@ -410,8 +419,8 @@ with FILL_DOWN enabled it would like this this:
 <tr>
 <td>INST</td>
 <td>ADCS</td>
-<td>&nbsp;</td>
-<td>&nbsp;</td>
+<td> </td>
+<td> </td>
 <td>-579296</td>
 <td>-579296</td></tr>
 <tr>
@@ -429,7 +438,7 @@ with FILL_DOWN enabled it would like this this:
 <td>-578683</td>
 <td>-578683</td></tr></tbody></table>
 
-Note that in the second INST ADCS packet the PKTID and COLLECTS values are &quot;filled down&quot; even though they were not present in that packet. This makes it easier to graph multiple values across packets in Excel.
+Note that in the second INST ADCS packet the PKTID and COLLECTS values are "filled down" even though they were not present in that packet. This makes it easier to graph multiple values across packets in Excel.
 
 ### DOWNSAMPLE_SECONDS
 
@@ -445,8 +454,10 @@ The DOWNSAMPLE_SECONDS keyward causes Telemetry Extractor to downsample data to 
 <td>Seconds</td>
 <td>Number of seconds to skip between values output</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-DOWNSAMPLE_SECONDS 5</pre>
+```
+Example Usage:
+DOWNSAMPLE_SECONDS 5
+```
 
 ### MATLAB_HEADER
 
@@ -475,8 +486,10 @@ The UNIQUE_IGNORE keyword is used in conjunction with UNIQUE_ONLY to control whi
 
 The SHARE_COLUMNS keyword causes Telemetry Extractor to put telemetry items with the same name into the same column in the output. For example if you have the following configuration file:
 
-<pre>ITEM INST HEALTH_STATUS PKTID
-ITEM INST ADCS PKTID</pre>
+```
+ITEM INST HEALTH_STATUS PKTID
+ITEM INST ADCS PKTID
+```
 
 Your normal output would look something like this:
 
@@ -490,17 +503,17 @@ Your normal output would look something like this:
 <tr>
 <td>INST</td>
 <td>ADCS</td>
-<td>&nbsp;</td>
+<td> </td>
 <td>1</td></tr>
 <tr>
 <td>INST</td>
 <td>HEALTH_STATUS</td>
 <td>1</td>
-<td>&nbsp;</td></tr>
+<td> </td></tr>
 <tr>
 <td>INST</td>
 <td>ADCS</td>
-<td>&nbsp;</td>
+<td> </td>
 <td>1</td></tr></tbody></table>
 
 Note how both telemetry packets got their own unique PKTID column. With SHARE_COLUMNS enabled you would get something like this:
@@ -548,8 +561,10 @@ The TEXT keyword allows you to place arbitrary text in the Telemetry Extractor o
 <td>Text</td>
 <td>Text to put in the output file. The special character '%' will be translated to the current row of the output file. This is useful for Excel formulas which need a reference to a cell. Remember the first two columns are always the TARGET and PACKET and telemetry items start in column 'C' in Excel.</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-TEXT &quot;Calc&quot; &quot;=C%*D%&quot; # Excel will calculate the C column times the D column&nbsp;</pre>
+```
+Example Usage:
+TEXT "Calc" "=C%*D%" # Excel will calculate the C column times the D column
+```
 
 ### ITEM
 
@@ -580,30 +595,34 @@ The ITEM keyword specifies a telemetry item to extract.
 
 ## Example File
 
-**Example File: <strong>&lt;Cosmos::USERPATH&gt;/config/tools/tlm_extractor/**tlm_extractor.txt</strong>
+**Example File: \<Cosmos::USERPATH\>/config/tools/tlm_extractor/tlm_extractor.txt**
 
-<pre class="wiki">FILL_DOWN
+```
+FILL_DOWN
 MATLAB_HEADER
-DELIMITER &quot;,&quot;
+DELIMITER ","
 SHARE_COLUMNS
-DOWNSAMPLE_SECONDS 5</pre>
+DOWNSAMPLE_SECONDS 5
+```
 
 DONT_OUTPUT_FILENAMES
 
-<pre class="wiki">UNIQUE_ONLY
+```
+UNIQUE_ONLY
 UNIQUE_IGNORE TEMP1
 ITEM INST HEALTH_STATUS TIMEFORMATTED
 ITEM INST HEALTH_STATUS TEMP1 RAW
 ITEM INST HEALTH_STATUS TEMP2 FORMATTED
 ITEM INST HEALTH_STATUS TEMP3 WITH_UNITS
 ITEM INST HEALTH_STATUS TEMP4
-TEXT &quot;Calc&quot; &quot;=D%*G%&quot;&nbsp;# Calculate TEMP1 (RAW) times TEMP4</pre>
+TEXT "Calc" "=D%*G%" # Calculate TEMP1 (RAW) times TEMP4
+```
 
-&nbsp;
+ 
 
-&nbsp;
+ 
 
-&nbsp;
+ 
 
 * * *
 
@@ -627,10 +646,12 @@ The REQUIRE_UTILITY keyword specifies a test procedure to run. This procedure wi
 <td>Filename</td>
 <td>Name of the test file</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
+```
+Example Usage:
 REQUIRE_UTILITY example_test # .rb is optional
 REQUIRE_UTILITY ../../example_test # Relative path from the base of the COSMOS configuration
-REQUIRE_UTILITY C:/procedures/example_test&nbsp;# Absolute path (not cross platform)</pre>
+REQUIRE_UTILITY C:/procedures/example_test # Absolute path (not cross platform)
+```
 
 ### RESULTS_WRITER
 
@@ -650,8 +671,10 @@ The RESULTS_WRITER keyword allows you to specify a different Ruby file to interp
 <td colspan="1">Class Parameters</td>
 <td colspan="1">Parameters to pass to the constructor of the results writer</td>
 <td colspan="1">Class specific</td></tr></tbody></table>
-<pre>Example Usage:
-RESULTS_WRITER my_results_writer.rb</pre>
+```
+Example Usage:
+RESULTS_WRITER my_results_writer.rb
+```
 
 ### ALLOW_DEBUG
 
@@ -671,8 +694,10 @@ The PAUSE_ON_ERROR keyword sets or clears the pause on error checkbox. If this i
 <td>True or False</td>
 <td>Whether to pause when the script encounters an error</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-PAUSE_ON_ERROR TRUE # default</pre>
+```
+Example Usage:
+PAUSE_ON_ERROR TRUE # default
+```
 
 ### CONTINUE_TEST_CASE_AFTER_ERROR
 
@@ -688,8 +713,10 @@ The CONTINUE_TEST_CASE_AFTER_ERROR keyword sets or clears the continue test case
 <td>True or False</td>
 <td>Whether to continue the test case when the script encounters an error</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-CONTINUE_TEST_CASE_AFTER_ERROR TRUE # default</pre>
+```
+Example Usage:
+CONTINUE_TEST_CASE_AFTER_ERROR TRUE # default
+```
 
 ### ABORT_TESTING_AFTER_ERROR
 
@@ -705,8 +732,10 @@ The ABORT_TESTING_AFTER_ERROR keyword sets or clears the abort testing after err
 <td>True or False</td>
 <td>Whether to continue to the next test case when the script encounters an error</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-ABORT_TESTING_AFTER_ERROR FALSE # default</pre>
+```
+Example Usage:
+ABORT_TESTING_AFTER_ERROR FALSE # default
+```
 
 ### <span style="line-height: 1.5625;">MANUAL</span>
 
@@ -722,12 +751,14 @@ The MANUAL keyword sets the $manual global variable for all executing scripts. T
 <td>True or False</td>
 <td>Whether to set the $manual global to true</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-MANUAL TRUE # default</pre>
+```
+Example Usage:
+MANUAL TRUE # default
+```
 
 ### LOOP_TESTING
 
-The LOOP_TESTING&nbsp;keyword sets or clears the loop testing checkbox. If this is checked, Test Runner will continue to run whatever level of tests that were initially started. If either &quot;Abort Testing after Error&quot; or &quot;Break Loop after Error&quot; are checked, then the loop testing will stop if an error is encountered. The difference is that the &quot;Abort Testing after Error&quot; will stop testing immediately after the current test case completes. &quot;Break Loop after Error&quot; continues the current loop by executing the remaining suite or group before stopping. In the case of executing a single test case the options effectively do the same thing.
+The LOOP_TESTING keyword sets or clears the loop testing checkbox. If this is checked, Test Runner will continue to run whatever level of tests that were initially started. If either "Abort Testing after Error" or "Break Loop after Error" are checked, then the loop testing will stop if an error is encountered. The difference is that the "Abort Testing after Error" will stop testing immediately after the current test case completes. "Break Loop after Error" continues the current loop by executing the remaining suite or group before stopping. In the case of executing a single test case the options effectively do the same thing.
 
 <table>
 <tbody>
@@ -739,8 +770,10 @@ The LOOP_TESTING&nbsp;keyword sets or clears the loop testing checkbox. If this 
 <td>True or False</td>
 <td>Whether to loop the selected test level</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-LOOP_TESTING FALSE # default</pre>
+```
+Example Usage:
+LOOP_TESTING FALSE # default
+```
 
 ### BREAK_LOOP_AFTER_ERROR
 
@@ -756,8 +789,10 @@ The BREAK_LOOP_AFTER_ERROR keyword sets or clears the break loop after error che
 <td>True or False</td>
 <td>Whether to break the loop after encountering an error</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-BREAK_LOOP_AFTER_ERROR FALSE # default</pre>
+```
+Example Usage:
+BREAK_LOOP_AFTER_ERROR FALSE # default
+```
 
 ### IGNORE_TEST
 
@@ -773,8 +808,10 @@ The IGNORE_TEST keyword ignores the given test class name when parsing the tests
 <td>Test Class Name</td>
 <td>The test class to ignore when building the list of available tests</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-IGNORE_TEST ExampleTest</pre>
+```
+Example Usage:
+IGNORE_TEST ExampleTest
+```
 
 ### IGNORE_TEST_SUITE
 
@@ -790,8 +827,10 @@ The IGNORE_TEST_SUITE keyword ignores the given test suite name when parsing the
 <td>Test Suite Name</td>
 <td>The test suite to ignore when building the list of available test suites</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-IGNORE_TEST_SUITE ExampleTestSuite</pre>
+```
+Example Usage:
+IGNORE_TEST_SUITE ExampleTestSuite
+```
 
 ### CREATE_DATA_PACKAGE
 
@@ -799,15 +838,19 @@ The CREATE_DATA_PACKAGE keyword creates a data package of every file created dur
 
 Example Usage:
 
-<pre>CREATE_DATA_PACKAGE</pre>
+```
+CREATE_DATA_PACKAGE
+```
 
 ### AUTO_CYCLE_LOGS
 
-The AUTO_CYCLE_LOGS automatically starts a new server message log and cmd/tlm logs at the beginning and end of each test. &nbsp;Very useful when coupled with the CREATE_DATA_PACKAGE keyword.
+The AUTO_CYCLE_LOGS automatically starts a new server message log and cmd/tlm logs at the beginning and end of each test.  Very useful when coupled with the CREATE_DATA_PACKAGE keyword.
 
 Example Usage:
 
-<pre>AUTO_CYCLE_LOGS</pre>
+```
+AUTO_CYCLE_LOGS
+```
 
 ### COLLECT_META_DATA
 
@@ -827,8 +870,10 @@ The COLLECT_META_DATA keyword tells TestRunner to prompt for Meta Data before st
 <td>Packet Name</td>
 <td>Meta Data Packet Name</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-COLLECT_META_DATA META DATA</pre>
+```
+Example Usage:
+COLLECT_META_DATA META DATA
+```
 
 ### Script Runner Configuration Keywords
 
@@ -836,9 +881,10 @@ Test Runner also responds to all the keywords in the Script Runner Configuration
 
 ### Example File
 
-**Example File:&nbsp;<strong>&lt;Cosmos::USERPATH&gt;/config/tools/test_runner/test_runner.**txt</strong>
+**Example File: \<Cosmos::USERPATH\>/config/tools/test_runner/test_runner.txt**
 
-<pre class="wiki">REQUIRE_UTILITY example_test
+```
+REQUIRE_UTILITY example_test
 ALLOW_DEBUG
 PAUSE_ON_ERROR TRUE
 CONTINUE_TEST_CASE_AFTER_ERROR TRUE
@@ -847,14 +893,15 @@ MANUAL TRUE
 LOOP_TESTING TRUE
 BREAK_LOOP_AFTER_ERROR TRUE
 IGNORE_TEST ExampleTest
-IGNORE_TEST_SUITE ExampleTestSuite</pre>
-<pre>CREATE_DATA_PACKAGE
-COLLECT_META_DATA META DATA</pre>
-<pre class="wiki">LINE_DELAY 0
-MONITOR_LIMITS
-PAUSE_ON_RED&nbsp;</pre>
+IGNORE_TEST_SUITE ExampleTestSuite
 
-&nbsp;
+CREATE_DATA_PACKAGE
+COLLECT_META_DATA META DATA
+
+LINE_DELAY 0
+MONITOR_LIMITS
+PAUSE_ON_RED
+```
 
 * * *
 
@@ -878,8 +925,10 @@ The TABLEFILE keyword specifies another file to open and process for table defin
 <td>File Name</td>
 <td>Name of the file. The file will be looked for in the directory of the current definition file.</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-TABLEFILE &quot;MCConfigurationTable_def.txt&quot;</pre>
+```
+Example Usage:
+TABLEFILE "MCConfigurationTable_def.txt"
+```
 
 ### TABLE
 
@@ -911,8 +960,10 @@ The TABLE keyword designates the start of a new table definition.
 <td colspan="1">Identifier</td>
 <td colspan="1"><span style="color: rgb(0,0,0);">A unique numerical Table ID.</span></td>
 <td colspan="1">Yes</td></tr></tbody></table>
-<pre>Example Usage:
-TABLE &quot;MC Configuration&quot; &quot;Memory Control Configuration Table&quot; ONE_DIMENSIONAL BIG_ENDIAN 9</pre>
+```
+Example Usage:
+TABLE "MC Configuration" "Memory Control Configuration Table" ONE_DIMENSIONAL BIG_ENDIAN 9
+```
 
 ### PARAMETER
 
@@ -956,10 +1007,12 @@ The PARAMETER keyword defines a table parameter in the current table.
 <td>Default Value</td>
 <td>Default value for this parameter</td>
 <td>Yes</td></tr></tbody></table>
-<pre>Example Usage:
-PARAMETER &quot;Throttle&quot; &quot;Seconds to wait&quot; FLOAT 32 DEC 0 0x0FFFFFFFF 2 
-PARAMETER &quot;Scrubbing&quot; &quot;Memory Scrubbing&quot; UINT 8 CHECK 0 1 1
-PARAMETER &quot;Pad&quot; &quot;Pad&quot; UINT 16 HEX-U 0 0 0&nbsp;</pre>
+```
+Example Usage:
+PARAMETER "Throttle" "Seconds to wait" FLOAT 32 DEC 0 0x0FFFFFFFF 2 
+PARAMETER "Scrubbing" "Memory Scrubbing" UINT 8 CHECK 0 1 1
+PARAMETER "Pad" "Pad" UINT 16 HEX-U 0 0 0
+```
 
 ### STATE
 
@@ -979,10 +1032,12 @@ The STATE keyword defines a key/value pair for the current table parameter (the 
 <td colspan="1">Value</td>
 <td colspan="1">Value the key translates into</td>
 <td colspan="1">Yes</td></tr></tbody></table>
-<pre>Example Usage:
-PARAMETER &quot;Scrubbing&quot; &quot;Memory Scrubbing&quot; UINT 8 STATE 0 1 1
+```
+Example Usage:
+PARAMETER "Scrubbing" "Memory Scrubbing" UINT 8 STATE 0 1 1
   STATE DISABLE 0
-  STATE ENABLE 1</pre>
+  STATE ENABLE 1
+```
 
 ### DEFAULT
 
@@ -1006,18 +1061,20 @@ The DEFAULT keyword defines the default values for a row in a TWO_DIMENSIONAL ta
 <td colspan="1">ValueN</td>
 <td colspan="1">The default value for the last defined PARAMETER in the TWO_DIMENSIONAL table.</td>
 <td colspan="1">No</td></tr></tbody></table>
-<pre>Example Usage:
-TABLE &quot;TLM Monitoring&quot; &quot;Telemetry Monitoring Table&quot; TWO_DIMENSIONAL BIG_ENDIAN 4
-  PARAMETER &quot;Threshold&quot; &quot;Telemetry item threshold at which point persistance is incremented&quot; UINT 32 HEX 0 4294967295 0
-  PARAMETER &quot;Offset&quot; &quot;Offset into the telemetry packet to monitor&quot; UINT 32 DEC 0 4294967295 0
-  PARAMETER &quot;Data Size&quot; &quot;Amount of data to monitor (bytes)&quot; UINT 32 STATE 0 3 0 
+```
+Example Usage:
+TABLE "TLM Monitoring" "Telemetry Monitoring Table" TWO_DIMENSIONAL BIG_ENDIAN 4
+  PARAMETER "Threshold" "Telemetry item threshold at which point persistance is incremented" UINT 32 HEX 0 4294967295 0
+  PARAMETER "Offset" "Offset into the telemetry packet to monitor" UINT 32 DEC 0 4294967295 0
+  PARAMETER "Data Size" "Amount of data to monitor (bytes)" UINT 32 STATE 0 3 0 
     STATE BITS 0 
     STATE BYTE 1 
     STATE WORD 2
 
 DEFAULT             # Defaults of 0, 0, 0(BITS) will be used
 DEFAULT 0x2         # Override Threshold default of 0
-DEFAULT 0x3 30 WORD # Note the use of STATE names</pre>
+DEFAULT 0x3 30 WORD # Note the use of STATE names
+```
 
 ### POLY_WRITE_CONVERSION
 
@@ -1037,9 +1094,11 @@ The POLY_WRITE_CONVERSION keyword adds a polynomial conversion factor to the cur
 <td colspan="1">Cx</td>
 <td colspan="1">Coefficient #x. This is the final coefficient value for the conversion. Any order polynomial conversion may be used so the value of 'x' will vary with the order of the polynomial. Note that larger order polynomials take longer to process than shorter order polynomials, but are sometimes more accurate.</td>
 <td colspan="1">Yes</td></tr></tbody></table>
-<pre>Example Usage:
-POLY_WRITE_CONVERSION 1 2&nbsp;# 2x + 1 when writing to the table binary
-POLY_READ_CONVERSION -0.5 0.5 # 0.5x - 0.5 when reading from the table binary&nbsp;</pre>
+```
+Example Usage:
+POLY_WRITE_CONVERSION 1 2 # 2x + 1 when writing to the table binary
+POLY_READ_CONVERSION -0.5 0.5 # 0.5x - 0.5 when reading from the table binary
+```
 
 ### POLY_READ_CONVERSION
 
@@ -1059,9 +1118,11 @@ The POLY_READ_CONVERSION keyword adds a polynomial conversion factor to the curr
 <td colspan="1">Cx</td>
 <td colspan="1">Coefficient #x. This is the final coefficient value for the conversion. Any order polynomial conversion may be used so the value of 'x' will vary with the order of the polynomial. Note that larger order polynomials take longer to process than shorter order polynomials, but are sometimes more accurate.</td>
 <td colspan="1">Yes</td></tr></tbody></table>
-<pre>Example Usage:
+```
+Example Usage:
 POLY_WRITE_CONVERSION -0.5 0.25 # 0.25x - 0.5 when writing to the table binary
-POLY_READ_CONVERSION 2 4&nbsp;# 2x + 4 when reading from the table binary</pre>
+POLY_READ_CONVERSION 2 4 # 2x + 4 when reading from the table binary
+```
 
 ### GENERIC_WRITE_CONVERSION_START / GENERIC_WRITE_CONVERSION_END
 
@@ -1069,67 +1130,71 @@ POLY_READ_CONVERSION 2 4&nbsp;# 2x + 4 when reading from the table binary</pre>
 
 The generic conversion keywords add generic conversion functions to the current table parameter (the one most recently defined). This conversion factor is applied to the value entered by the user before it is written into the binary table file (for WRITE) and after it is read from the binary (for READ). The conversion is specified as ruby code that receives two implied parameters: 'value' which is the raw table parameter, and 'myself' which is a reference to the TableManager class. The last line of ruby code given should return the converted value. The conversion END keywords specify that all lines of ruby code for the conversion have been given. If a generic write conversion is created a generic read conversion must also be created. This read conversion should be the inverse of the write conversion or the value might be inadvertently changed every time it is loaded and saved.
 
-<pre>Example Usage:
+```
+Example Usage:
 GENERIC_WRITE_CONVERSION_START
   value / 2
 GENERIC_WRITE_CONVERSION_END
 GENERIC_READ_CONVERSION_START
   value * 2
-GENERIC_READ_CONVERSION_END</pre>
+GENERIC_READ_CONVERSION_END
+```
 
 ### CONSTRAINT_START / CONSTRAINT_END
 
 The constraint keyword allows the user to modify the current parameter's allowable value range, default value, and/or conversion based on the value of another parameter.
 
-<pre class="wiki">Example Usage:
-TABLE &quot;Mechanism Control&quot; &quot;Description&quot; ONE_DIMENSIONAL BIG_ENDIAN 1
-  PARAMETER &quot;Total Steps&quot; &quot;Total number of steps&quot; UINT 16 HEX-U 0 2000 0
-&nbsp; &nbsp; CONSTRAINT_START
-      if myself.get_table(&quot;Mechanism Control&quot;).get_packet_item(&quot;Other Param&quot;) == &quot;OLD&quot;
-        value.range = 0..1.0\n&quot;)                                                                
+```
+Example Usage:
+TABLE "Mechanism Control" "Description" ONE_DIMENSIONAL BIG_ENDIAN 1
+  PARAMETER "Total Steps" "Total number of steps" UINT 16 HEX-U 0 2000 0
+    CONSTRAINT_START
+      if myself.get_table("Mechanism Control").get_packet_item("Other Param") == "OLD"
+        value.range = 0..1.0\n")                                                                
         value.default = 1.0
       end
-    CONSTRAINT_END&nbsp;
-  PARAMETER &quot;Other Param&quot; &quot;Yet another&quot; INT 32 STATE -100 100 10
-    STATE &quot;OLD&quot; 0
-    STATE &quot;NEW&quot; 1</pre>
+    CONSTRAINT_END 
+  PARAMETER "Other Param" "Yet another" INT 32 STATE -100 100 10
+    STATE "OLD" 0
+    STATE "NEW" 1
+```
 
 ## Example File
 
-**Example File: &lt;COSMOSPATH&gt;/config/table_manager/metable_def.txt**
-
-<pre class="wiki">TABLE &quot;Mechanism Control&quot; &quot;Mechanism Control Table&quot; ONE_DIMENSIONAL BIG_ENDIAN 1
-  PARAMETER &quot;Total Steps&quot; &quot;Total number of steps&quot; UINT 16 HEX-U 0 2000 0
+**Example File: <COSMOSPATH>/config/table_manager/metable_def.txt**
+```
+TABLE "Mechanism Control" "Mechanism Control Table" ONE_DIMENSIONAL BIG_ENDIAN 1
+  PARAMETER "Total Steps" "Total number of steps" UINT 16 HEX-U 0 2000 0
     CONSTRAINT_START
-      if myself.get_table(&quot;Mechanism Control&quot;).get_packet_item(&quot;Other Param&quot;) == &quot;OLD&quot;
-        value.range = 0..1.0\n&quot;)                                                                
+      if myself.get_table("Mechanism Control").get_packet_item("Other Param") == "OLD"
+        value.range = 0..1.0\n")                                                                
         value.default = 1.0
       end
     CONSTRAINT_END
     POLY_READ_CONVERSION 1 2
     POLY_WRITE_CONVERSION 2 3
-  PARAMETER &quot;My Param&quot; &quot;Description&quot; UINT 16 HEX-U 0 2000 0
+  PARAMETER "My Param" "Description" UINT 16 HEX-U 0 2000 0
     GENERIC_READ_CONVERSION_START
       value * 2
     GENERIC_READ_CONVERSION_END
     GENERIC_WRITE_CONVERSION_START
       value / 2
     GENERIC_WRITE_CONVERSION_END
-  PARAMETER &quot;Other Param&quot; &quot;Yet another&quot; INT 32 STATE -100 100 10
-    STATE &quot;OLD&quot; 0
-    STATE &quot;NEW&quot; 1
-  PARAMETER &quot;Next Param&quot; &quot;Another param&quot; FLOAT 64 STATE -Float::MAX Float::MAX 0.0
+  PARAMETER "Other Param" "Yet another" INT 32 STATE -100 100 10
+    STATE "OLD" 0
+    STATE "NEW" 1
+  PARAMETER "Next Param" "Another param" FLOAT 64 STATE -Float::MAX Float::MAX 0.0
     STATE OFF 0.0
     STATE ON  1.0
-  PARAMETER &quot;String Param&quot; &quot;This is a string&quot; STRING 32 STRING 2 4 &quot;TEST&quot;
-  PARAMETER &quot;Block Param&quot; &quot;Raw data&quot; BLOCK 64 NONE 0 0 0xAAAA5555AAAA5555
+  PARAMETER "String Param" "This is a string" STRING 32 STRING 2 4 "TEST"
+  PARAMETER "Block Param" "Raw data" BLOCK 64 NONE 0 0 0xAAAA5555AAAA5555
 
-TABLE &quot;Event Action&quot; &quot;Event Action Table&quot; TWO_DIMENSIONAL LITTLE_ENDIAN 2
-  PARAMETER &quot;Event&quot; &quot;The event&quot; UINT 16 HEX 0 65535
-  PARAMETER &quot;Action&quot; &quot;The action&quot; INT 32 STATE 1 2
+TABLE "Event Action" "Event Action Table" TWO_DIMENSIONAL LITTLE_ENDIAN 2
+  PARAMETER "Event" "The event" UINT 16 HEX 0 65535
+  PARAMETER "Action" "The action" INT 32 STATE 1 2
     STATE OLD 1
     STATE NEW 2
   DEFAULT 0 OLD
   DEFAULT 0x100 2
   DEFAULT 1000 NEW
-</pre>
+```
