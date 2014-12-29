@@ -1,4 +1,9 @@
 ##General
+
+Notes: 
+
+No testing has been done yet with Ruby 2.2, but it should work easily on all platforms but windows.  Ruby 2.1 is recommended for now.
+
 Installing the COSMOS gem (and many other binary gems) with rdoc 4.0.0 spits outs warnings like this:
 ```
 unable to convert "\x90" from ASCII-8BIT to UTF-8 for lib/cosmos/ext/array.so, skipping
@@ -6,7 +11,14 @@ unable to convert "\x90" from ASCII-8BIT to UTF-8 for lib/cosmos/ext/array.so, s
 These are just warnings and can be safely ignored.  Updating rdoc before installing cosmos will remove the warnings: gem install rdoc.
 
 ##Windows
-1. Install 
+1. Install the 32-bit version of Ruby 2+ using the installer from http://rubyinstaller.org
+1. Install the 32-bit version of Devkit for Ruby 2+ using the self extracting archive from http://rubyinstaller.org (Recommended install path is C:\Devkit)
+1. Open a cmd shell
+1. Add Devkit to your path by running C:\Devkit\devkitvars.bat
+1. gem install cosmos
+1. Create a cosmos demo project somewhere using:
+    * cosmos demo demo
+1. Run the COSMOS Launcher using Launcher.bat or running: ruby Launcher
 
 Note: There is a binary Windows installer available for U.S. customers with a support contract.
 
@@ -26,16 +38,6 @@ The following instructions work for an installation on CentOS Linux 6.5 from a c
     1. sudo yum install cmake
 1. Install glut
     1. sudo yum install freeglut freeglut-devel
-1. Install ruby gems needed by COSMOS (and friends)
-    1. gem install json
-    1. gem install qtbindings
-    1. gem install yard
-    1. gem install uuidtools -v 2.1.3
-    1. gem install opengl
-    1. gem install ruby-termios
-    1. gem install snmp
-    1. gem install pry
-    1. gem install rubyzip
 1. Install the cosmos gem
     1. gem install cosmos
 1. Create a demo working area
@@ -64,18 +66,8 @@ The following instructions work for an installation on CentOS Linux 6.5 from a c
 1. Install Ruby 2.0 for the current user (A system wide installation might be more appropriate for your use case)
     1. rvm install 2.0.0-p598 --with-gcc=clang
     1. rvm use 2.0.0-p598 --default
-1. Install ruby gems needed by COSMOS (and friends)
-    1. gem install json
-    1. gem install qtbindings
-    1. gem install yard
-    1. gem install uuidtools -v 2.1.3
-    1. gem install opengl
-    1. gem install ruby-termios
-    1. gem install snmp
-    1. gem install pry
-    1. gem install rubyzip
-1. Install the cosmos gem (Must be downloaded and in your current folder)
-    1. gem install cosmos-2.X.X.gem --local
+1. Install the cosmos gem
+    1. gem install cosmos
 1. Create a demo working area
     1. cosmos demo demo
     1. cd demo
