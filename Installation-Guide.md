@@ -1,5 +1,12 @@
+##General
+Installing the COSMOS gem (and many other binary gems) with rdoc 4.0.0 spits outs warnings like this:
+```
+unable to convert "\x90" from ASCII-8BIT to UTF-8 for lib/cosmos/ext/array.so, skipping
+```
+These are just warnings and can be safely ignored.  Updating rdoc before installing cosmos will remove the warnings: gem install rdoc.
+
 ##Windows
-TBD
+1. Install 
 
 Note: There is a binary Windows installer available for U.S. customers with a support contract.
 
