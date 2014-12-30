@@ -3,13 +3,13 @@ Welcome to the COSMOS system... Let's get started!   This guide is a high level 
 1. Get COSMOS Installed onto your computer by following the [[Installation Guide|Installation-Guide]].
     1. You should now have COSMOS installed and a Demo project available that we can make changes to.
 2. Start the COSMOS Launcher in the Demo project
-    1. On Windows, click the Launcher.bat file or the COSMOS icon on your Desktop
+    1. On Windows, click the Launcher.bat file
     2. On other platforms, using a terminal change directories to the demo/tools folder and run: ruby Launcher
 3. Accept the legal dialog, and then click the Command and Telemetry Server button in the launcher.
     1. The COSMOS Command and Telemetry Server will start up. This tool provides all the real-time functionality for the COSMOS System by connecting to each "target" in the system. Targets are external systems that receive commands and generate telemetry, often over ethernet or serial connections.  The Command and Telemetry Server is the hub through which commands are sent and telemetry is received.  It also logs all commands and telemetry and performs limits monitoring.
 4. Experiment with launching other COSMOS tools.   
     1. Use Command Sender to send individual commands. 
-    1. Use limits monitor to watch for telemetry limits violations
+    1. Use Limits Monitor to watch for telemetry limits violations
     1. Run some of the example scripts in Script Runner and Test Runner
     1. View individual Telemetry packets in Packet Viewer
     1. View detailed telemetry displays in Telemetry Viewer
