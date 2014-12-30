@@ -26,15 +26,20 @@ Welcome to the COSMOS system... Let's get started!   This guide is a high level 
 
 Playing with the COSMOS Demo is fun and all, but now you want to talk to your own real hardware?  Let's do it!
 
-1. The first step is to create a "target folder" for your new target.  At a minimum this folder will contain all the information defining the packets (command and telemetry) that are needed to communicate with your hardware.
-    * Inside your demo area, create a folder for your target in config/targets/.  The folder name should be ALL CAPS and concise. Let's pretend we're going to interface with an Agilent N5700 power supply, so we'll call the folder config/targets/N5700.
-1. Next we need to define the commands and telemetry packets for our target.
-    * Create the folder config/targets/N5700/cmd_tlm
-    * Create a new text file called config/targets/N5700/cmd_tlm/n5700_cmds.txt with the following contents:
-```
-COMMAND N5700 STATUS BIG_ENDIAN "Get all status with a single command"
-  APPEND_ID_PARAMETER CMD_ID 8 UINT 1 1 1 "Command Id"
-  APPEND_PARAMETER CMD_TEMPLATE 1024 STRING ":OUTP:STAT?;:CURR:PROT:STAT?;:VOLT?;:MEAS:VOLT?;:VOLT:PROT:LEV?;:CURR?;:MEAS:CURR?;:SYST:ERR?"
-  APPEND_PARAMETER RSP_TEMPLATE 1024 STRING "<ST>;<OCPST>;<SV>;<MV>;<SOV>;<SI>;<MI>;<LERR>"
-  APPEND_PARAMETER RSP_PACKET 512 STRING "PWTLM"
-```
+ 1. The first step is to create a "target folder" for your new target.  At a minimum this folder will contain all the information defining the packets (command and telemetry) that are needed to communicate with your hardware.
+    * Inside your demo area, create a folder for your target in config/targets/.  The folder name should be ALL CAPS and concise. Let's pretend we're going to interface with custom piece of software you wrote called BOB, so we'll call the folder config/targets/BOB.
+ 1. Next we need to define the commands and telemetry packets for our target.  The details on the command and telemetry definition file formats can be found here: [[Command and Telemetry Configuration|Command and Telemetry Configuration]]
+    * Create the folder config/targets/BOB/cmd_tlm
+    * Create a new text file called config/targets/BOB/cmd_tlm/bob_cmds.txt with the following contents:
+
+        ```
+        COMMAND BOB COLLECT BIG_ENDIAN "Collect temperatures"
+          APPEND_ID_PARAMETER CMD_ID 8 UINT 1 1 1 "Command Id"
+          APPEND_PARAMETER MODE 32 INT 0 1 0 "Temperature Collection Mode"
+            STATE NORMAL 0
+            STATE FAST 1
+       ```
+1. Dude
+   * Woah, what did we just do!
+1. Before we move on, now is a great time to look at the contents of some of the other target folders in config/target that come with COSMOS.  They provide good examples of what the configuration for other types of targets might look like and use a lot of the available keywords for the configuration files.
+1. Yo
