@@ -1,3 +1,5 @@
+## Starting with the COSMOS Demo
+
 Welcome to the COSMOS system... Let's get started!   This guide is a high level overview that will help with setting up your first COSMOS project.  
 
 1. Get COSMOS Installed onto your computer by following the [[Installation Guide|Installation-Guide]].
@@ -19,3 +21,20 @@ Welcome to the COSMOS system... Let's get started!   This guide is a high level 
     1. Create command and telemetry handbooks with Handbook Creator
     1. Edit binary files with Table Manager
     1. Replay logged telemetry with Replay (requires shutting down the Command and Telemetry Server first)
+
+## Interfacing with Your Hardware
+
+Playing with the COSMOS Demo is fun and all, but now you want to talk to your own real hardware?  Let's do it!
+
+1. The first step is to create a "target folder" for your new target.  At a minimum this folder will contain all the information defining the packets (command and telemetry) that are needed to communicate with your hardware.
+    * Inside your demo area, create a folder for your target in config/targets/.  The folder name should be ALL CAPS and concise. Let's pretend we're going to interface with an Agilent N5700 power supply, so we'll call the folder config/targets/N5700.
+1. Next we need to define the commands and telemetry packets for our target.
+    * Create the folder config/targets/N5700/cmd_tlm
+    * Create a new text file called config/targets/N5700/cmd_tlm/n5700_cmds.txt with the following contents:
+```
+COMMAND N5700 STATUS BIG_ENDIAN "Get all status with a single command"
+  APPEND_ID_PARAMETER CMD_ID 8 UINT 1 1 1 "Command Id"
+  APPEND_PARAMETER CMD_TEMPLATE 1024 STRING ":OUTP:STAT?;:CURR:PROT:STAT?;:VOLT?;:MEAS:VOLT?;:VOLT:PROT:LEV?;:CURR?;:MEAS:CURR?;:SYST:ERR?"
+  APPEND_PARAMETER RSP_TEMPLATE 1024 STRING "<ST>;<OCPST>;<SV>;<MV>;<SOV>;<SI>;<MI>;<LERR>"
+  APPEND_PARAMETER RSP_PACKET 512 STRING "PWTLM"
+```
