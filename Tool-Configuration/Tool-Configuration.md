@@ -77,7 +77,7 @@ LABEL_FONT Arial 20
 
 ### LABEL
 
-The LABEL keyword creates a label of text in the current font style. 
+The LABEL keyword creates a label of text in the current font style.
 
 <table>
 <tbody>
@@ -618,11 +618,11 @@ ITEM INST HEALTH_STATUS TEMP4
 TEXT "Calc" "=D%*G%" # Calculate TEMP1 (RAW) times TEMP4
 ```
 
- 
 
- 
 
- 
+
+
+
 
 * * *
 
@@ -737,7 +737,7 @@ Example Usage:
 ABORT_TESTING_AFTER_ERROR FALSE # default
 ```
 
-### <span style="line-height: 1.5625;">MANUAL</span>
+### MANUAL
 
 The MANUAL keyword sets the $manual global variable for all executing scripts. This variable can be checked during tests to allow for fully automated tests if it is not set, or for user input if it is set.
 
@@ -1009,7 +1009,7 @@ The PARAMETER keyword defines a table parameter in the current table.
 <td>Yes</td></tr></tbody></table>
 ```
 Example Usage:
-PARAMETER "Throttle" "Seconds to wait" FLOAT 32 DEC 0 0x0FFFFFFFF 2 
+PARAMETER "Throttle" "Seconds to wait" FLOAT 32 DEC 0 0x0FFFFFFFF 2
 PARAMETER "Scrubbing" "Memory Scrubbing" UINT 8 CHECK 0 1 1
 PARAMETER "Pad" "Pad" UINT 16 HEX-U 0 0 0
 ```
@@ -1066,9 +1066,9 @@ Example Usage:
 TABLE "TLM Monitoring" "Telemetry Monitoring Table" TWO_DIMENSIONAL BIG_ENDIAN 4
   PARAMETER "Threshold" "Telemetry item threshold at which point persistance is incremented" UINT 32 HEX 0 4294967295 0
   PARAMETER "Offset" "Offset into the telemetry packet to monitor" UINT 32 DEC 0 4294967295 0
-  PARAMETER "Data Size" "Amount of data to monitor (bytes)" UINT 32 STATE 0 3 0 
-    STATE BITS 0 
-    STATE BYTE 1 
+  PARAMETER "Data Size" "Amount of data to monitor (bytes)" UINT 32 STATE 0 3 0
+    STATE BITS 0
+    STATE BYTE 1
     STATE WORD 2
 
 DEFAULT             # Defaults of 0, 0, 0(BITS) will be used
@@ -1150,10 +1150,10 @@ TABLE "Mechanism Control" "Description" ONE_DIMENSIONAL BIG_ENDIAN 1
   PARAMETER "Total Steps" "Total number of steps" UINT 16 HEX-U 0 2000 0
     CONSTRAINT_START
       if myself.get_table("Mechanism Control").get_packet_item("Other Param") == "OLD"
-        value.range = 0..1.0\n")                                                                
+        value.range = 0..1.0\n")
         value.default = 1.0
       end
-    CONSTRAINT_END 
+    CONSTRAINT_END
   PARAMETER "Other Param" "Yet another" INT 32 STATE -100 100 10
     STATE "OLD" 0
     STATE "NEW" 1
@@ -1167,7 +1167,7 @@ TABLE "Mechanism Control" "Mechanism Control Table" ONE_DIMENSIONAL BIG_ENDIAN 1
   PARAMETER "Total Steps" "Total number of steps" UINT 16 HEX-U 0 2000 0
     CONSTRAINT_START
       if myself.get_table("Mechanism Control").get_packet_item("Other Param") == "OLD"
-        value.range = 0..1.0\n")                                                                
+        value.range = 0..1.0\n")
         value.default = 1.0
       end
     CONSTRAINT_END

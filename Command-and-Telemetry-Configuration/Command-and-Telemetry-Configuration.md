@@ -216,7 +216,7 @@ APPEND_PARAMETER VALUE 32 FLOAT 0 10.5 2.5
 APPEND_PARAMETER LABEL 0 STRING &quot;COSMOS&quot; &quot;The label to apply&quot;<span style="color: rgb(112,112,112);">
 </span></pre>
 
-#### <span style="color: rgb(0,0,0);">ID_PARAMETER</span>
+#### ID_PARAMETER
 
 Much like the PARAMETER keyword, the ID_PARAMETER keyword defines a command parameter in the current command. In addition, ID_PARAMETER(s) are used to identify a command given a binary array of data. A command packet may have one or more ID_PARAMETERs, all of which must match the binary data for the command to be identified.
 
@@ -374,7 +374,7 @@ This results in a command with the following mnemonics: VALUE_1, DATA_1, VALUE_2
 
 Disable the COSMOS Command and Telemetry Server from printing cmd(...) messages for this command. &nbsp;Commands are still logged.
 
-#### <span style="color: rgb(0,0,0);">META</span>
+#### META
 
 The META keyword stores metadata for the current command that can be used by custom tools for various purposes (For example to store additional information needed to generate FSW header files).
 
@@ -399,7 +399,7 @@ META FSW_TYPE &quot;struct command&quot;</pre>
 
 The following keywords modify a parameter and are only applicable after the various PARAMETER keywords as defined above. They are typically indented within the definition file to show ownership to the previously defined parameter.
 
-##### <span style="color: rgb(112,112,112);">REQUIRED</span>
+##### REQUIRED
 
 Declares that when sending the command via Script Runner a value must always be given for the current command parameter. This prevents the user from relying on a default value. Note that this does not affect Command Sender which will still populate the field with the default value provided in the PARAMETER definition.
 
@@ -464,7 +464,7 @@ SELECT_COMMAND COSMOS START_LOGGING
     DEFAULT_VALUE 1
     DESCRIPTION &quot;Opcode is the command identifier&quot;&nbsp;</pre>
 
-##### <span style="color: rgb(112,112,112);">STATE</span>
+##### STATE
 
 <span style="color: rgb(51,51,51);">The STATE keyword defines a key/value pair for the current command parameter. For example, you might define states for ON = 1 and OFF = 0. This allows the word ON to be used rather than the number 1 when sending the command parameter and allows for much greater clarity and less chance for user error.</span>&nbsp;
 
@@ -554,7 +554,7 @@ The POLY_WRITE_CONVERSION keyword adds a polynomial conversion factor to the cur
 <pre>Example Usage:
 POLY_WRITE_CONVERSION 10 0.5 0.25</pre>
 
-##### <span style="line-height: 1.6666;">SEG_POLY_WRITE_CONVERSION</span>
+##### SEG_POLY_WRITE_CONVERSION
 
 The SEG_POLY_WRITE_CONVERSION keyword adds a segmented polynomial conversion factor to the current command parameter. This conversion factor is applied to the value entered by the user before it is written into the binary command packet and sent.
 
@@ -779,7 +779,7 @@ This information is typically kept in a separate configuration file in the confi
 
 The following keywords modify a telemetry packet and are only applicable after the TELEMETRY or SELECT_TELEMETRY keywords. They are typically indented within the definition file to show ownership to the previously defined telemetry packet.
 
-#### <span style="color: rgb(51,51,51);line-height: 1.5;">ITEM</span>
+#### ITEM
 
 The ITEM keyword defines a telemetry item in the current telemetry packet.
 
@@ -955,7 +955,7 @@ MACRO_APPEND_END</pre>
 
 This results in a telemtry packet with the following mnemonics: VALUE_1, DATA_1, VALUE_2, and DATA_2. Note that due to the dynamic nature of this keyword you must use the APPEND variation of the ITEM keywords.
 
-#### <span style="color: rgb(0,0,0);">META</span>
+#### META
 
 The META keyword stores metadata for the current telemetry packet that can be used by custom tools for various purposes (For example to store additional information needed to generate FSW header files).
 
@@ -1041,7 +1041,7 @@ SELECT_TELEMETRY COSMOS VERSION
   SELECT_PARAMETER RUBY
     DESCRIPTION &quot;The Ruby version&quot;&nbsp;</pre>
 
-##### <span>STATE</span>
+##### STATE
 
 <span>The STATE keyword defines a key/value pair for the current telemetry item. For example, you might define states for ON = 1 and OFF = 0. This allows the word ON to be used rather than the number 1 when checking the telemetry item and allows for much greater clarity and less chance for user error.</span>&nbsp;
 
@@ -1127,7 +1127,7 @@ The POLY_READ_CONVERSION keyword adds a polynomial conversion factor to the curr
 <pre>Example Usage:
 POLY_READ_CONVERSION 10 0.5 0.25</pre>
 
-##### <span>SEG_POLY_READ_CONVERSION</span>
+##### SEG_POLY_READ_CONVERSION
 
 The SEG_POLY_READ_CONVERSION keyword adds a segmented polynomial conversion factor to the current telemetry item.&nbsp;This conversion factor is applied to the raw value in the telemetry packet before it is displayed to the user. The user still has the ability to see the raw unconverted value in a details dialog.
 
@@ -1298,7 +1298,7 @@ PROCESSOR TEMP1HIGH watermark_processor.rb TEMP1</pre>
 <pre>Example Usage:
 META TEST &quot;This item is for test purposes only&quot;</pre>
 
-### <span style="line-height: 1.5;">Example File</span>
+### Example File
 
 **Example File: &lt;COSMOSPATH&gt;/config/MY_TARGET/cmd_tlm/tlm.txt**
 
