@@ -11,5 +11,5 @@ COSMOS Configuration
 * [Scripting Guide](Scripting Guide)
 
 Getting Started Guide
-    * [[Starting with the COSMOS Demo|(#starting-with-the-cosmos-demo)]]
-    * [[Interfacing with Your Hardware|(#interfacing-with-your-hardware)]]
+* [Starting with the COSMOS Demo](#starting-with-the-cosmos-demo)
+* [Interfacing with Your Hardware](#interfacing-with-your-hardware)

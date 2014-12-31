@@ -11,61 +11,61 @@ COSMOS Configuration
 * [Scripting Guide](Scripting Guide)
 
 Command and Telemetry Configuration
-* [[Command Definition Files|(#command-definition-files)]]
-    * [[**Command Keywords:**|(#**command-keywords:**)]]
-        * [[COMMAND[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#COMMAND "Link to this section")|(#command[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#command-"link-to-this-section"))]]
-        * [[SELECT_COMMAND[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#SELECT_COMMAND "Link to this section")|(#select_command[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#select_command-"link-to-this-section"))]]
-        * [[Command Modifiers|(#command-modifiers)]]
-            * [[HAZARDOUS[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#HAZARDOUS "Link to this section")|(#hazardous[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#hazardous-"link-to-this-section"))]]
-            * [[PARAMETER|(#parameter)]]
-            * [[APPEND_PARAMETER[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#APPEND_PARAMETER "Link to this section")|(#append_parameter[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#append_parameter-"link-to-this-section"))]]
-            * [[ID_PARAMETER|(#id_parameter)]]
-            * [[APPEND_ID_PARAMETER|(#append_id_parameter)]]
-            * [[ARRAY_PARAMETER[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#ARRAY_PARAMETER "Link to this section")|(#array_parameter[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#array_parameter-"link-to-this-section"))]]
-            * [[APPEND_ARRAY_PARAMETER[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#APPEND_ARRAY_PARAMETER "Link to this section")|(#append_array_parameter[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#append_array_parameter-"link-to-this-section"))]]
-            * [[SELECT_PARAMETER[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#SELECT_PARAMETER "Link to this section")|(#select_parameter[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#select_parameter-"link-to-this-section"))]]
-            * [[MACRO_APPEND_START and MACRO_APPEND_END|(#macro_append_start-and-macro_append_end)]]
-            * [[DISABLE_MESSAGES[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#HAZARDOUS "Link to this section")|(#disable_messages[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#hazardous-"link-to-this-section"))]]
-            * [[META|(#meta)]]
-            * [[Parameter Modifiers|(#parameter-modifiers)]]
-                * [[REQUIRED|(#required)]]
-                * [[FORMAT_STRING[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#FORMAT_STRING "Link to this section")|(#format_string[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#format_string-"link-to-this-section"))]]
-                * [[UNITS|(#units)]]
-                * [[MINIMUM_VALUE, MAXIMUM_VALUE, DEFAULT_VALUE, DESCRIPTION[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#MINIMUM_VALUE "Link to this section")|(#minimum_value,-maximum_value,-default_value,-description[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#minimum_value-"link-to-this-section"))]]
-                * [[STATE|(#state)]]
-                * [[WRITE_CONVERSION[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#POLY_WRITE_CONVERSION "Link to this section")|(#write_conversion[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#poly_write_conversion-"link-to-this-section"))]]
-                * [[POLY_WRITE_CONVERSION[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#POLY_WRITE_CONVERSION "Link to this section")|(#poly_write_conversion[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#poly_write_conversion-"link-to-this-section"))]]
-                * [[SEG_POLY_WRITE_CONVERSION|(#seg_poly_write_conversion)]]
-                * [[GENERIC_WRITE_CONVERSION_START and&nbsp;GENERIC_WRITE_CONVERSION_END|(#generic_write_conversion_start-and&nbsp;generic_write_conversion_end)]]
-                * [[META|(#meta)]]
-        * [[Example File[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#ExampleFile1 "Link to this section")|(#example-file[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#examplefile1-"link-to-this-section"))]]
-* [[Telemetry Definition Files[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#TelemetryDefinitionFiles "Link to this section")|(#telemetry-definition-files[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#telemetrydefinitionfiles-"link-to-this-section"))]]
-    * [[**Telemetry Keywords:**|(#**telemetry-keywords:**)]]
-        * [[TELEMETRY[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#COMMAND "Link to this section")|(#telemetry[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#command-"link-to-this-section"))]]
-        * [[SELECT_TELEMETRY[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#SELECT_COMMAND "Link to this section")|(#select_telemetry[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#select_command-"link-to-this-section"))]]
-        * [[LIMITS_GROUP[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#LIMITS_GROUP "Link to this section")|(#limits_group[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#limits_group-"link-to-this-section"))]]
-        * [[LIMITS_GROUP_ITEM|(#limits_group_item)]]
-        * [[Telemetry Modifiers|(#telemetry-modifiers)]]
-            * [[ITEM|(#item)]]
-            * [[APPEND_ITEM[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#APPEND_ITEM "Link to this section")|(#append_item[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#append_item-"link-to-this-section"))]]
-            * [[ID_ITEM[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#ID_ITEM "Link to this section")|(#id_item[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#id_item-"link-to-this-section"))]]
-            * [[APPEND_ID_ITEM[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#APPEND_ID_ITEM "Link to this section")|(#append_id_item[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#append_id_item-"link-to-this-section"))]]
-            * [[ARRAY_ITEM[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#ARRAY_ITEM "Link to this section")|(#array_item[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#array_item-"link-to-this-section"))]]
-            * [[APPEND_ARRAY_ITEM[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#APPEND_ARRAY_ITEM "Link to this section")|(#append_array_item[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#append_array_item-"link-to-this-section"))]]
-            * [[SELECT_ITEM[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#SELECT_PARAMETER "Link to this section")|(#select_item[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#select_parameter-"link-to-this-section"))]]
-            * [[MACRO_APPEND_START and MACRO_APPEND_END|(#macro_append_start-and-macro_append_end)]]
-            * [[META|(#meta)]]
-            * [[Item Modifiers|(#item-modifiers)]]
-                * [[FORMAT_STRING[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#FORMAT_STRING "Link to this section")|(#format_string[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#format_string-"link-to-this-section"))]]
-                * [[UNITS|(#units)]]
-                * [[DESCRIPTION[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#MINIMUM_VALUE "Link to this section")|(#description[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#minimum_value-"link-to-this-section"))]]
-                * [[STATE|(#state)]]
-                * [[READ_CONVERSION[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#POLY_WRITE_CONVERSION "Link to this section")|(#read_conversion[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#poly_write_conversion-"link-to-this-section"))]]
-                * [[POLY_READ_CONVERSION[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#POLY_WRITE_CONVERSION "Link to this section")|(#poly_read_conversion[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#poly_write_conversion-"link-to-this-section"))]]
-                * [[SEG_POLY_READ_CONVERSION|(#seg_poly_read_conversion)]]
-                * [[GENERIC_READ_CONVERSION_START and&nbsp;GENERIC_READ_CONVERSION_END|(#generic_read_conversion_start-and&nbsp;generic_read_conversion_end)]]
-                * [[LIMITS[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#LIMITS "Link to this section")|(#limits[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#limits-"link-to-this-section"))]]
-                * [[LIMITS_RESPONSE[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#LIMITS_RESPONSE "Link to this section")|(#limits_response[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#limits_response-"link-to-this-section"))]]
-                * [[PROCESSOR[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#LIMITS_RESPONSE "Link to this section")|(#processor[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#limits_response-"link-to-this-section"))]]
-                * [[META|(#meta)]]
-        * [[Example File|(#example-file)]]
+* [Command Definition Files](#command-definition-files)
+    * [**Command Keywords:**](#**command-keywords:**)
+        * [COMMAND[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#COMMAND "Link to this section")](#command[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#command-"link-to-this-section"))
+        * [SELECT_COMMAND[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#SELECT_COMMAND "Link to this section")](#select_command[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#select_command-"link-to-this-section"))
+        * [Command Modifiers](#command-modifiers)
+            * [HAZARDOUS[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#HAZARDOUS "Link to this section")](#hazardous[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#hazardous-"link-to-this-section"))
+            * [PARAMETER](#parameter)
+            * [APPEND_PARAMETER[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#APPEND_PARAMETER "Link to this section")](#append_parameter[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#append_parameter-"link-to-this-section"))
+            * [ID_PARAMETER](#id_parameter)
+            * [APPEND_ID_PARAMETER](#append_id_parameter)
+            * [ARRAY_PARAMETER[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#ARRAY_PARAMETER "Link to this section")](#array_parameter[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#array_parameter-"link-to-this-section"))
+            * [APPEND_ARRAY_PARAMETER[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#APPEND_ARRAY_PARAMETER "Link to this section")](#append_array_parameter[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#append_array_parameter-"link-to-this-section"))
+            * [SELECT_PARAMETER[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#SELECT_PARAMETER "Link to this section")](#select_parameter[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#select_parameter-"link-to-this-section"))
+            * [MACRO_APPEND_START and MACRO_APPEND_END](#macro_append_start-and-macro_append_end)
+            * [DISABLE_MESSAGES[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#HAZARDOUS "Link to this section")](#disable_messages[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#hazardous-"link-to-this-section"))
+            * [META](#meta)
+            * [Parameter Modifiers](#parameter-modifiers)
+                * [REQUIRED](#required)
+                * [FORMAT_STRING[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#FORMAT_STRING "Link to this section")](#format_string[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#format_string-"link-to-this-section"))
+                * [UNITS](#units)
+                * [MINIMUM_VALUE, MAXIMUM_VALUE, DEFAULT_VALUE, DESCRIPTION[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#MINIMUM_VALUE "Link to this section")](#minimum_value,-maximum_value,-default_value,-description[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#minimum_value-"link-to-this-section"))
+                * [STATE](#state)
+                * [WRITE_CONVERSION[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#POLY_WRITE_CONVERSION "Link to this section")](#write_conversion[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#poly_write_conversion-"link-to-this-section"))
+                * [POLY_WRITE_CONVERSION[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#POLY_WRITE_CONVERSION "Link to this section")](#poly_write_conversion[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#poly_write_conversion-"link-to-this-section"))
+                * [SEG_POLY_WRITE_CONVERSION](#seg_poly_write_conversion)
+                * [GENERIC_WRITE_CONVERSION_START and&nbsp;GENERIC_WRITE_CONVERSION_END](#generic_write_conversion_start-and&nbsp;generic_write_conversion_end)
+                * [META](#meta)
+        * [Example File[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#ExampleFile1 "Link to this section")](#example-file[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#examplefile1-"link-to-this-section"))
+* [Telemetry Definition Files[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#TelemetryDefinitionFiles "Link to this section")](#telemetry-definition-files[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#telemetrydefinitionfiles-"link-to-this-section"))
+    * [**Telemetry Keywords:**](#**telemetry-keywords:**)
+        * [TELEMETRY[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#COMMAND "Link to this section")](#telemetry[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#command-"link-to-this-section"))
+        * [SELECT_TELEMETRY[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#SELECT_COMMAND "Link to this section")](#select_telemetry[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#select_command-"link-to-this-section"))
+        * [LIMITS_GROUP[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#LIMITS_GROUP "Link to this section")](#limits_group[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#limits_group-"link-to-this-section"))
+        * [LIMITS_GROUP_ITEM](#limits_group_item)
+        * [Telemetry Modifiers](#telemetry-modifiers)
+            * [ITEM](#item)
+            * [APPEND_ITEM[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#APPEND_ITEM "Link to this section")](#append_item[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#append_item-"link-to-this-section"))
+            * [ID_ITEM[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#ID_ITEM "Link to this section")](#id_item[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#id_item-"link-to-this-section"))
+            * [APPEND_ID_ITEM[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#APPEND_ID_ITEM "Link to this section")](#append_id_item[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#append_id_item-"link-to-this-section"))
+            * [ARRAY_ITEM[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#ARRAY_ITEM "Link to this section")](#array_item[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#array_item-"link-to-this-section"))
+            * [APPEND_ARRAY_ITEM[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#APPEND_ARRAY_ITEM "Link to this section")](#append_array_item[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#append_array_item-"link-to-this-section"))
+            * [SELECT_ITEM[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#SELECT_PARAMETER "Link to this section")](#select_item[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#select_parameter-"link-to-this-section"))
+            * [MACRO_APPEND_START and MACRO_APPEND_END](#macro_append_start-and-macro_append_end)
+            * [META](#meta)
+            * [Item Modifiers](#item-modifiers)
+                * [FORMAT_STRING[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#FORMAT_STRING "Link to this section")](#format_string[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#format_string-"link-to-this-section"))
+                * [UNITS](#units)
+                * [DESCRIPTION[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#MINIMUM_VALUE "Link to this section")](#description[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#minimum_value-"link-to-this-section"))
+                * [STATE](#state)
+                * [READ_CONVERSION[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#POLY_WRITE_CONVERSION "Link to this section")](#read_conversion[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#poly_write_conversion-"link-to-this-section"))
+                * [POLY_READ_CONVERSION[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#POLY_WRITE_CONVERSION "Link to this section")](#poly_read_conversion[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#poly_write_conversion-"link-to-this-section"))
+                * [SEG_POLY_READ_CONVERSION](#seg_poly_read_conversion)
+                * [GENERIC_READ_CONVERSION_START and&nbsp;GENERIC_READ_CONVERSION_END](#generic_read_conversion_start-and&nbsp;generic_read_conversion_end)
+                * [LIMITS[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#LIMITS "Link to this section")](#limits[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#limits-"link-to-this-section"))
+                * [LIMITS_RESPONSE[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#LIMITS_RESPONSE "Link to this section")](#limits_response[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#limits_response-"link-to-this-section"))
+                * [PROCESSOR[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/ConfigurationGuide#LIMITS_RESPONSE "Link to this section")](#processor[](https://sw-eng.aero.ball.com/projects/cosmos/wiki/configurationguide#limits_response-"link-to-this-section"))
+                * [META](#meta)
+        * [Example File](#example-file)

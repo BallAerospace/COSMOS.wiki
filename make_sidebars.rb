@@ -19,13 +19,21 @@ Dir.foreach(".") do |dir|
     if file_data
       page_sidebar = found_filename.gsub("-", " ")[0..-4] + "\n"
       in_code_block = false
+      first = true
+      offset = 1
       file_data.each_line do |line|
         if line =~ /^\w*```.*```/
           # Inline code block - skip
         elsif line =~ /^\w*```/
           in_code_block = !in_code_block
         elsif line =~ /^\w*(#+) (.*)/ and !in_code_block
-          page_sidebar << "#{(" " * (($1.length - 1) * 4))}* [[#{$2}|(##{$2.downcase.strip.gsub(" ", "-")})]]\n"
+          if first
+            offset = $1.length
+            first = false
+          end
+          current_offset = $1.length - offset
+          current_offset = 0 if current_offset < 0
+          page_sidebar << "#{(" " * (current_offset * 4))}* [#{$2}](##{$2.downcase.strip.gsub(" ", "-")})\n"
         end
       end
 
