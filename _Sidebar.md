@@ -1,6 +1,6 @@
 **[Home](Home)**
-[Getting Started](Getting Started Guide)
-[Installation Guide](Installation Guide)
+* [Getting Started](Getting Started Guide)
+* [Installation Guide](Installation Guide)
 
 COSMOS Configuration
 * [System Configuration Guide](System Configuration Guide)
