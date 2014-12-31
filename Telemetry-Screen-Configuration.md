@@ -400,698 +400,857 @@ The LABEL widget displays text on the screen. Generally, label widgets contain a
 |-----------|-------------|----------|
 | Text | Text to display on the label | Yes |
 
-*** WORK IN PROGRESS PORTING TO MARKDOWN - CONTINUING TOMORROW ***
-
-
-
-HORIZONTALLINE
+##### HORIZONTALLINE
 The HORIZONTALLINE widget displays a horizontal line on the screen that can be used as a separator.
-SECTIONHEADER
+
+##### SECTIONHEADER
 The SECTIONHEADER widget displays a label that is underlined with a horizontal line. Generally, SECTIONHEADER widgets are the first widget placed inside of a VERTICALBOX widget.
-Parameter
-Description
-Required
-Text	Text to display above the horizontal line	Yes
-TITLE
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Text | Text to display above the horizontal line | Yes |
+
+##### TITLE
 The TITLE widget displays a large centered title on the screen.
-Parameter
-Description
-Required
-Text	Text to display above the horizontal line	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Text | Text to display above the horizontal line | Yes |
  
 Example Usage:
+```
 TITLE "Title"
 HORIZONTALLINE
 SECTIONHEADER "Section Header"
 LABEL "Label"
+```
 
-Telemetry widgets
+#### Telemetry widgets
 Telemetry widgets are used to display telemetry values. The first parameters to each of these widgets is a telemetry mnemonic. Depending on the type and purpose of the telemetry item, the screen designer may select from a wide selection of widgets to display the value in the most useful format. They are listed here in alphabetical order.
-ARRAY
+
+##### ARRAY
 The ARRAY widget is used to display data from an array telemetry item. Data is organized into rows and by default space separated.
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Width	Width of the widget (default = 200)	No
-Height	Height of the widget (default = 100)	No
-Format string	Format string applied to each array item (default = nil)	No
-Items per row	Number of array items per row (default = 4)	No
-Value type	The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Width | Width of the widget (default = 200) | No |
+| Height | Height of the widget (default = 100) | No |
+| Format string | Format string applied to each array item (default = nil) | No |
+| Items per row | Number of array items per row (default = 4) | No |
+| Value type | The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED) | No |
+
 Example Usage:
+```
 ARRAY INST HEALTH_STATUS ARY 250 50 "0x%x" 6 FORMATTED
 ARRAY INST HEALTH_STATUS ARY2 200 60 nil 4 WITH_UNITS
+```
 
-BLOCK
+##### BLOCK
 The BLOCK widget is used to display data from a block telemetry item. Data is organized into rows and space separated.
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Width	Width of the widget (default = 200)	No
-Height	Height of the widget (default = 100)	No
-Format string	Format string applied to byte of the block (default = "%02X")	No
-Bytes per word	Number of bytes per word (default = 4)	No
-Words per row	Number of words per row (default = 4)	No
-Address format	Format for the address printed at the beginning of each line (default = nil which means do not print an address)	No
-Value type	The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = RAW)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Width | Width of the widget (default = 200) | No |
+| Height | Height of the widget (default = 100) | No |
+| Format string | Format string applied to byte of the block (default = "%02X") | No |
+| Bytes per word | Number of bytes per word (default = 4) | No |
+| Words per row | Number of words per row (default = 4) | No |
+| Address format | Format for the address printed at the beginning of each line (default = nil which means do not print an address) | No |
+| Value type | The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = RAW) | No |
+
 Example Usage:
+```
 BLOCK INST IMAGE IMAGE 400 130 "%02X" 4 4 "0x%08X:"
+```
 
-FORMATFONTVALUE
+##### FORMATFONTVALUE
 The FORMATFONTVALUE widget displays a box with a value printed inside that is formatted by the specified string rather than by a format string given in the telemetry definition files. Additionally, this widget can use a specified font. The white portion of the box darkens to gray while the value remains stagnant, then brightens to white each time the value changes. Additionally the value is colored based on the items limits state (Red for example if it is out of limits).
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Format string	Printf style format string to apply to the telemetry item	Yes
-Value type	The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED)	No
-Number of characters	The number of characters wide to make the value box (default = 12)	No
-Font name	The font to use. (default = arial)	No
-Font size	The font size. (default = 100)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Format string | Printf style format string to apply to the telemetry item | Yes |
+| Value type | The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED) | No |
+| Number of characters | The number of characters wide to make the value box (default = 12) | No |
+| Font name | The font to use. (default = arial) | No |
+| Font size | The font size. (default = 100) | No |
+
 Example Usage:
+```
 FORMATFONTVALUE INST LATEST TIMESEC %012u CONVERTED 12 arial 15
+```
 
-FORMATVALUE
+##### FORMATVALUE
 The FORMATVALUE widget displays a box with a value printed inside that is formatted by the specified string rather than by a format string given in the telemetry definition files. The white portion of the box darkens to gray while the value remains stagnant, then brightens to white each time the value changes. Additionally the value is colored based on the items limits state (Red for example if it is out of limits).
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Format string	Printf style format string to apply to the telemetry item	Yes
-Value type	The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED)	No
-Number of characters	The number of characters wide to make the value box (default = 12)	No
-Example Usage:
-FORMATVALUE INST LATEST TIMESEC %012u CONVERTED 12
 
-LABELPROGRESSBAR
-The LABELPROGRESSBAR widget displays a LABEL widget showing the items name followed by a PROGRESSBAR widget to show the items value.
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Scale factor	Value to multiple the telemetry item by before displaying the in the progress bar. Final value should be in the range of 0 to 100. (default 1.0)	No
-Width	Width of the progress bar (default = 80 pixels)	No
-Value type	The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED)	No
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Format string | Printf style format string to apply to the telemetry item | Yes |
+| Value type | The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED) | No |
+| Number of characters | The number of characters wide to make the value box (default = 12) | No |
+
 Example Usage:
+```
+FORMATVALUE INST LATEST TIMESEC %012u CONVERTED 12
+```
+
+##### LABELPROGRESSBAR
+The LABELPROGRESSBAR widget displays a LABEL widget showing the items name followed by a PROGRESSBAR widget to show the items value.
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Scale factor | Value to multiple the telemetry item by before displaying the in the progress bar. Final value should be in the range of 0 to 100. (default 1.0) | No |
+| Width | Width of the progress bar (default = 80 pixels) | No |
+| Value type | The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED) | No |
+
+Example Usage:
+```
 LABELPROGRESSBAR INST ADCS POSPROGRESS 2 200 RAW
 LABELPROGRESSBAR INST ADCS POSPROGRESS
+```
 
-LABELTRENDLIMITSBAR
+##### LABELTRENDLIMITSBAR
 The LABELTRENDLIMITSBAR widget displays a LABEL widget to show the item's name, a VALUE widget to show the telemetry items current value, a VALUE widget to display the value of the item X seconds ago, and a TRENDBAR widget to display the items value within its limits ranges and its trend.
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Value type	The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED)	No
-Trend seconds	The number of seconds in the past to display the trend value (default = 60)	No
-Characters	The number of characters to display the telemetry value (default = 12)	No
-Width	Width of the limits bar (default = 160)	No
-Height	Height of the limits bar (default = 25)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Value type | The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED) | No |
+| Trend seconds | The number of seconds in the past to display the trend value (default = 60) | No |
+| Characters | The number of characters to display the telemetry value (default = 12) | No |
+| Width | Width of the limits bar (default = 160) | No |
+| Height | Height of the limits bar (default = 25) | No |
+
 Example Usage
+```
 LABELTRENDLIMITSBAR INST HEALTH_STATUS TEMP1 CONVERTED 5 20 200 50
 LABELTRENDLIMITSBAR INST HEALTH_STATUS TEMP1
+```
 
-LABELVALUE
+##### LABELVALUE
 The LABELVALUE widget displays a LABEL widget to shows the telemetry items name followed by a VALUE widget to display the items value.
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Value type	The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = WITH_UNITS)	No
-Number of characters	The number of characters wide to make the value box (default = 12)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Value type | The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = WITH_UNITS) | No |
+| Number of characters | The number of characters wide to make the value box (default = 12) | No |
+
 Example Usage:
+```
 LABELVALUE INST LATEST TIMESEC CONVERTED 18
 LABELVALUE INST LATEST COLLECT_TYPE
+```
 
-LABELVALUEDESC
+##### LABELVALUEDESC
 The LABELVALUEDESC widget displays a LABEL widget to shows the telemetry items description followed by a VALUE widget to display the items value.
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Description	The description to display in the label (default is to display the description text associated with the telemetry item)	No
-Value type	The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = WITH_UNITS)	No
-Number of characters	The number of characters wide to make the value box (default = 12)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Description | The description to display in the label (default is to display the description text associated with the telemetry item) | No |
+| Value type | The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = WITH_UNITS) | No |
+| Number of characters | The number of characters wide to make the value box (default = 12) | No |
+
 Example Usage:
+```
 LABELVALUEDESC INST LATEST TIMESEC "Time in seconds" CONVERTED 18
 LABELVALUEDESC INST LATEST COLLECT_TYPE
+```
 
-LABELVALUELIMITSBAR
+##### LABELVALUELIMITSBAR
 The LABELVALUELIMITSBAR widget displays a LABEL widget to shows the telemetry item's name, followed by a VALUE widget to display the items value, followed by a LIMITSBAR widget.
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Value type	The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = WITH_UNITS)	No
-Number of characters	The number of characters wide to make the value box (default = 12)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Value type | The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = WITH_UNITS) | No |
+| Number of characters | The number of characters wide to make the value box (default = 12) | No |
+
 Example Usage:
+```
 LABELVALUELIMITSBAR INST HEALTH_STATUS TEMP1 CONVERTED 18
 LABELVALUELIMITSBAR INST HEALTH_STATUS TEMP1
+```
 
-LIMITSBAR
+##### LIMITSBAR
 The LIMITSBAR widget displays a graphical representation of where an items value falls withing its limits ranges.
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Value type	The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED)	No
-Width	The width of the range bar (default = 160)	No
-Height	The height of the range bar (default = 25)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Value type | The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED) | No |
+| Width | The width of the range bar (default = 160) | No |
+| Height | The height of the range bar (default = 25) | No |
+
 Example Usage:
+```
 LIMITSBAR INST HEALTH_STATUS TEMP1 CONVERTED 200 50
 LIMITSBAR INST HEALTH_STATUS TEMP1
+```
 
-LINEGRAPH
+##### LINEGRAPH
 The LINEGRAPH widget displays a line graph of a telemetry items value verses sample number.
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Num samples	The number of samples to display on the graph (default = 100)	No
-Width	The width of the graph (default = 300)	No
-Height	The height of the graph (default = 200)	No
-Value type	The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Num samples | The number of samples to display on the graph (default = 100) | No |
+| Width | The width of the graph (default = 300) | No |
+| Height | The height of the graph (default = 200) | No |
+| Value type | The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED) | No |
+
 Example Usage:
+```
 LINEGRAPH INST HEALTH_STATUS TEMP1
 LINEGRAPH INST HEALTH_STATUS TEMP1 10 400 100 RAW
+```
 
-PROGRESSBAR
+##### PROGRESSBAR
 The PROGRESSBAR widget displays a progress bar that is useful for displaying percentages.
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Scale factor	Value to multiple the telemetry item by before displaying the in the progress bar. Final value should be in the range of 0 to 100. (default 1.0)	No
-Width	Width of the progress bar (default = 80 pixels)	No
-Value type	The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Scale factor | Value to multiple the telemetry item by before displaying the in the progress bar. Final value should be in the range of 0 to 100. (default 1.0) | No |
+| Width | Width of the progress bar (default = 80 pixels) | No |
+| Value type | The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED) | No |
+
 Example Usage:
+```
 PROGRESSBAR INST ADCS POSPROGRESS 0.5 200
 PROGRESSBAR INST ADCS POSPROGRESS
+```
 
-RANGEBAR
+##### RANGEBAR
 The RANGEBAR widget displays a graphical representation of where an items value falls withing a range.
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Low Value	Minimum value to display on the range bar. If the telemetry item goes below this value the bar is "pegged" on the low end.	Yes
-High Value	Maximum value to display on the range bar. If the telemetry item goes above this value the bar is "pegged" on the high end.	Yes
-Value type	The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED)	No
-Width	Width of the range bar (default = 160)	No
-Height	Height of the range bar (default = 25)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Low Value | Minimum value to display on the range bar. If the telemetry item goes below this value the bar is "pegged" on the low end. | Yes |
+| High Value | Maximum value to display on the range bar. If the telemetry item goes above this value the bar is "pegged" on the high end. | Yes |
+| Value type | The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED) | No |
+| Width | Width of the range bar (default = 160) | No |
+| Height | Height of the range bar (default = 25) | No |
+
 Example Usage:
+```
 RANGEBAR INST HEALTH_STATUS TEMP1 0 100 CONVERTED 200 50
 RANGEBAR INST HEALTH_STATUS TEMP1 -1000 1000
+```
 
-TEXTBOX
+##### TEXTBOX
 The TEXTBOX widget provides a large box for multiline text.
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Width	Width of the text box (default = 200)	No
-Height	Height of the text box (default = 100)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Width | Width of the text box (default = 200) | No |
+| Height | Height of the text box (default = 100) | No |
+
 Example Usage:
+```
 TEXTBOX INST HEALTH_STATUS TIMEFORMATTED 150 50
 TEXTBOX INST HEALTH_STATUS TIMEFORMATTED
+```
 
-TIMEGRAPH
+##### TIMEGRAPH
 The TIMEGRAPH widget displays a line graph of a telemetry items value verses time.
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Num samples	The number of samples to display on the graph (default = 100)	No
-Width	The width of the graph (default = 300)	No
-Height	The height of the graph (default = 200)	No
-Show points	Whether to show points or just draw lines between points (default = true)	No
-Time item name	The telemetry item to use as the time on the X axis (default = TIMESECONDS)	No
-Value type	The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Num samples | The number of samples to display on the graph (default = 100) | No |
+| Width | The width of the graph (default = 300) | No |
+| Height | The height of the graph (default = 200) | No |
+| Show points | Whether to show points or just draw lines between points (default = true) | No |
+| Time item name | The telemetry item to use as the time on the X axis (default = TIMESECONDS) | No |
+| Value type | The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED) | No |
+
 Example Usage:
+```
 TIMEGRAPH INST HEALTH_STATUS TEMP1
 TIMEGRAPH INST HEALTH_STATUS TEMP1 10 400 100 false TIMESECONDS CONVERTED
+```
 
-TRENDBAR
+##### TRENDBAR
 The TRENDBAR widget provides the same functionality as the LIMITSBAR widget except that it also keeps a history of the telemetry item and graphically shows where the value was X seconds ago.
  
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Value type	The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED)	No
-Trend seconds	The number of seconds in the past to display the trend value (default = 60)	No
-Width	Width of the limits bar (default = 160)	No
-Height	Height of the limits bar (default = 25)	No
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Value type | The type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED) | No |
+| Trend seconds | The number of seconds in the past to display the trend value (default = 60) | No |
+| Width | Width of the limits bar (default = 160) | No |
+| Height | Height of the limits bar (default = 25) | No |
+
 Example Usage
+```
 TRENDBAR INST HEALTH_STATUS TEMP1 CONVERTED 20 200 50
 TRENDBAR INST HEALTH_STATUS TEMP1
+```
 
-TRENDLIMITSBAR
-The TRENDLIMITSBAR widget displays a VALUE widget to show the telemetry items current value, a VALUE widget to display the value of the item X seconds ago, and a TRENDBAR widget to display the items value within its limits ranges and its trend.\
-Parameter
-Description
-Required
-Target name	Target name portion of the telemetry mnemonic	Yes
-Packet name	Packet name portion of the telemetry mnemonic	Yes
-Item name	Item name portion of the telemetry mnemonic	Yes
-Value type	Type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = WITH_UNITS)	No
-Trend seconds	Number of seconds in the past to display the trend value (default = 60)	No
-Characters	Number of characters to display the value (default = 12)	No
-Width	Width of the limits bar (default = 160)	No
-Height	Height of the limits bar (default = 25)	No
+##### TRENDLIMITSBAR
+The TRENDLIMITSBAR widget displays a VALUE widget to show the telemetry items current value, a VALUE widget to display the value of the item X seconds ago, and a TRENDBAR widget to display the items value within its limits ranges and its trend.
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | Target name portion of the telemetry mnemonic | Yes |
+| Packet name | Packet name portion of the telemetry mnemonic | Yes |
+| Item name | Item name portion of the telemetry mnemonic | Yes |
+| Value type | Type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = WITH_UNITS) | No |
+| Trend seconds | Number of seconds in the past to display the trend value (default = 60) | No |
+| Characters | Number of characters to display the value (default = 12) | No |
+| Width | Width of the limits bar (default = 160) | No |
+| Height | Height of the limits bar (default = 25) | No |
+
 Example Usage
+```
 TRENDLIMITSBAR INST HEALTH_STATUS TEMP1 CONVERTED 20 20 200 50
 TRENDLIMITSBAR INST HEALTH_STATUS TEMP1
+```
 
-VALUE
+##### VALUE
 The VALUE widget displays a box with a value printed inside. The white portion of the box darkens to gray while the value remains stagnant, then brightens to white each time the value changes. Additionally the value is colored based on the items limits state (Red for example if it is out of limits).
-Parameter
-Description
-Required
-Target name	Target name portion of the telemetry mnemonic	Yes
-Packet name	Packet name portion of the telemetry mnemonic	Yes
-Item name	Item name portion of the telemetry mnemonic	Yes
-Value type	Type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = WITH_UNITS)	No
-Characters	Number of characters to display the value (default = 12)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | Target name portion of the telemetry mnemonic | Yes |
+| Packet name | Packet name portion of the telemetry mnemonic | Yes |
+| Item name | Item name portion of the telemetry mnemonic | Yes |
+| Value type | Type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = WITH_UNITS) | No |
+| Characters | Number of characters to display the value (default = 12) | No |
+
 Example Usage:
+```
 VALUE INST HEALTH_STATUS TEMP1 CONVERTED 18
 VALUE INST HEALTH_STATUS TEMP1
+```
 
-Interactive Widgets
+#### Interactive Widgets
 Interactive widgets are used to gather input from the user. Unlike all other widgets, which only output some graphical representation, interactive widgets permit input either from the keyboard or mouse.
-BUTTON
-The BUTTON widget displays a rectangular button that is clickable by the mouse. Upon clicking, the button executes the Ruby code assigned. Buttons can be used to send commands and perform other tasks.
-Parameter
-Description
-Required
-Button text	Text displayed on the button	Yes
-String to eval	Ruby code to execute when the button is pressed	Yes
-Example Usage:
-BUTTON 'Start Collect' 'cmd("INST COLLECT with TYPE NORMAL, DURATION 5")'
 
-CHECKBUTTON
-The CHECKBUTTON widget displays a check box. Note this is of limited use by itself and is primarily used in conjunction with NAMED_WIDGET.
-Parameter
-Description
-Required
-Checkbox text	Text displayed next to the checkbox	Yes
+##### BUTTON
+The BUTTON widget displays a rectangular button that is clickable by the mouse. Upon clicking, the button executes the Ruby code assigned. Buttons can be used to send commands and perform other tasks.
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Button text | Text displayed on the button | Yes |
+| String to eval | Ruby code to execute when the button is pressed | Yes |
+
 Example Usage:
+```
+BUTTON 'Start Collect' 'cmd("INST COLLECT with TYPE NORMAL, DURATION 5")'
+```
+
+##### CHECKBUTTON
+The CHECKBUTTON widget displays a check box. Note this is of limited use by itself and is primarily used in conjunction with NAMED_WIDGET.
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Checkbox text | Text displayed next to the checkbox | Yes |
+
+Example Usage:
+```
 NAMED_WIDGET CHECK CHECKBUTTON 'Ignore Hazardous Checks'
 BUTTON 'Send' 'if get_named_widget("CHECK").checked? then cmd_no_hazardous_check("INST CLEAR") else cmd("INST CLEAR") end'
+```
 
-COMBOBOX
+##### COMBOBOX
 The COMBOBOX widget displays a drop down list of text items that the user can choose from. Note this is of limited use by itself and is primarily used in conjunction with NAMED_WIDGET.
-Parameter
-Description
-Required
-Option text	Text to display in the selection drop down	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Option text | Text to display in the selection drop down | Yes |
+
 Example Usage:
+```
 BUTTON 'Start Collect' 'cmd("INST COLLECT with TYPE #{get_named_widget("COLLECT_TYPE").text}, DURATION 10.0")'
 NAMED_WIDGET COLLECT_TYPE COMBOBOX NORMAL SPECIAL
+```
 
-RADIOBUTTON
+##### RADIOBUTTON
 The RADIOBUTTON widget a radio button and text. Note this is of limited use by itself and is primarily used in conjunction with NAMED_WIDGET.
-Parameter
-Description
-Required
-Text	Text to display next to the radio button	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Text | Text to display next to the radio button | Yes |
+
 Example Usage:
+```
 NAMED_WIDGET ABORT RADIOBUTTON 'Abort'
 NAMED_WIDGET CLEAR RADIOBUTTON 'Clear'
 BUTTON 'Send' 'if get_named_widget("ABORT").checked? then cmd("INST ABORT") else cmd("INST CLEAR") end'
+```
 
-TEXTFIELD
+##### TEXTFIELD
 The TEXTFIELD widget displays a rectangular box that the user can enter text into.
-Parameter
-Description
-Required
-Characters	Width of the text field in characters (default = 12)	No
-Text	Default text to put in the text field (default is blank)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Characters | Width of the text field in characters (default = 12) | No |
+| Text | Default text to put in the text field (default is blank) | No |
+
 Example Usage:
+```
 NAMED_WIDGET DURATION TEXTFIELD 12 "10.0"
 BUTTON 'Start Collect' 'cmd("INST COLLECT with TYPE NORMAL, DURATION #{get_named_widget("DURATION").text.to_f}")'
+```
 
-Canvas Widgets
+#### Canvas Widgets
 Canvas Widgets are used to draw custom displays into telemetry screens. The canvas coordinate frame places (0,0) in the upper-left corner of the canvas.
-CANVAS
+
+##### CANVAS
 The CANVAS widget is the layout widget for the other canvas widgets. All canvas widgets must be enclosed within a CANVAS widget. It is included with the other CANVAS widgets rather than in the layout section for simplicity.
-Parameter
-Description
-Required
-Width	Width of the canvas	Yes
-Height	Height of the canvas	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Width | Width of the canvas | Yes |
+| Height | Height of the canvas | Yes |
+
 Example Usage: See the other Canvas examples
-CANVASLABEL
+
+##### CANVASLABEL
 The CANVASLABEL widget draws text onto the canvas.
-Parameter
-Description
-Required
-X	X position of the upper-left corner of the text on the canvas	Yes
-Y	Y position of the upper-left corner of the text on the canvas	Yes
-Text	Text to draw onto the canvas	Yes
-Font size	Font size of the text (default = 12)	No
-Color	Color of the text (default = 'black')	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| X | X position of the upper-left corner of the text on the canvas | Yes |
+| Y | Y position of the upper-left corner of the text on the canvas | Yes |
+| Text | Text to draw onto the canvas | Yes |
+| Font size | Font size of the text (default = 12) | No |
+| Color | Color of the text (default = 'black') | No |
+
 Example Usage:
+```
 CANVAS 100 100
   CANVASLABEL 5 34 "Label1" 24 red
   CANVASLABEL 5 70 "Label2" 18 blue
 END
+```
 
-CANVASLABELVALUE
+##### CANVASLABELVALUE
 The CANVASLABELVALUE widget draws the text value of a telemetry item onto the canvas in an optional frame.
-Parameter
-Description
-Required
-target name	The target name portion of the telemetry mnemonic	Yes
-packet name	The packet name portion of the telemetry mnemonic	Yes
-item name	The item name portion of the telemetry mnemonic	Yes
-X	X position of the upper-left corner of the text on the canvas	Yes
-Y	Y position of the upper-left corner of the text on the canvas	Yes
-Font size	Font size of the text (default = 12)	No
-Color	Color of the text (default = 'black')	No
-Frame	Whether to draw a frame around the value in the same color as the font	No
-Frame width	Width in pixels of the frame	No
-Value type	Type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| target name | The target name portion of the telemetry mnemonic | Yes |
+| packet name | The packet name portion of the telemetry mnemonic | Yes |
+| item name | The item name portion of the telemetry mnemonic | Yes |
+| X | X position of the upper-left corner of the text on the canvas | Yes |
+| Y | Y position of the upper-left corner of the text on the canvas | Yes |
+| Font size | Font size of the text (default = 12) | No |
+| Color | Color of the text (default = 'black')	| No |
+| Frame | Whether to draw a frame around the value in the same color as the font | No |
+| Frame width | Width in pixels of the frame | No |
+| Value type | Type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = CONVERTED) | No |
+
 Example Usage:
+```
 CANVAS 200 100
   CANVASLABELVALUE INST HEALTH_STATUS TEMP1 5 34 12 red true 5
   CANVASLABELVALUE INST HEALTH_STATUS TEMP2 5 70 10 blue false 0 WITH_UNITS
 END
+```
 
-CANVASIMAGE
+##### CANVASIMAGE
 The CANVASIMAGE widget displays a GIF image on the canvas.
-Parameter
-Description
-Required
-Image name	Name of a image file. The file must be located in the <Cosmos::USERPATH>/data directory.	Yes
-X	Left X position to draw the image	Yes
-Y	Top Y position to draw the image	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Image name | Name of a image file. The file must be located in the <Cosmos::USERPATH>/data directory. | Yes |
+| X | Left X position to draw the image | Yes |
+| Y | Top Y position to draw the image | Yes |
+
 Example Usage:
+```
 CANVAS 300 300
   CANVASIMAGE "satellite.gif" 0 0
 END
+```
 
-CANVASIMAGEVALUE
+##### CANVASIMAGEVALUE
 The CANVASIMAGEVALUE widget displays a GIF image on the canvas that changes with a telemetry value.
-Parameter
-Description
-Required
-Target name	Target name portion of the telemetry mnemonic	Yes
-Packet name	Packet name portion of the telemetry mnemonic	Yes
-Item name	Item name portion of the telemetry mnemonic	Yes
-Filename prefix	The prefix part of the filename of the gif images (expected to be in the user's data directory). The actual filenames will be this value plus the word "on" or the word "off" and ".gif"	 
-X	X position of the upper-left corner of the image on the canvas	Yes
-Y	Y position of the upper-left corner of the image on the canvas	Yes
-Value type	Type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = RAW)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | Target name portion of the telemetry mnemonic | Yes |
+| Packet name | Packet name portion of the telemetry mnemonic | Yes |
+| Item name | Item name portion of the telemetry mnemonic | Yes |
+| Filename prefix | The prefix part of the filename of the gif images (expected to be in the user's data directory). The actual filenames will be this value plus the word "on" or the word "off" and ".gif" | Yes |
+| X | X position of the upper-left corner of the image on the canvas | Yes |
+| Y | Y position of the upper-left corner of the image on the canvas | Yes |
+| Value type | Type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = RAW) | No |
+
 Example Usage:
+```
 CANVAS 150 200
   CANVASLABELVALUE INST HEALTH_STATUS GROUND1STATUS 0 12 12 black false
   CANVASIMAGEVALUE INST HEALTH_STATUS GROUND1STATUS "ground" 0 20 # Uses groundon.gif and groundoff.gif
 END
+```
 
-CANVASLINE
+##### CANVASLINE
 The CANVASLINE widget draws a line onto the canvas.
-Parameter
-Description
-Required
-X1	X position of the first endpoint of the line on the canvas	Yes
-Y1	Y position of the first endpoint of the line on the canvas	Yes
-X2	X position of the second endpoint of the line on the canvas	Yes
-Y2	Y position of the second endpoint of the line on the canvas	Yes
-Color	Color of the line(default = 'black')	No
-Width	Width of the line in pixels (default = 1)	No
-Connector	Indicates whether or not to draw a circle at the second endpoint of the line: NO_CONNECTOR or CONNECTOR (default = NO_CONNECTOR)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| X1 | X position of the first endpoint of the line on the canvas | Yes |
+| Y1 | Y position of the first endpoint of the line on the canvas | Yes |
+| X2 | X position of the second endpoint of the line on the canvas | Yes |
+| Y2 | Y position of the second endpoint of the line on the canvas | Yes |
+| Color | Color of the line(default = 'black') | No |
+| Width | Width of the line in pixels (default = 1) | No |
+| Connector | Indicates whether or not to draw a circle at the second endpoint of the line: NO_CONNECTOR or CONNECTOR (default = NO_CONNECTOR) | No |
+
 Example Usage:
+```
 CANVAS 100 50
   CANVASLINE 5 5 95 5
   CANVASLINE 5 5 5 45 green 2 CONNECTOR
   CANVASLINE 95 5 95 45 blue 3 CONNECTOR
 END
+```
 
-CANVASLINEVALUE
+##### CANVASLINEVALUE
 The CANVASLINEVALUE widget draws a line onto the canvas in one of two colors based on the value of the associated telemetry item.
-Parameter
-Description
-Required
-Target name	Target name portion of the telemetry mnemonic	Yes
-Packet name	Packet name portion of the telemetry mnemonic	Yes
-Item name	Item name portion of the telemetry mnemonic	Yes
-X1	X position of the first endpoint of the line on the canvas	Yes
-Y1	Y position of the first endpoint of the line on the canvas	Yes
-X2	X position of the second endpoint of the line on the canvas	Yes
-Y2	Y position of the second endpoint of the line on the canvas	Yes
-Color on	Color of the line when the telemtry point is considered on (default = 'green')	No
-Color off	Color of the line when the telemtry point is considered off (default = 'blue')	No
-Width	Width of the line in pixels (default = 3)	No
-Connector	Indicates whether or not to draw a circle at the second endpoint of the line: NO_CONNECTOR or CONNECTOR (default = NO_CONNECTOR)	No
-Value type	Type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = RAW)	No
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | Target name portion of the telemetry mnemonic | Yes |
+| Packet name | Packet name portion of the telemetry mnemonic | Yes |
+| Item name | Item name portion of the telemetry mnemonic | Yes |
+| X1 | X position of the first endpoint of the line on the canvas | Yes |
+| Y1 | Y position of the first endpoint of the line on the canvas | Yes |
+| X2 | X position of the second endpoint of the line on the canvas | Yes |
+| Y2 | Y position of the second endpoint of the line on the canvas | Yes |
+| Color on | Color of the line when the telemtry point is considered on (default = 'green') | No |
+| Color off | Color of the line when the telemtry point is considered off (default = 'blue') | No |
+| Width | Width of the line in pixels (default = 3) | No |
+| Connector | Indicates whether or not to draw a circle at the second endpoint of the line: NO_CONNECTOR or CONNECTOR (default = NO_CONNECTOR) | No |
+| Value type | Type of the value to display: RAW, CONVERTED, FORMATTED, or WITH_UNITS (default = RAW) | No |
+
 Example Usage:
+```
 CANVAS 120 50
   CANVASLABELVALUE INST HEALTH_STATUS GROUND1STATUS 0 12 12 black false
   CANVASLINEVALUE INST HEALTH_STATUS GROUND1STATUS 5 25 115 25
   CANVASLINEVALUE INST HEALTH_STATUS GROUND1STATUS 5 45 115 45 purple red 3 CONNECTOR
 END
+```
 
-Widget Settings
+### Widget Settings
 Settings allow for additional tweaks and options to be applied to widgets that are not available in their constructors. These settings are all configured through the SETTING and GLOBAL_SETTING keywords. SETTING applies only to the widget defined immediately before it. GLOBAL_SETTING applies to all widgets.
-Common Settings
+
+#### Common Settings
 The following settings are available to all widgets if their underlying Qt GUI object supports them.
-BACKCOLOR
+
+##### BACKCOLOR
 The BACKCOLOR setting sets the background color for a widget.
-Parameter
-Description
-Required
-Color name	Common name for the color, e.g. 'black', 'red', etc	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Color name | Common name for the color, e.g. 'black', 'red', etc | Yes |
+
 or
-Parameter
-Description
-Required
-Red value	Red portion of an RGB value (0-255)	Yes
-Green value	Green portion of an RGB value (0-255)	Yes
-Blue value	Blue portion of an RGB value (0-255)	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Red value | Red portion of an RGB value (0-255) | Yes |
+| Green value | Green portion of an RGB value (0-255) | Yes |
+| Blue value | Blue portion of an RGB value (0-255) | Yes |
+
 Example Usage:
+```
 SETTING BACKCOLOR red
 SETTING BACKCOLOR 162 181 205
-TEXTCOLOR
+```
+
+##### TEXTCOLOR
 The TEXTCOLOR setting sets the text color for a widget.
-Parameter
-Description
-Required
-Color name	Common name for the color, e.g. 'black', 'red', etc	Yes
-or
-Parameter
-Description
-Required
-Red value	Red portion of an RGB value (0-255)	Yes
-Green value	Green portion of an RGB value (0-255)	Yes
-Blue value	Blue portion of an RGB value (0-255)	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Color name | Common name for the color, e.g. 'black', 'red', etc | Yes |
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Red value | Red portion of an RGB value (0-255) | Yes |
+| Green value | Green portion of an RGB value (0-255) | Yes |
+| Blue value | Blue portion of an RGB value (0-255) | Yes |
+
 Example Usage:
+```
 SETTING TEXTCOLOR red
 SETTING TEXTCOLOR 162 181 205
-WIDTH
+```
+
+##### WIDTH
 The WIDTH setting forces the height of a widget to a certain size.
-Parameter
-Description
-Required
-Width	Desired with in pixels	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Width | Desired with in pixels | Yes |
+
 Example Usage:
+```
 SETTING WIDTH 100 
-HEIGHT
+```
+
+##### HEIGHT
 The HEIGHT setting forces the height of a widget to a certain size.
-Parameter
-Description
-Required
-Height	Desired height in pixels	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Height | Desired height in pixels | Yes |
+
 Example Usage:
-SETTING HEIGHT 100 
-Widget-Specific Settings
+```
+SETTING HEIGHT 100
+```
+
+#### Widget-Specific Settings
 The following settings are only available to the widgets listed.
-BORDERCOLOR
+
+##### BORDERCOLOR
 The BORDERCOLOR setting changes the color of a layout widgets border.
-Parameter
-Description
-Required
-Color name	Common name for the color, e.g. 'black', 'red', etc	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Color name | Common name for the color, e.g. 'black', 'red', etc | Yes |
+
 or
-Parameter
-Description
-Required
-Red value	Red portion of an RGB value (0-255)	Yes
-Green value	Green portion of an RGB value (0-255)	Yes
-Blue value	Blue portion of an RGB value (0-255)	
-Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Red value | Red portion of an RGB value (0-255) | Yes |
+| Green value | Green portion of an RGB value (0-255) | Yes |
+| Blue value | Blue portion of an RGB value (0-255) | Yes |
+
 Example Usage:
+```
 HORIZONTALBOX
   LABEL "Label 1"
   LABEL "Label 2"
 END
 SETTING BORDERCOLOR red
+```
 
-COLORBLIND
+##### COLORBLIND
 The COLORBLIND setting enables/disables providing clues in visualization for users that are colorblind. Supported by all VALUE widgets.
-Parameter
-Description
-Required
-Enable	TRUE or FALSE	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Enable | TRUE or FALSE | Yes |
+
 Example Usage:
+```
 LABELVALUELIMITSBAR INST HEALTH_STATUS TEMP1
 SETTING COLORBLIND TRUE 
+```
 
-ENABLE_AGING
+##### ENABLE_AGING
 The ENABLE_AGING setting enables/disables graying of widgets if there value doesn't change. Supported by ARRAY, BLOCK, and all VALUE widgets.
-Parameter
-Description
-Required
-Enable	TRUE or FALSE	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Enable | TRUE or FALSE | Yes |
+
 Example Usage:
+```
 LABELVALUE INST HEALTH_STATUS COLLECTS
 LABELVALUE INST HEALTH_STATUS COLLECTS
 SETTING ENABLE_AGING FALSE
+```
 
-GRAY_RATE / GREY_RATE
+##### GRAY_RATE / GREY_RATE
 The GRAY_RATE and GREY_RATE settings change the rate at which graying occurs in widgets. Supported by ARRAY, BLOCK, and all VALUE widgets.
-Parameter
-Description
-Required
-Gray rate	The number of shades of gray that are subtracted at each polling period if the value hasn't changed	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Gray rate | The number of shades of gray that are subtracted at each polling period if the value hasn't changed	| Yes |
+
 Example Usage:
+```
 LABELVALUE INST HEALTH_STATUS COLLECTS
 SETTING GRAY_RATE 5 
-GRAY_TOLERANCE / GREY_TOLERANCE
+```
+
+##### GRAY_TOLERANCE / GREY_TOLERANCE
 The GRAY_TOLERANCE and GREY_TOLERANCE settings set the maximum change in value that will not cause the widget to recognize an items value as changing. Supported by all VALUE widgets.
-Parameter
-Description
-Required
-Tolerance value	The maximum change in value that will cause the widget to not recognize an items value as changing.	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Tolerance value | The maximum change in value that will cause the widget to not recognize an items value as changing. | Yes |
+
 Example Usage:
+```
 LABELVALUE INST HEALTH_STATUS COLLECTS
-SETTING GRAY_TOLERANCE 1 
-MIN_GRAY / MIN_GREY
+SETTING GRAY_TOLERANCE 1
+```
+
+##### MIN_GRAY / MIN_GREY
 The MIN_GRAY and MIN_GREY settings set the minimum shade of a gray that a widget will decay to if its value doesn't change. Supported by ARRAY, BLOCK, and all VALUE widgets.
-Parameter
-Description
-Required
-Minimum gray	The minimum shade of a gray that a widget will decay to if its value doesn't change. Must be a value between 0 (black) and 255 (white). (default = 200)	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Minimum gray | The minimum shade of a gray that a widget will decay to if its value doesn't change. Must be a value between 0 (black) and 255 (white). (default = 200) | Yes |
+
 Example Usage:
+```
 LABELVALUE INST HEALTH_STATUS TEMP1
 SETTING GRAY_TOLERANCE 1000 # Prevent the widget from refreshing by choosing a high tolerance
 SETTING MIN_GRAY 0 # Set the minimum gray to black
+```
 
-TREND_SECONDS
+##### TREND_SECONDS
 The TREND_SECONDS setting changes the number of seconds using during trending. Supported by the TREND widgets.
-Parameter
-Description
-Required
-Seconds	The number of seconds to trend across	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Seconds | The number of seconds to trend across | Yes |
+
 Example Usage:
+```
 TRENDBAR INST HEALTH_STATUS TEMP1
 SETTING TREND_SECONDS 10 
- 
-VALUE_EQ
+```
+
+##### VALUE_EQ
 The VALUE_EQ setting configures for an equal to comparison for a canvas value widget to determine 'ON' state.  Supported widgets: CANVASIMAGEVALUE, CANVASLABELVALUE, CANVASLINEVALUE.
-Parameter
-Description
-Required
-Value	The value to compare against with ==	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Value | The value to compare against with == | Yes |
+
 Example Usage:
+```
 CANVASIMAGEVALUE INST HEALTH_STATUS GROUND1STATUS "ground" 400 100
 SETTING VALUE_EQ 0
-VALUE_GT
+```
+
+##### VALUE_GT
 The VALUE_GT setting configures for a greater than comparison for a canvas value widget to determine 'ON' state.  Supported widgets: CANVASIMAGEVALUE, CANVASLABELVALUE, CANVASLINEVALUE.
-Parameter
-Description
-Required
-Value	The value to compare against with >	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Value | The value to compare against with > | Yes |
+
 Example Usage:
+```
 CANVASIMAGEVALUE INST HEALTH_STATUS TEMP1 "ground" 400 100
 SETTING VALUE_GT 10.0
-VALUE_GTEQ
+```
+
+##### VALUE_GTEQ
 The VALUE_GTEQ setting configures for a greater than or equal to comparison for a canvas value widget to determine 'ON' state.  Supported widgets: CANVASIMAGEVALUE, CANVASLABELVALUE, CANVASLINEVALUE.
-Parameter
-Description
-Required
-Value	The value to compare against with >=	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Value | The value to compare against with >= | Yes |
+
 Example Usage:
+```
 CANVASIMAGEVALUE INST HEALTH_STATUS TEMP1 "ground" 400 100
 SETTING VALUE_GTEQ 10.0
-VALUE_LT
+```
+
+##### VALUE_LT
 The VALUE_LT setting configures for a less than comparison for a canvas value widget to determine 'ON' state.  Supported widgets: CANVASIMAGEVALUE, CANVASLABELVALUE, CANVASLINEVALUE.
-Parameter
-Description
-Required
-Value	The value to compare against with <	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Value | The value to compare against with < | Yes |
+
 Example Usage:
+```
 CANVASIMAGEVALUE INST HEALTH_STATUS TEMP1 "ground" 400 100
 SETTING VALUE_LT 10.0
-VALUE_LTEQ
+```
+
+##### VALUE_LTEQ
 The VALUE_LTEQ setting configures for a less than or equal to comparison for a canvas value widget to determine 'ON' state.  
 Supported widgets: CANVASIMAGEVALUE, CANVASLABELVALUE, CANVASLINEVALUE.
-Parameter
-Description
-Required
-Value	The value to compare against with <=	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Value | The value to compare against with <= | Yes |
+
 Example Usage:
+```
 CANVASIMAGEVALUE INST HEALTH_STATUS TEMP1 "ground" 400 100
 SETTING VALUE_LTEQ 10.0
-TLM_AND
+```
+
+##### TLM_AND
 The TLM_AND setting allows added another comparison that is anded with the original comparison for a canvas value widget to determine 'ON' state.  Supported widgets: CANVASIMAGEVALUE, CANVASLABELVALUE, CANVASLINEVALUE.
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Comparison Type	The comparison type: VALUE_EQ, VALUE_GT, VALUE_GTEQ, VALUE_LT, or VALUE_LTEQ	Yes
-Value	The value to compare against	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Comparison Type | The comparison type: VALUE_EQ, VALUE_GT, VALUE_GTEQ, VALUE_LT, or VALUE_LTEQ | Yes |
+| Value | The value to compare against | Yes |
+
 Example Usage:
+```
 CANVASIMAGEVALUE INST HEALTH_STATUS TEMP1 "ground" 400 100
 SETTING VALUE_LTEQ 10.0
 SETTING TLM_AND INST HEALTH_STATUS TEMP2 VALUE_GT 20.0
-TLM_OR
+```
+
+##### TLM_OR
 The TLM_OR setting allows added another comparison that is ored with the original comparison for a canvas value widget to determine 'ON' state.  Supported widgets: CANVASIMAGEVALUE, CANVASLABELVALUE, CANVASLINEVALUE.
-Parameter
-Description
-Required
-Target name	The target name portion of the telemetry mnemonic	Yes
-Packet name	The packet name portion of the telemetry mnemonic	Yes
-Item name	The item name portion of the telemetry mnemonic	Yes
-Comparison Type	The comparison type: VALUE_EQ, VALUE_GT, VALUE_GTEQ, VALUE_LT, or VALUE_LTEQ	Yes
-Value	The value to compare against	Yes
+
+| Parameter | Description | Required |
+|-----------|-------------|----------|
+| Target name | The target name portion of the telemetry mnemonic | Yes |
+| Packet name | The packet name portion of the telemetry mnemonic | Yes |
+| Item name | The item name portion of the telemetry mnemonic | Yes |
+| Comparison Type | The comparison type: VALUE_EQ, VALUE_GT, VALUE_GTEQ, VALUE_LT, or VALUE_LTEQ | Yes |
+| Value | The value to compare against | Yes |
+
 Example Usage:
+```
 CANVASIMAGEVALUE INST HEALTH_STATUS TEMP1 "ground" 400 100
 SETTING VALUE_LTEQ 10.0
 SETTING TLM_OR INST HEALTH_STATUS TEMP2 VALUE_GT 20.0
- 
+```
