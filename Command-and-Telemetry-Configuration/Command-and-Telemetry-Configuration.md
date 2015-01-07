@@ -4,7 +4,7 @@ Command definition files define the command packets that can be sent to COSMOS t
 
 ## **Command Keywords:**
 
-### COMMAND
+## COMMAND
 
 The COMMAND keyword designates the start of a new command packet.
 
@@ -20,7 +20,7 @@ Example Usage:
 COMMAND COSMOS START_LOGGING BIG_ENDIAN "Starts logging"
 ```
 
-### SELECT_COMMAND
+## SELECT_COMMAND
 
 The SELECT_COMMAND keyword selects an existing command packet for editing.
 
@@ -34,11 +34,11 @@ Example Usage:
 SELECT_COMMAND COSMOS START_LOGGING
 ```
 
-### Command Modifiers
+## Command Modifiers
 
 The following keywords modify a command and are only applicable after the COMMAND or SELECT_COMMAND keywords. They are typically indented within the definition file to show ownership to the previously defined command.
 
-#### HAZARDOUS
+### HAZARDOUS
 
 Designates the current command as a hazardous command. This affects scripts and the Command Sender tool by popping up a dialog asking for confirmation before sending the command.
 
@@ -46,7 +46,7 @@ Designates the current command as a hazardous command. This affects scripts and 
 |-----------|------------|---------|
 | Description | Why the command is hazardous. Must be enclosed with "" | No |
 
-#### PARAMETER
+### PARAMETER
 
 The PARAMETER keyword defines a command parameter in the current command.
 
@@ -101,7 +101,7 @@ PARAMETER VALUE 32 32 FLOAT 0 10.5 2.5
 PARAMETER LABEL 64 0 STRING "COSMOS" "The label to apply"</pre>
 ```
 
-#### APPEND_PARAMETER
+### APPEND_PARAMETER
 
 The APPEND_PARAMETER keyword appends a command parameter to the end of the current command. Parameter details are the same as for the PARAMETER keyword except Bit Offset is not used. This is the preferred way to declare parameters as it allows for adding and removing parameters without having to recalculate bit offsets for all other parameters.
 
@@ -112,7 +112,7 @@ APPEND_PARAMETER VALUE 32 FLOAT 0 10.5 2.5
 APPEND_PARAMETER LABEL 0 STRING "COSMOS" "The label to apply"
 ```
 
-#### ID_PARAMETER
+### ID_PARAMETER
 
 Much like the PARAMETER keyword, the ID_PARAMETER keyword defines a command parameter in the current command. In addition, ID_PARAMETER(s) are used to identify a command given a binary array of data. A command packet may have one or more ID_PARAMETERs, all of which must match the binary data for the command to be identified.
 
@@ -132,7 +132,7 @@ Example Usage:
 ID_PARAMETER OPCODE 32 32 UINT 2 2 2 "Opcode identifier"
 ```
 
-#### APPEND_ID_PARAMETER
+### APPEND_ID_PARAMETER
 
 The APPEND_ID_PARAMETER keyword appends an ID command parameter to the end of the current command. Parameter details are the same as for the ID_PARAMETER keyword except Bit Offset is not used.
 
@@ -141,7 +141,7 @@ Example Usage:
 APPEND_ID_PARAMETER OPCODE 32 UINT 2 2 2 "Opcode identifier"
 ```
 
-#### ARRAY_PARAMETER
+### ARRAY_PARAMETER
 
 The ARRAY_PARAMETER keyword defines a command parameter in the current command that is an array.
 
@@ -159,7 +159,7 @@ Example Usage:
 ARRAY_PARAMETER ARRAY 64 64 FLOAT 640 "Array of 10 64bit floats"
 ```
 
-#### APPEND_ARRAY_PARAMETER
+### APPEND_ARRAY_PARAMETER
 
 The APPEND_ARRAY_PARAMETER keyword appends an array command parameter to the end of the current command. Parameter details are the same as for the ARRAY_PARAMETER keyword except Bit Offset is not used.
 
@@ -168,7 +168,7 @@ Example Usage:
 APPEND_ARRAY_PARAMETER ARRAY 64 FLOAT 640 "Array of 10 64bit floats"
 ```
 
-#### SELECT_PARAMETER
+### SELECT_PARAMETER
 
 The SELECT_PARAMETER keyword selects an existing command parameter for editing in the current command.
 
@@ -182,7 +182,7 @@ SELECT_COMMAND COSMOS START_LOGGING
   SELECT_PARAMETER LABEL
 ```
 
-#### MACRO_APPEND_START and MACRO_APPEND_END
+### MACRO_APPEND_START and MACRO_APPEND_END
 
 The MACRO_APPEND_START keyword is used to create a list of command parameters which are appended to the current command. Each of these parameters will be repeated with a number appended to their names to form a list of command parameters with a unique mnemonic for each parameter.
 
@@ -202,11 +202,11 @@ MACRO_APPEND_END
 
 This results in a command with the following mnemonics: VALUE_1, DATA_1, VALUE_2, and DATA_2. All VALUE parameters will have the same default of 1 and all DATA parameters have the same default of 2. Note that due to the dynamic nature of this keyword you must use the APPEND variation of the PARAMETER keywords.
 
-#### DISABLE_MESSAGES
+### DISABLE_MESSAGES
 
 Disable the COSMOS Command and Telemetry Server from printing cmd(...) messages for this command.  Commands are still logged.
 
-#### META
+### META
 
 The META keyword stores metadata for the current command that can be used by custom tools for various purposes (For example to store additional information needed to generate FSW header files).
 
@@ -220,15 +220,15 @@ Example Usage:
 META FSW_TYPE "struct command"
 ```
 
-#### Parameter Modifiers
+### Parameter Modifiers
 
 The following keywords modify a parameter and are only applicable after the various PARAMETER keywords as defined above. They are typically indented within the definition file to show ownership to the previously defined parameter.
 
-##### REQUIRED
+#### REQUIRED
 
 Declares that when sending the command via Script Runner a value must always be given for the current command parameter. This prevents the user from relying on a default value. Note that this does not affect Command Sender which will still populate the field with the default value provided in the PARAMETER definition.
 
-##### FORMAT_STRING
+#### FORMAT_STRING
 
 The FORMAT_STRING keyword adds printf style formatting to a command parameter. This can be used to set how default command parameter values are displayed in Command Sender.
 
@@ -241,7 +241,7 @@ Example Usage:
 FORMAT_STRING "0x%0X"
 ```
 
-##### UNITS
+#### UNITS
 
 The UNITS keyword add units knowledge to a parameter.
 
@@ -256,7 +256,7 @@ UNITS Celcius C
 UNITS Kilometers KM
 ```
 
-##### MINIMUM_VALUE, MAXIMUM_VALUE, DEFAULT_VALUE, DESCRIPTION
+#### MINIMUM_VALUE, MAXIMUM_VALUE, DEFAULT_VALUE, DESCRIPTION
 
 These keywords allow you to override an existing value. This is useful for changing things in conjunction with SELECT_COMMAND and SELECT_PARAMETER.
 
@@ -274,7 +274,7 @@ SELECT_COMMAND COSMOS START_LOGGING
     DESCRIPTION "Opcode is the command identifier"
 ```
 
-##### STATE
+#### STATE
 
 The STATE keyword defines a key/value pair for the current command parameter. For example, you might define states for ON = 1 and OFF = 0. This allows the word ON to be used rather than the number 1 when sending the command parameter and allows for much greater clarity and less chance for user error.
 
@@ -296,7 +296,7 @@ APPEND_PARAMETER STRING 1024 STRING "NOOP" "String parameter"
   STATE "FIRE LASER" "FIRE LASER" HAZARDOUS "WARNING! Laser will be fired!"
 ```
 
-##### WRITE_CONVERSION
+#### WRITE_CONVERSION
 
 The WRITE_CONVERSION keyword applies a conversion to the current command parameter. This conversion is implemented in a custom Ruby file which should be located in the target's lib folder and required by the target's target.txt file. See the documentation in <ac:link ac:anchor="TargetConfiguration"><ri:page ri:content-title="System Configuration" /></ac:link>. The class must require 'cosmos/conversions/conversion' and inherit from Conversion. It must implement the initialize method if it takes extra parameters and must always implement the call method. The conversion factor is applied to the value entered by the user before it is written into the binary command packet and sent.
 
@@ -325,7 +325,7 @@ module Cosmos
 end
 ```
 
-##### POLY_WRITE_CONVERSION
+#### POLY_WRITE_CONVERSION
 
 The POLY_WRITE_CONVERSION keyword adds a polynomial conversion factor to the current command parameter. This conversion factor is applied to the value entered by the user before it is written into the binary command packet and sent.
 
@@ -339,7 +339,7 @@ Example Usage:
 POLY_WRITE_CONVERSION 10 0.5 0.25
 ```
 
-##### SEG_POLY_WRITE_CONVERSION
+#### SEG_POLY_WRITE_CONVERSION
 
 The SEG_POLY_WRITE_CONVERSION keyword adds a segmented polynomial conversion factor to the current command parameter. This conversion factor is applied to the value entered by the user before it is written into the binary command packet and sent.
 
@@ -356,7 +356,7 @@ SEG_POLY_WRITE_CONVERSION 50 11 0.5 0.275 # Apply the conversion to all values >
 SEG_POLY_WRITE_CONVERSION 100 12 0.5 0.3 # Apply the conversion to all values >= 100
 ```
 
-##### GENERIC_WRITE_CONVERSION_START and GENERIC_WRITE_CONVERSION_END
+#### GENERIC_WRITE_CONVERSION_START and GENERIC_WRITE_CONVERSION_END
 
 **NOTE: Generic conversions are not a good long term solution.  Consider creating a conversion class and using WRITE_CONVERSION instead.  WRITE_CONVERSION is easier to debug and higher performance. **
 
@@ -391,7 +391,7 @@ COMMAND INST SETPOINT BIG_ENDIAN "Control Setpoint"
     GENERIC_WRITE_CONVERSION_END
 ```
 
-##### META
+#### META
 
 The META keyword stores metadata for the current command parameter that can be used by custom tools for various purposes (For example to store additional information needed to generate FSW header files).
 
@@ -405,7 +405,7 @@ Example Usage:
 META TEST "This parameter is for test purposes only"
 ```
 
-### Example File
+## Example File
 
 **Example File: &lt;COSMOSPATH&gt;/config/MY_TARGET/cmd_tlm/cmds.txt**
 
@@ -453,7 +453,7 @@ Telemetry definition files define the telemetry packets that can be received and
 
 ## **Telemetry Keywords:**
 
-### TELEMETRY
+## TELEMETRY
 
 The TELEMETRY keyword designates the start of a new telemetry packet.
 
@@ -469,7 +469,7 @@ Example Usage:
 TELEMETRY COSMOS VERSION BIG_ENDIAN "Version information"
 ```
 
-### SELECT_TELEMETRY
+## SELECT_TELEMETRY
 
 The SELECT_TELEMETRY keyword selects an existing telemetry packet for editing.
 
@@ -483,7 +483,7 @@ Example Usage:
 SELECT_TELEMETRY COSMOS VERSION
 ```
 
-### LIMITS_GROUP
+## LIMITS_GROUP
 
 The LIMITS_GROUP keyword defines a related group of limits that can be enabled and disabled together. It can be used to group related limits as a subsystem that can be enabled or disabled as that particular subsystem is powered (for example). To enable a group call the enable_limits_group("NAME") method in Script Runner. To disable a group call the disable_limits_group("NAME") in Script Runner. Items can belong to multiple groups but the last enabled or disabled group "wins". For example, if an item belongs to GROUP1 and GROUP2 and you first enable GROUP1 and then disable GROUP2 the item will be disabled. If you then enable GROUP1 again it will be enabled.
 
@@ -491,7 +491,7 @@ The LIMITS_GROUP keyword defines a related group of limits that can be enabled a
 |-----------|------------|---------|
 | Group Name | Name of the limits group | Yes |
 
-### LIMITS_GROUP_ITEM
+## LIMITS_GROUP_ITEM
 
 The LIMITS_GROUP_ITEM keyword adds the specified telemetry item to the last defined LIMITS_GROUP.
 
@@ -511,11 +511,11 @@ LIMITS_GROUP SUBSYSTEM
 
 This information is typically kept in a separate configuration file in the config/TARGET/cmd_tlm folder named limits_groups.txt. If you want to configure multiple target items in a particular group you should put this information in the config/SYSTEM/cmd_tlm/limits_groups.txt file. The SYSTEM target is processed last and contains information that crosses target boundaries.
 
-### Telemetry Modifiers
+## Telemetry Modifiers
 
 The following keywords modify a telemetry packet and are only applicable after the TELEMETRY or SELECT_TELEMETRY keywords. They are typically indented within the definition file to show ownership to the previously defined telemetry packet.
 
-#### ITEM
+### ITEM
 
 The ITEM keyword defines a telemetry item in the current telemetry packet.
 
@@ -532,7 +532,7 @@ Example Usage:
 ITEM PKTID 112 16 UINT "Packet ID"
 ```
 
-#### APPEND_ITEM
+### APPEND_ITEM
 
 The APPEND_ITEM keyword appends a new telemetry item to the end of the current telemetry packet. Parameter details are the same as the ITEM keyword except that Bit Offset is not used. This is the preferred way to declare items as it allows for adding and removing items without having to recalculate bit offsets for all other items.
 
@@ -541,7 +541,7 @@ Example Usage:
 APPEND_ITEM PKTID 16 UINT "Packet ID"
 ```
 
-#### ID_ITEM
+### ID_ITEM
 
 Much like the ITEM keyword, the ID_ITEM keyword defines a telemetry item in the current telemetry packet. However, ID_ITEMs are used to identify a telemetry packet from a binary array of data. The COSMOS Commmand and Telemetry Server identifies packets after they are received by an interface. A telemetry packet may have one or more ID_ITEMS, all of which must match the binary data for the telemetry packet to be identified.
 
@@ -559,7 +559,7 @@ Example Usage:
 ID_ITEM PKTID 112 16 UINT 1 "Packet ID which must be 1"
 ```
 
-#### APPEND_ID_ITEM
+### APPEND_ID_ITEM
 
 The APPEND_ID_ITEM keyword appends a new id telemetry item to the end of the current telemetry packet. Parameter details are the same as the ID_ITEM keyword except that Bit Offset is not used.
 
@@ -568,7 +568,7 @@ Example Usage:
 APPEND_ID_ITEM PKTID 16 UINT 1 "Packet ID which must be 1"
 ```
 
-#### ARRAY_ITEM
+### ARRAY_ITEM
 
 The ARRAY_ITEM keyword defines a telemetry item in the current telemetry packet that is an array.
 
@@ -586,7 +586,7 @@ Example Usage:
 ARRAY_ITEM 64 32 FLOAT 320 "Array of 10 floats"
 ```
 
-#### APPEND_ARRAY_ITEM
+### APPEND_ARRAY_ITEM
 
 The APPEND_ARRAY_ITEM keyword appends a new array telemetry item to the end of the current telemetry packet. Parameter details are the same as the ARRAY_ITEM keyword except that Bit Offset is not used.
 
@@ -595,7 +595,7 @@ Example Usage:
 APPEND_ARRAY_ITEM 32 FLOAT 320 "Array of 10 floats"
 ```
 
-#### SELECT_ITEM
+### SELECT_ITEM
 
 The SELECT_ITEM keyword selects an existing telemetry item for editing in the current telemetry packet.
 
@@ -609,7 +609,7 @@ SELECT_TELEMETRY COSMOS VERSION
   SELECT_ITEM RUBY
 ```
 
-#### MACRO_APPEND_START and MACRO_APPEND_END
+### MACRO_APPEND_START and MACRO_APPEND_END
 
 The MACRO_APPEND_START keyword is used to create a list of telemetry items which are appended to the current telemetry packet. Each of these items will be repeated with a number appended to their names to form a list of items with a unique mnemonic for each.
 
@@ -629,7 +629,7 @@ MACRO_APPEND_END
 
 This results in a telemtry packet with the following mnemonics: VALUE_1, DATA_1, VALUE_2, and DATA_2. Note that due to the dynamic nature of this keyword you must use the APPEND variation of the ITEM keywords.
 
-#### META
+### META
 
 The META keyword stores metadata for the current telemetry packet that can be used by custom tools for various purposes (For example to store additional information needed to generate FSW header files).
 
@@ -643,11 +643,30 @@ Example Usage:
 META FSW_TYPE "struct tlm_packet"
 ```
 
-#### Item Modifiers
+### PROCESSOR
+
+The PROCESSOR keyword defines a processor class that execute code every time a packet is received.
+
+| Parameter | Description | Required |
+|-----------|------------|---------|
+| Processor Name | The name of the processor | Yes |
+| Processor Class Filename | Name of the Ruby file which implements the processor. This file should be in the config/TARGET/lib directory so it can be found by COSMOS. | Yes |
+| Processor Specific Options | Variable length number of options that will be passed to the class constructor. | Processor Specific |
+
+Example Usage:
+```
+PROCESSOR TEMP1HIGH watermark_processor.rb TEMP1
+```
+
+### ALLOW_SHORT
+
+Allows the telemetry packet to be received with a data portion that is smaller than the defined size without warnings.  Any extra space in the packet will be filled in with zeros by COSMOS.
+
+### Item Modifiers
 
 The following keywords modify a telemetry item and are only applicable after the various ITEM keywords as defined above. They are typically indented within the definition file to show ownership to the previously defined telemetry item.
 
-##### FORMAT_STRING
+#### FORMAT_STRING
 
 The FORMAT_STRING keyword adds printf style formatting to a telemetry item.
 
@@ -660,7 +679,7 @@ Example Usage:
 FORMAT_STRING "0x%0X"
 ```
 
-##### UNITS
+#### UNITS
 
 The UNITS keyword add units knowledge to a telemetry item.
 
@@ -675,7 +694,7 @@ UNITS Celcius C
 UNITS Kilometers KM
 ```
 
-##### DESCRIPTION
+#### DESCRIPTION
 
 The DESCRIPTION keywords allow you to override an existing description. This is useful for changing things in conjunction with SELECT_TELEMETRY and SELECT_ITEM.
 
@@ -690,7 +709,7 @@ SELECT_TELEMETRY COSMOS VERSION
     DESCRIPTION "The Ruby version"
 ```
 
-##### STATE
+#### STATE
 
 The STATE keyword defines a key/value pair for the current telemetry item. For example, you might define states for ON = 1 and OFF = 0. This allows the word ON to be used rather than the number 1 when checking the telemetry item and allows for much greater clarity and less chance for user error.
 
@@ -711,7 +730,7 @@ APPEND_ITEM STRING 1024 STRING "String"
   STATE "FIRE LASER" "FIRE LASER" RED
 ```
 
-##### READ_CONVERSION
+#### READ_CONVERSION
 
 The READ_CONVERSION keyword applies a conversion to the current telemetry item. This conversion is implemented in a custom Ruby file which should be located in the target's lib folder and required by the target's target.txt file. See the documentation in <ac:link ac:anchor="TargetConfiguration"><ri:page ri:content-title="System Configuration" /></ac:link>. The class must require 'cosmos/conversions/conversion' and inherit from Conversion. It must implement the initialize method if it takes extra parameters and must always implement the call method. This conversion factor is applied to the raw value in the telemetry packet before it is displayed to the user. The user still has the ability to see the raw unconverted value in a details dialog.
 
@@ -741,7 +760,7 @@ module Cosmos
 end
 ```
 
-##### POLY_READ_CONVERSION
+#### POLY_READ_CONVERSION
 
 The POLY_READ_CONVERSION keyword adds a polynomial conversion factor to the current telemetry item. This conversion factor is applied to the raw value in the telemetry packet before it is displayed to the user. The user still has the ability to see the raw unconverted value in a details dialog.
 
@@ -755,7 +774,7 @@ Example Usage:
 POLY_READ_CONVERSION 10 0.5 0.25
 ```
 
-##### SEG_POLY_READ_CONVERSION
+#### SEG_POLY_READ_CONVERSION
 
 The SEG_POLY_READ_CONVERSION keyword adds a segmented polynomial conversion factor to the current telemetry item. This conversion factor is applied to the raw value in the telemetry packet before it is displayed to the user. The user still has the ability to see the raw unconverted value in a details dialog.
 
@@ -772,7 +791,7 @@ SEG_POLY_READ_CONVERSION 50 11 0.5 0.275 # Apply the conversion to all values >=
 SEG_POLY_READ_CONVERSION 100 12 0.5 0.3 # Apply the conversion to all values >= 100
 ```
 
-##### GENERIC_READ_CONVERSION_START and GENERIC_READ_CONVERSION_END
+#### GENERIC_READ_CONVERSION_START and GENERIC_READ_CONVERSION_END
 
 **NOTE: Generic conversions are not a good long term solution.  Consider creating a conversion class and using READ_CONVERSION instead.  READ_CONVERSION is easier to debug and higher performance. **
 
@@ -801,7 +820,7 @@ TELEMETRY INST HEALTH_STATUS BIG_ENDIAN "Health and status"
     GENERIC_READ_CONVERSION_END
 ```
 
-##### LIMITS
+#### LIMITS
 
 The LIMITS keywords defines a set of limits for a telemetry item. If limits are violated a message is printed in the Command and Telemetry Server to indicate an item went out of limits. Other tools also use this information to update displays with different colored telemetry items or other useful information. The concept of "limits sets" is defined to allow for different limits values in different environments. For example, you might want tighter or looser limits on telemetry if your environment changes such as during thermal vacuum testing.
 
@@ -823,7 +842,7 @@ LIMITS DEFAULT 3 ENABLED -80.0 -70.0 60.0 80.0 -20.0 20.0
 LIMITS TVAC 3 ENABLED -80.0 -30.0 30.0 80.0
 ```
 
-##### LIMITS_RESPONSE
+#### LIMITS_RESPONSE
 
 The LIMITS_RESPONSE keyword defines a response class that will be called when the limits state of the current item changes.
 
@@ -837,22 +856,7 @@ Example Usage:
 LIMITS_RESPONSE example_limits_response.rb 10
 ```
 
-##### PROCESSOR
-
-The PROCESSOR keyword defines a processor class that execute code every time a packet is received.
-
-| Parameter | Description | Required |
-|-----------|------------|---------|
-| Processor Name | The name of the processor | Yes |
-| Processor Class Filename | Name of the Ruby file which implements the processor. This file should be in the config/TARGET/lib directory so it can be found by COSMOS. | Yes |
-| Processor Specific Options | Variable length number of options that will be passed to the class constructor. | Processor Specific |
-
-Example Usage:
-```
-PROCESSOR TEMP1HIGH watermark_processor.rb TEMP1
-```
-
-##### META
+#### META
 
 The META keyword stores metadata for the current item that can be used by custom tools for various purposes (For example to store additional information needed to generate FSW header files).
 
@@ -866,11 +870,7 @@ Example Usage:
 META TEST "This item is for test purposes only"
 ```
 
-##### ALLOW_SHORT
-
-Allows the telemetry packet to be received with a data portion that is smaller than the defined size without warnings.  Any extra space in the packet will be filled in with zeros by COSMOS.
-
-### Example File
+## Example File
 
 **Example File: &lt;COSMOSPATH&gt;/config/MY_TARGET/cmd_tlm/tlm.txt**
 
