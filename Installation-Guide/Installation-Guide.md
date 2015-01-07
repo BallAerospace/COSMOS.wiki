@@ -32,6 +32,17 @@ The following instructions work for an installation on CentOS Linux 6.5 from a c
 1. Install rvm
     1. \curl -sSL https://get.rvm.io | bash -s stable
     1. Move the \[\[ -s "$HOME/.rvm/scripts/rvm" \]\] && source "$HOME/.rvm/scripts/rvm" line from the bottom of .bash_profile to the bottom of .bashrc
+1. Install qt4 (This may already be installed depending on your version of Centos.  COSMOS does work fine with the version of Qt available in yum Qt4.6.2.  If you want to install the latest supported version by COSMOS follow the directions below:)
+    1.  yum install gstreamer-plugins-base-devel
+    1. wget http://download.qt-project.org/official_releases/qt/4.8/4.8.6/qt-everywhere-opensource-src-4.8.6.tar.gz 
+    1. tar xvzf qt-everywhere-opensource-src-4.8.6.tar.gz
+    1. cd qt-everywhere-opensource-src-4.8.6
+    1. ./configure
+    1. o (for open-source)
+    1. gmake
+    1. sudo gmake install
+    1. add the followings to .bashrc:
+        * export PATH="$PATH:/usr/local/Trolltech/Qt-4.8.6/bin"
 1. Restart your terminal
 1. Install Ruby 2.0 for the current user (A system wide installation might be more appropriate for your use case)
     1. rvm install 2.0
