@@ -866,6 +866,10 @@ Example Usage:
 META TEST "This item is for test purposes only"
 ```
 
+##### ALLOW_SHORT
+
+Allows the telemetry packet to be received with a data portion that is smaller than the defined size without warnings.  Any extra space in the packet will be filled in with zeros by COSMOS.
+
 ### Example File
 
 **Example File: &lt;COSMOSPATH&gt;/config/MY_TARGET/cmd_tlm/tlm.txt**
