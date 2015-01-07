@@ -24,11 +24,11 @@ Dir.foreach(".") do |dir|
       first = true
       offset = 1
       file_data.each_line do |line|
-        if line =~ /^\w*```.*```/
+        if line =~ /^\s*```.*```/
           # Inline code block - skip
-        elsif line =~ /^\w*```/
+        elsif line =~ /^\s*```/
           in_code_block = !in_code_block
-        elsif line =~ /^\w*(#+) (.*)/ and !in_code_block
+        elsif line =~ /^\s*(#+) (.*)/ and !in_code_block
           if first
             offset = $1.length
             first = false
