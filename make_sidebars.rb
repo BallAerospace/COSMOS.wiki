@@ -1,3 +1,5 @@
+MAX_OFFSET = 1
+
 # Read the base sidebar
 base_sidebar = File.read("_Sidebar.md")
 
@@ -33,6 +35,7 @@ Dir.foreach(".") do |dir|
           end
           current_offset = $1.length - offset
           current_offset = 0 if current_offset < 0
+          current_offset = MAX_OFFSET if current_offset > MAX_OFFSET
           page_sidebar << "#{(" " * (current_offset * 4))}* [#{$2}](##{$2.downcase.strip.gsub(" ", "-")})\n"
         end
       end
