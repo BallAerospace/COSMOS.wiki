@@ -50,43 +50,49 @@ Designates the current command as a hazardous command. This affects scripts and 
 
 The PARAMETER keyword defines a command parameter in the current command.
 
-| Parameter | Description | Required |
-|-----------|------------|---------|
-| Name | Name of the parameter. Must be unique within the command. | Yes |
-| Bit Offset | Bit offset into the command packet of the Most Significant Bit of this parameter. May be negative to indicate on offset from the end of the packet. Always use a bit offset of 0 for derived parameters. | Yes |
-| Bit Size | Bit size of this parameter. Zero or Negative values may be used to indicate that a string fills the packet up to the offset from the end of the packet specified by this value. If Bit Offset = 0 and Bit Size = 0 then this is a derived parameter and the Data Type must be set to 'DERIVED'. | Yes |
-| Data Type | Data Type of this parameter. Possible types: INT = Integer, UINT = Unsigned Integer, FLOAT = IEEE Floating point data, STRING = Character string data, BLOCK = Non-Ascii Data Block, DERIVED = Bit Offset and Bit Size of 0. | Yes |
-| Minimum Value | Minimum allowed value for this parameter (Not given if Data Type = STRING or BLOCK)
-The following special constants may be given for common values:
 <table>
-  <tr><th>Constant</th><th>Value</th></tr>
-  <tr><td>MIN_INT8</td><td>-128</td></tr>
-  <tr><td>MAX_INT8</td><td>127</td></tr>
-  <tr><td>MIN_INT16</td><td>-32768</td></tr>
-  <tr><td>MAX_INT16</td><td>32767</td></tr>
-  <tr><td>MIN_INT32</td><td>-2147483648</td></tr>
-  <tr><td>MAX_INT32</td><td>2147483647</td></tr>
-  <tr><td>MIN_INT64</td><td>-9223372036854775808</td></tr>
-  <tr><td>MAX_INT64</td><td>9223372036854775807</td></tr>
-  <tr><td>MIN_UINT8</td><td>0</td></tr>
-  <tr><td>MAX_UINT8</td><td>255</td></tr>
-  <tr><td>MIN_UINT16</td><td>0</td></tr>
-  <tr><td>MAX_UINT16</td><td>65535</td></tr>
-  <tr><td>MIN_UINT32</td><td>0</td></tr>
-  <tr><td>MAX_UINT32</td><td>4294967295</td></tr>
-  <tr><td>MIN_UINT64</td><td>0</td></tr>
-  <tr><td>MAX_UINT64</td><td>18446744073709551615</td></tr>
-  <tr><td>MIN_FLOAT32</td><td>-3.402823e38</td></tr>
-  <tr><td>MAX_FLOAT32</td><td>3.402823e38</td></tr>
-  <tr><td>MIN_FLOAT64</td><td>-1.7976931348623157e308</td></tr>
-  <tr><td>MAX_FLOAT64</td><td>1.7976931348623157e308</td></tr>
-  <tr><td>NEG_INFINITY</td><td>-Float::INFINITY</td></tr>
-  <tr><td>POS_INFINITY</td><td>Float::INFINITY</td></tr>
+  <tr><th>Parameter</th><th>Description</th><th>Required</th></tr>
+  <tr><td>Name</td><td>Name of the parameter. Must be unique within the command.</td><td>Yes</td></tr>
+  <tr><td>Bit Offset</td><td>Bit offset into the command packet of the Most Significant Bit of this parameter. May be negative to indicate on offset from the end of the packet. Always use a bit offset of 0 for derived parameters.</td><td>Yes</td></tr>
+  <tr><td>Bit Size</td><td>Bit size of this parameter. Zero or Negative values may be used to indicate that a string fills the packet up to the offset from the end of the packet specified by this value. If Bit Offset = 0 and Bit Size = 0 then this is a derived parameter and the Data Type must be set to 'DERIVED'.</td><td>Yes</td></tr>
+  <tr><td>Data Type</td><td>Data Type of this parameter. Possible types: INT = Integer, UINT = Unsigned Integer, FLOAT = IEEE Floating point data, STRING = Character string data, BLOCK = Non-Ascii Data Block, DERIVED = Bit Offset and Bit Size of 0.</td><td>Yes</td></tr>
+  <tr>
+    <td>Minimum Value</td>
+    <td>
+      Minimum allowed value for this parameter (Not given if Data Type = STRING or BLOCK)
+      The following special constants may be given for common values:
+      <table>
+        <tr><th>Constant</th><th>Value</th></tr>
+        <tr><td>MIN_INT8</td><td>-128</td></tr>
+        <tr><td>MAX_INT8</td><td>127</td></tr>
+        <tr><td>MIN_INT16</td><td>-32768</td></tr>
+        <tr><td>MAX_INT16</td><td>32767</td></tr>
+        <tr><td>MIN_INT32</td><td>-2147483648</td></tr>
+        <tr><td>MAX_INT32</td><td>2147483647</td></tr>
+        <tr><td>MIN_INT64</td><td>-9223372036854775808</td></tr>
+        <tr><td>MAX_INT64</td><td>9223372036854775807</td></tr>
+        <tr><td>MIN_UINT8</td><td>0</td></tr>
+        <tr><td>MAX_UINT8</td><td>255</td></tr>
+        <tr><td>MIN_UINT16</td><td>0</td></tr>
+        <tr><td>MAX_UINT16</td><td>65535</td></tr>
+        <tr><td>MIN_UINT32</td><td>0</td></tr>
+        <tr><td>MAX_UINT32</td><td>4294967295</td></tr>
+        <tr><td>MIN_UINT64</td><td>0</td></tr>
+        <tr><td>MAX_UINT64</td><td>18446744073709551615</td></tr>
+        <tr><td>MIN_FLOAT32</td><td>-3.402823e38</td></tr>
+        <tr><td>MAX_FLOAT32</td><td>3.402823e38</td></tr>
+        <tr><td>MIN_FLOAT64</td><td>-1.7976931348623157e308</td></tr>
+        <tr><td>MAX_FLOAT64</td><td>1.7976931348623157e308</td></tr>
+        <tr><td>NEG_INFINITY</td><td>-Float::INFINITY</td></tr>
+        <tr><td>POS_INFINITY</td><td>Float::INFINITY</td></tr>
+      </table>
+    </td>
+    <td>Yes</td>
+  </tr>
+  <tr><td>Maximum Value</td><td>Maximum allowed value for this parameter (Not given if Data Type = STRING or BLOCK) See PARAMETER#Minimum Value for a list of special constants like MIN_UINT16 that may be used for this field.</td><td>Yes</td></tr>
+  <tr><td>Default Value</td><td>Default value for this parameter. You must provide a default but if you mark the parameter REQUIRED then scripts will be forced to specify a value. See PARAMETER#Minimum Value for a list of special constants like MIN_UINT16 that may be used for this field.</td><td>Yes</td></tr>
+  <tr><td>Description</td><td>Description for this parameter. Must be enclosed with ""</td><td>No</td></tr>
 </table>
-| Yes |
-| Maximum Value | Maximum allowed value for this parameter (Not given if Data Type = STRING or BLOCK) See PARAMETER#Minimum Value for a list of special constants like MIN_UINT16 that may be used for this field. | Yes |
-| Default Value | Default value for this parameter. You must provide a default but if you mark the parameter REQUIRED then scripts will be forced to specify a value. See PARAMETER#Minimum Value for a list of special constants like MIN_UINT16 that may be used for this field. | Yes |
-| Description | Description for this parameter. Must be enclosed with "" | No |
 
 Example Usage:
 ```
