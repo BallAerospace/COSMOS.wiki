@@ -56,7 +56,7 @@ The following instructions work for an installation on CentOS Linux 6.5 from a c
 1. Update Xcode and the OS
     1. App Store - Updates - Install all OS and Xcode updates
 1. Install Homebrew
-    1. ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)"
+    1. ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 1. Install libksba
     1. brew install libksba
 1. Install cmake
