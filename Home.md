@@ -5,5 +5,6 @@ Ball Aerospace COSMOS is a software system for communicating with diverse pieces
 * [[System Configuration Guide|System Configuration Guide]]
 * [[Command and Telemetry Configuration|Command and Telemetry Configuration]]
 * [[Tool Configuration|Tool Configuration]]
+* [Telemetry Screen Configuration](Telemetry Screen Configuration)
 * [[Scripting Guide|Scripting-Guide]]
 * [[Interface Guide|Interface-Guide]]
