@@ -1,6 +1,6 @@
 # Telemetry Viewer Configuration
 
-Please see XXX for instructions on configuring Telemetry Viewer.
+Please see [Telemetry Screen Configuration](Telemetry Screen Configuration) for instructions on configuring Telemetry Viewer.
 
 * * *
 
