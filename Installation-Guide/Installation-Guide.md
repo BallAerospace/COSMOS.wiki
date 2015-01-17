@@ -72,7 +72,7 @@ The following instructions work for an installation on CentOS Linux 6.5 from a c
     1. brew install libksba
 1. Install cmake
     1. brew install cmake
-1. Install QT (this currently installs version 4.8.6 on Mavericks).  Installing with the gist below adds an additional patch that removes modalSession warnings (recommended).  Note that this will probably take over an hour to build and install.
+1. Install QT (this currently installs version 4.8.6 on Mavericks).  Installing with the gist below adds an additional patch that removes modalSession warnings (recommended).  Note that this will probably take over an hour to build and install.  This resolves this issue for 4.8.6: https://bugreports.qt.io/browse/QTBUG-37699.
     1. brew uninstall qt
     1. brew install https://gist.githubusercontent.com/ryanmelt/8280d83562616f8f3adc/raw/099e4bde94faad9596b2f2100fe49f25e82931fb/qt.rb --build-from-source
 1. Install rvm
