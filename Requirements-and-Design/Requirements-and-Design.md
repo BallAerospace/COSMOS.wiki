@@ -44,7 +44,7 @@ The COSMOS system uses several terms that are important to understand.  The foll
 
 The following diagram shows how the 15 applications that make up the COSMOS system relate to each other and to the targets that COSMOS is controlling.
 
-[[Requirements-and-Design/COSMOS_Architecture_with_padding.png]]
+![COSMOS Architecture](Requirements-and-Design/COSMOS_Architecture_with_padding.png)
 
 Key aspects of this architecture:
 * The COSMOS tools are grouped into four broad categories:
