@@ -1,4 +1,4 @@
-![COSMOS Logo](COSMOS_white.jpg)
+[[Requirements-and-Design/COSMOS_white.jpg]]
 
 # Introduction
 
@@ -42,9 +42,9 @@ The COSMOS system uses several terms that are important to understand.  The foll
 
 ## Overall Architecture and Context Diagram
 
-The following diagram shows how the 14 primary applications that make up the COSMOS system relate to each other and to the targets that COSMOS is controlling.
+The following diagram shows how the 15 applications that make up the COSMOS system relate to each other and to the targets that COSMOS is controlling.
 
-![COSMOS Architecture](COSMOS_Architecture_with_padding.png)
+[[Requirements-and-Design/COSMOS_Architecture_with_padding.png]]
 
 Key aspects of this architecture:
 * The COSMOS tools are grouped into four broad categories:
