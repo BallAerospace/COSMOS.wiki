@@ -10,7 +10,7 @@ Dir.foreach(".") do |dir|
     file_data = nil
     found_filename = nil
     Dir.foreach(dir) do |filename|
-      if filename[0] != '_' and filename[0] != '.'
+      if filename[0] != '_' and filename[0] != '.' and filename[-3..-1] == '.md'
         puts "  Found #{filename}"
         found_filename = filename
         file_data = File.read(File.join(dir, filename))
