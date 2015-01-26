@@ -1,4 +1,4 @@
-[[Requirements-and-Design/COSMOS_white.jpg]]
+![COSMOS Logo](Requirements-and-Design/COSMOS_white.jpg)
 
 # Introduction
 
