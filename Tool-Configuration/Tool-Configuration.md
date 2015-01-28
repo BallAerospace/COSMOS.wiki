@@ -131,7 +131,7 @@ Syntax when standalone:
 <td>Yes</td></tr>
 <tr>
 <td colspan="1">Shell Command</td>
-<td colspan="1">Command that is executed to launch the tool. (The same thing you would type at a command terminal)</td>
+<td colspan="1">Command that is executed to launch the tool. (The same thing you would type at a command terminal). Note that you can include tool parameters here which will be applied with the tool starts.</td>
 <td colspan="1">Yes</td></tr>
 <tr>
 <td colspan="1">Icon Filename</td>
@@ -139,7 +139,7 @@ Syntax when standalone:
 <td colspan="1">No</td></tr>
 <tr>
 <td colspan="1"><span style="color: rgb(0,0,0);">Tool Parameters</span></td>
-<td colspan="1"><span style="color: rgb(0,0,0);">Tool parameters as you would type on the command line. Specifying parameters here rather than in "Shell Command" will cause a dialog box to appear which allows the user to edit parameters if desired. Expected to be in parameter name/parameter value pairs. i.e. &mdash;config filename.txt. NOTE: The full configuration option name must be used rather than the short name.</span></td>
+<td colspan="1"><span style="color: rgb(0,0,0);">Tool parameters as you would type on the command line. Specifying parameters here rather than in "Shell Command" will cause a dialog box to appear which allows the user to edit parameters if desired. Expected to be in parameter name/parameter value pairs. i.e. &mdash;config filename.txt. NOTE: The full configuration option name must be used rather than the short name. NOTE: These parameters will override any parameters specified in the Shell Command.</span></td>
 <td colspan="1">No</td></tr></tbody></table>
 ```
 Example Usage:
