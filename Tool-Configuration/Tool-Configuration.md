@@ -131,7 +131,7 @@ Syntax when standalone:
 <td>Yes</td></tr>
 <tr>
 <td colspan="1">Shell Command</td>
-<td colspan="1">Command that is executed to launch the tool. (The same thing you would type at a command terminal). Note that you can include tool parameters here which will be applied with the tool starts.</td>
+<td colspan="1">Command that is executed to launch the tool. (The same thing you would type at a command terminal). Note that you can include tool parameters here which will be applied when the tool starts.</td>
 <td colspan="1">Yes</td></tr>
 <tr>
 <td colspan="1">Icon Filename</td>
