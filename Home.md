@@ -9,3 +9,4 @@ Ball Aerospace COSMOS is a software system for communicating with diverse pieces
 * [[Scripting Guide|Scripting-Guide]]
 * [[Interface Guide|Interface-Guide]]
 * [[Requirements and Design|Requirements-and-Design]]
+* [[Community Projects using COSMOS|Community-Projects-Using-COSMOS]]
